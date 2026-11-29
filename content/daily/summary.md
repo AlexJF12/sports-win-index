@@ -1,18 +1,19 @@
-# City of the day — Buffalo
-*Buffalo: Sabres/Bills* · 2026-11-27
+# City of the day — Los Angeles
+*Los Angeles: Angels/Clippers/Ducks/Chargers* · 2026-11-28
 
-- **2026 so far:** 58-37, +104.4 weighted over 95 games; longest run 8 straight wins
-- **Order of results:** about as clumped as coin flips (-1.0)
-- **Earlier seasons (full-year weighted):** 2010 -73.4, 2011 -8.8, 2012 -34.8, 2013 -103.8, 2014 -87.4, 2015 -114.6, 2016 -44.3, 2017 -69.0, 2018 -72.8, 2019 -51.4, 2020 +49.3, 2021 -85.6, 2022 +63.8, 2023 +9.4, 2024 +57.5, 2025 +51.2
-- **Last 30 days:** 11-8, +28.4 weighted; longest run 4 straight wins
-- **Window opens:** October 29, 2026
-- **November 2026 through day 27:** 9-8, +22.1 weighted — the third-best of the 17 on record
-- **Same November in earlier years (same stretch):** 2010 +3.8, 2011 -24.7, 2012 -13.9, 2013 -22.8, 2014 -16.5, 2015 +0.6, 2016 -8.9, 2017 -32.9, 2018 +35.5, 2019 -11.4, 2020 +7.0, 2021 -22.2, 2022 -19.0, 2023 -17.1, 2024 +27.2, 2025 -6.3
+- **2026 so far:** 138-186, -155.2 weighted over 324 games; longest run 10 straight wins
+- **Order of results:** about as clumped as coin flips (+0.8)
+- **Earlier seasons (full-year weighted):** 2010 -99.5, 2011 -15.5, 2012 +143.7, 2013 +129.0, 2014 +237.7, 2015 +133.9, 2016 +79.3, 2017 +67.3, 2018 +95.5, 2019 -78.2, 2020 -0.9, 2021 -10.4, 2022 -119.7, 2023 -157.6, 2024 -85.6, 2025 -5.2
+- **Last 30 days:** 11-22, -42.4 weighted; longest run 9 straight losses
+- **Window opens:** October 30, 2026
+- **November 2026 through day 28:** 11-21, -39.2 weighted — the second-worst of the 17 on record
+- **Same November in earlier years (same stretch):** 2010 -25.3, 2011 -31.7, 2012 +6.3, 2013 +22.2, 2014 +3.2, 2015 -9.5, 2016 +25.3, 2017 -24.7, 2018 +36.1, 2019 -3.8, 2020 -13.9, 2021 +28.5, 2022 -3.2, 2023 -42.4, 2024 +26.6, 2025 -12.0
 
 | Team | Last 30 days | Weighted | Longest run |
 |---|---|---|---|
-| Sabres | 6-8 | -6.3 | 5 straight losses |
-| Bills | 5-0 | +34.8 | 5 straight wins |
+| Clippers | 3-11 | -25.3 | 6 straight losses |
+| Ducks | 7-8 | -3.2 | 5 straight wins |
+| Chargers | 1-3 | -13.9 | 2 straight losses |
 
 Images: `season.png` · `month.png` · `form.png`
 

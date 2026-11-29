@@ -1,33 +1,33 @@
 {
- "date": "2026-11-27",
+ "date": "2026-11-28",
  "year": 2026,
- "city": "Buffalo",
- "label": "Buffalo: Sabres/Bills",
+ "city": "Los Angeles",
+ "label": "Los Angeles: Angels/Clippers/Ducks/Chargers",
  "season": {
-  "w": 58,
-  "l": 37,
+  "w": 138,
+  "l": 186,
   "t": 0,
-  "games": 95
+  "games": 324
  },
  "recent": {
   "w": 11,
-  "l": 8,
+  "l": 22,
   "t": 0,
-  "games": 19,
+  "games": 33,
   "longest": {
-   "type": "W",
-   "length": 4
+   "type": "L",
+   "length": 9
   }
  },
  "month": {
-  "w": 9,
-  "l": 8,
+  "w": 11,
+  "l": 21,
   "t": 0,
-  "games": 17,
+  "games": 32,
   "name": "November",
   "in_progress": true,
-  "place": 3,
-  "worse": 14,
+  "place": 16,
+  "worse": 1,
   "field": 17
  }
 }

@@ -1,10 +1,157 @@
 {
- "generated": "2026-11-28",
+ "generated": "2026-11-29",
  "retain_days": 90,
  "base_url": "https://alexjf12.github.io/sports-win-index",
  "archive": null,
  "archived_count": 0,
  "posts": [
+  {
+   "date": "2026-11-28",
+   "kind": "timemachine",
+   "title": "November 2014: the banner went to Memphis",
+   "dek": "12 years ago this month \u2014 Grizzlies, +2.5 clear of San Francisco",
+   "hook": "November 2014: nobody was better than Memphis. 13-2.\nThis November they're 16th of 48.\nFeels like a long time ago, doesn't it?",
+   "score": 0.45,
+   "cities": [
+    "Memphis"
+   ],
+   "year": 2014,
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "November 2014 banner",
+       "value": "Memphis: Grizzlies \u2014 13-2, +34.8 weighted"
+      },
+      {
+       "label": "Runner-up",
+       "value": "San Francisco: Giants/Warriors/Sharks/49ers \u2014 21-12, +32.3 weighted"
+      },
+      {
+       "label": "Memphis this November, through day 28",
+       "value": "16th of 48 \u2014 9-5, +12.7 weighted"
+      }
+     ],
+     "table": {
+      "columns": [
+       "Place",
+       "City",
+       "Teams",
+       "Record",
+       "Weighted"
+      ],
+      "rows": [
+       [
+        "1",
+        "Memphis",
+        "Grizzlies",
+        "13-2",
+        "+34.8"
+       ],
+       [
+        "2",
+        "San Francisco",
+        "Giants/Warriors/Sharks/49ers",
+        "21-12",
+        "+32.3"
+       ],
+       [
+        "3",
+        "Chicago",
+        "Cubs/Bulls/Blackhawks/Bears",
+        "21-12",
+        "+28.5"
+       ],
+       [
+        "4",
+        "Toronto",
+        "Blue Jays/Raptors/Maple Leafs",
+        "19-10",
+        "+28.5"
+       ],
+       [
+        "5",
+        "Portland",
+        "Trail Blazers",
+        "12-3",
+        "+28.5"
+       ]
+      ]
+     },
+     "images": [
+      {
+       "file": "timemachine-month.png",
+       "caption": "The top five cities of November 2014 on the weighted index, the banner winner picked out.",
+       "alt": "12 years ago this month \u2014 Grizzlies, +2.5 clear of San Francisco \u2014 The top five cities of November 2014 on the weighted index, the banner winner picked out"
+      }
+     ]
+    }
+   ],
+   "slot": 2,
+   "page": "content/posts/2026-11-28/timemachine.html"
+  },
+  {
+   "date": "2026-11-28",
+   "kind": "record",
+   "title": "Baltimore is having its worst November on record",
+   "dek": "Baltimore: Orioles/Ravens",
+   "hook": "Baltimore is having its worst November on record\n0-4 this month. The Ravens are 0-1 this week.\nHow much worse can it get?",
+   "score": 0.8,
+   "cities": [
+    "Baltimore"
+   ],
+   "finding": "baltimore",
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "This month (through November 28)",
+       "value": "0-4, -27.8 weighted \u2014 the worst November of the 17 on record"
+      },
+      {
+       "label": "vs all months",
+       "value": "tied for the 7th-worst of 157 months on record (4th percentile)"
+      },
+      {
+       "label": "Last 7 days",
+       "value": "0-1, -7.0 weighted"
+      },
+      {
+       "label": "Driving it this week",
+       "value": "Ravens (0-1, -7.0)"
+      },
+      {
+       "label": "Active streaks",
+       "value": "Ravens L6"
+      }
+     ],
+     "table": null,
+     "images": [
+      {
+       "file": "record-baltimore_race.png",
+       "caption": "The group against the whole field this month, cumulative weighted index.",
+       "alt": "Baltimore: Orioles/Ravens \u2014 The group against the whole field this month, cumulative weighted index"
+      },
+      {
+       "file": "record-baltimore_history.png",
+       "caption": "Every comparable month on record, this one picked out.",
+       "alt": "Baltimore: Orioles/Ravens \u2014 Every comparable month on record, this one picked out"
+      },
+      {
+       "file": "record-baltimore_teams.png",
+       "caption": "Per-team contribution \u2014 the full month against the last 7 days.",
+       "alt": "Baltimore: Orioles/Ravens \u2014 Per-team contribution \u2014 the full month against the last 7 days"
+      }
+     ]
+    }
+   ],
+   "slot": 1,
+   "page": "content/posts/2026-11-28/record.html"
+  },
   {
    "hook": "Today's city: Buffalo. Sabres, Bills.\n58-37 in 2026. November so far: 9-8, the third-best of the 17 on record.\nWhat's the mood in Buffalo?",
    "score": 0.5,
