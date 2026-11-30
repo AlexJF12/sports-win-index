@@ -1,6 +1,4 @@
 date,league,game_id,away_team,away_score,home_team,home_score,winner,status
-20120313,mlb,400698128,BOS,1,NYY,0,BOS,Final
-20120404,mlb,400698288,CHW,5,HOU,5,,Final
 20120404,mlb,320404128,STL,4,MIA,1,STL,Final
 20120405,mlb,320405106,BOS,2,DET,3,DET,Final
 20120405,mlb,320405121,ATL,0,NYM,1,NYM,Final

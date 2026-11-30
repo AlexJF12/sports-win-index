@@ -1,6 +1,4 @@
 date,league,game_id,away_team,away_score,home_team,home_score,winner,status
-20170309,mlb,400933120,DET,5,NYM,5,,Final
-20170318,mlb,400933177,HOU,5,WSH,4,HOU,Final
 20170402,mlb,370402130,NYY,3,TB,7,TB,Final
 20170402,mlb,370402129,SF,5,ARI,6,ARI,Final
 20170402,mlb,370402124,CHC,3,STL,4,STL,Final
