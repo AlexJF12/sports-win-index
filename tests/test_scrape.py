@@ -45,10 +45,14 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
+import copy
+
+import scrape_scores
 from scrape_scores import (
     CSV_FIELDS,
     append_rows,
     flatten_completed_games,
+    lookback_dates,
     validate_date,
     yesterday_eastern,
 )
@@ -355,3 +359,73 @@ def test_yesterday_eastern():
 def test_yesterday_eastern_crosses_month_boundary():
     reference = datetime(2026, 7, 1, 5, 0, tzinfo=ZoneInfo("America/New_York"))
     assert yesterday_eastern(reference) == "20260630"
+
+
+# --- mislabeled exhibitions ---------------------------------------------------
+
+def test_mislabeled_spring_training_game_is_skipped():
+    # ESPN labels some spring-training games as regular season (type 2, STD),
+    # so only their id identifies them; one is dressed onto a real event here
+    payload = load_fixture("mlb_20260710.json")
+    real_id = flatten_completed_games(payload, "mlb", "20260710")[0]["game_id"]
+    real = next(e for e in payload["events"] if e["id"] == real_id)
+    spring = copy.deepcopy(real)
+    spring["id"] = "400933120"  # 2017-03-09 DET @ NYM, a 5-5 spring tie
+    payload["events"].append(spring)
+    ids = {r["game_id"] for r in flatten_completed_games(payload, "mlb", "20260710")}
+    assert "400933120" not in ids
+    assert real_id in ids  # the real game it was copied from stays
+
+
+def test_mislabeled_ids_do_not_leak_across_leagues():
+    payload = load_fixture("nba_20260115.json")
+    payload["events"][0]["id"] = "400933120"
+    ids = {r["game_id"] for r in flatten_completed_games(payload, "nba", "20260115")}
+    assert "400933120" in ids
+
+
+# --- lookback ----------------------------------------------------------------
+
+def test_lookback_dates_end_yesterday_oldest_first():
+    reference = datetime(2026, 7, 15, 3, 33, tzinfo=ZoneInfo("America/New_York"))
+    assert lookback_dates(3, reference) == ["20260712", "20260713", "20260714"]
+
+
+def test_lookback_dates_cross_month_boundary():
+    reference = datetime(2026, 7, 2, 3, 33, tzinfo=ZoneInfo("America/New_York"))
+    assert lookback_dates(3, reference) == ["20260629", "20260630", "20260701"]
+
+
+def test_partial_failure_keeps_what_succeeded_and_exits_nonzero(tmp_path, monkeypatch):
+    # One league failing on one day must not cost the other leagues' rows:
+    # they are written, every day in the window is still tried, and the exit
+    # code is non-zero so the workflow raises its alert
+    calls = []
+
+    def fake_fetch(sport, league, date):
+        calls.append((league, date))
+        if league == "nba" and date == "20260709":
+            raise RuntimeError("ESPN down")
+        if league == "mlb" and date == "20260710":
+            return load_fixture("mlb_20260710.json")
+        return {"events": []}
+
+    monkeypatch.setattr(scrape_scores, "fetch_scoreboard", fake_fetch)
+    monkeypatch.setattr(scrape_scores, "lookback_dates", lambda days: ["20260709", "20260710"])
+    monkeypatch.setattr("sys.argv", ["scrape_scores.py", "--data-dir", str(tmp_path)])
+    with pytest.raises(SystemExit) as exit_info:
+        scrape_scores.main()
+    assert exit_info.value.code == 1
+    assert [d for _, d in calls] == ["20260709"] * 4 + ["20260710"] * 4  # oldest day first
+    with open(tmp_path / "mlb" / "2026" / "mlb_scores_2026.csv", newline="") as f:
+        assert len(list(csv.DictReader(f))) == 14
+
+
+def test_explicit_date_scrapes_only_that_day(tmp_path, monkeypatch):
+    dates = []
+    monkeypatch.setattr(scrape_scores, "fetch_scoreboard",
+                        lambda sport, league, date: dates.append(date) or {"events": []})
+    monkeypatch.setattr("sys.argv", ["scrape_scores.py", "--date", "20190320",
+                                     "--data-dir", str(tmp_path)])
+    scrape_scores.main()
+    assert set(dates) == {"20190320"}

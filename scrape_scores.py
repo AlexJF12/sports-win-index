@@ -8,9 +8,15 @@ public (unofficial) scoreboard API, and appends them to per-league CSVs.
 Designed to run once a day via GitHub Actions, after the previous day's
 games have finished. Safe to re-run: it dedupes on game_id before writing.
 
+Each run looks back over the last few days (LOOKBACK_DAYS), not just
+yesterday, so a run that failed, a run GitHub never started, or a game that
+wasn't final yet at scrape time is picked up the next morning instead of
+being lost. Re-scraping a day that's already complete writes nothing.
+
 Usage:
-    python scrape_scores.py                # scrapes "yesterday" in US/Eastern
-    python scrape_scores.py --date 20260114  # scrape a specific date (YYYYMMDD)
+    python scrape_scores.py                  # yesterday and the two days before (US/Eastern)
+    python scrape_scores.py --days 7         # a week back, e.g. after an outage
+    python scrape_scores.py --date 20260114  # exactly one date (YYYYMMDD)
 """
 
 import argparse
@@ -91,6 +97,30 @@ RENAMED_FRANCHISES = {
         "11": "ATH",  # Oakland Athletics -> Athletics (2025)
     },
 }
+# Spring-training games ESPN labels as regular season (season.type 2,
+# competition type STD), so no filter on its own fields can catch them: all
+# dated before that year's Opening Day, two of them ties. Found by an audit
+# against ESPN on 2026-11-30 and removed from the CSVs; listed here so a
+# backfill or re-scrape of those dates doesn't write them back.
+MISLABELED_EXHIBITIONS = {
+    "mlb": {
+        "400657718",  # 2011-03-07 KC @ SD
+        "400698128",  # 2012-03-13 BOS @ NYY
+        "400698288",  # 2012-04-04 CHW @ HOU (5-5)
+        "400698459",  # 2013-03-18 NYM @ STL
+        "400698566",  # 2014-03-01 ATL @ WSH
+        "400698579",  # 2014-03-03 TOR @ MIN
+        "400658566",  # 2014-03-18 SD @ SEA (5-5)
+        "400749367",  # 2015-03-22 PIT @ HOU
+        "400859299",  # 2016-04-01 NYY @ MIA
+        "400933120",  # 2017-03-09 DET @ NYM (5-5)
+        "400933177",  # 2017-03-18 HOU @ WSH
+    },
+}
+
+# How many days a scheduled run covers, ending yesterday
+LOOKBACK_DAYS = 3
+
 CSV_FIELDS = [
     "date",
     "league",
@@ -114,6 +144,15 @@ def yesterday_eastern(reference: datetime | None = None) -> str:
     now = reference or datetime.now(ZoneInfo("America/New_York"))
     yday = now - timedelta(days=1)
     return yday.strftime("%Y%m%d")
+
+
+def lookback_dates(days: int, reference: datetime | None = None) -> list[str]:
+    """The last `days` days ending yesterday (US/Eastern), oldest first.
+    Oldest first matters: ESPN sometimes lists a late-finishing game again
+    under the following day's query, and the first write of a game_id wins,
+    so the game's own day has to be scraped before the day after it."""
+    now = reference or datetime.now(ZoneInfo("America/New_York"))
+    return [(now - timedelta(days=n)).strftime("%Y%m%d") for n in range(days, 0, -1)]
 
 
 def validate_date(date: str) -> str:
@@ -174,6 +213,9 @@ def flatten_completed_games(payload: dict, league: str, date: str) -> list[dict]
                 continue
 
             if comp.get("type", {}).get("abbreviation") in EXHIBITION_COMPETITION_TYPES:
+                continue
+
+            if event.get("id") in MISLABELED_EXHIBITIONS.get(league, ()):
                 continue
 
             competitors = comp["competitors"]
@@ -292,8 +334,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--date",
-        help="Date to scrape as YYYYMMDD. Defaults to yesterday (US/Eastern).",
+        help="Scrape exactly this date (YYYYMMDD) instead of the lookback window.",
         default=None,
+    )
+    parser.add_argument(
+        "--days",
+        type=int,
+        default=LOOKBACK_DAYS,
+        help=f"How many days back to scrape, ending yesterday (default: {LOOKBACK_DAYS}).",
     )
     parser.add_argument(
         "--data-dir",
@@ -303,37 +351,45 @@ def main():
     args = parser.parse_args()
 
     # An empty --date (e.g. from a scheduled Actions run with no input)
-    # falls through to yesterday, same as omitting the flag.
-    date = validate_date(args.date or yesterday_eastern())
-    log.info("Scraping scores for date=%s", date)
+    # falls through to the lookback window, same as omitting the flag.
+    if args.date:
+        dates = [validate_date(args.date)]
+    else:
+        if args.days < 1:
+            raise SystemExit(f"--days must be at least 1, got {args.days}")
+        dates = lookback_dates(args.days)
+    log.info("Scraping scores for %s", ", ".join(dates))
 
     total_written = 0
-    any_failures = False
+    failures = []
 
-    for league, (sport, league_slug) in LEAGUES.items():
-        try:
-            payload = fetch_scoreboard(sport, league_slug, date)
-        except RuntimeError as exc:
-            log.error("Giving up on %s: %s", league, exc)
-            any_failures = True
-            continue
+    for date in dates:
+        for league, (sport, league_slug) in LEAGUES.items():
+            try:
+                payload = fetch_scoreboard(sport, league_slug, date)
+            except RuntimeError as exc:
+                log.error("Giving up on %s for %s: %s", league, date, exc)
+                failures.append(f"{league} {date}")
+                continue
 
-        rows = flatten_completed_games(payload, league, date)
-        path = csv_path(league, int(date[:4]), args.data_dir)
-        written = append_rows(path, rows)
-        total_written += written
+            rows = flatten_completed_games(payload, league, date)
+            path = csv_path(league, int(date[:4]), args.data_dir)
+            written = append_rows(path, rows)
+            total_written += written
 
-        log.info(
-            "%s: %d completed game(s) found, %d new row(s) written to %s",
-            league.upper(), len(rows), written, path,
-        )
+            log.info(
+                "%s %s: %d completed game(s) found, %d new row(s) written to %s",
+                league.upper(), date, len(rows), written, path,
+            )
 
     write_manifest(args.data_dir)
     log.info("Done. %d total new row(s) written across all leagues.", total_written)
 
     # Non-zero exit if any league failed outright, so the Actions run shows red
-    # and you notice, but partial success across leagues still writes what it can.
-    if any_failures:
+    # and you notice. Everything that did succeed is already on disk, and the
+    # workflow commits it either way; the next run's lookback retries the rest.
+    if failures:
+        log.error("Failed: %s", ", ".join(failures))
         sys.exit(1)
 
 

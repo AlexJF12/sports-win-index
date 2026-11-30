@@ -1,7 +1,4 @@
 date,league,game_id,away_team,away_score,home_team,home_score,winner,status
-20140301,mlb,400698566,ATL,15,WSH,16,WSH,Final
-20140303,mlb,400698579,TOR,2,MIN,12,MIN,Final
-20140318,mlb,400658566,SD,5,SEA,5,,Final
 20140322,mlb,340322129,LAD,3,ARI,1,LAD,Final
 20140322,mlb,340322329,LAD,7,ARI,5,LAD,Final
 20140330,mlb,340330125,LAD,1,SD,3,SD,Final
@@ -2463,3 +2460,4 @@ date,league,game_id,away_team,away_score,home_team,home_score,winner,status
 20140926,mlb,340926113,ATH,6,TEX,2,ATH,Final
 20140927,mlb,340927113,ATH,4,TEX,5,TEX,Final
 20140928,mlb,340928113,ATH,4,TEX,0,ATH,Final
+20140930,mlb,400654752,ATH,8,KC,9,KC,Final/12

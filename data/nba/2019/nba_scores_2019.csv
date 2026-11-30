@@ -1265,3 +1265,4 @@ date,league,game_id,away_team,away_score,home_team,home_score,winner,status
 20191231,nba,401161143,DEN,104,HOU,130,HOU,Final
 20191231,nba,401161144,GS,113,SA,117,SA,Final/OT
 20191231,nba,401161145,DAL,101,OKC,106,OKC,Final
+20190320,nba,401071738,MIL,102,CLE,107,CLE,Final

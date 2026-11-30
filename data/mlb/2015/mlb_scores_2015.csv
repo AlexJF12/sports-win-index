@@ -1,5 +1,4 @@
 date,league,game_id,away_team,away_score,home_team,home_score,winner,status
-20150322,mlb,400749367,PIT,2,HOU,14,HOU,Final
 20150405,mlb,350405116,STL,3,CHC,0,STL,Final
 20150406,mlb,350406110,TOR,6,NYY,1,TOR,Final
 20150406,mlb,350406106,MIN,0,DET,4,DET,Final
