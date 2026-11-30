@@ -300,10 +300,11 @@
   .stat .k { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--arena-muted); }
   .stat .v { font-family: var(--display); font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .contrib { list-style: none; margin: 0; padding: 0; }
-  .contrib li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto 70px; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--arena-line); font-size: 14px; }
+  .contrib li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto 70px; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--arena-line); font-size: 14px; }
   .contrib .bar-wrap { grid-column: 2 / 5; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.06); position: relative; margin-top: -4px; }
   .contrib .bar-wrap span { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
   .contrib .rec { color: var(--arena-muted); font-variant-numeric: tabular-nums; }
+  .contrib .lg { color: var(--arena-muted); font-size: 12px; }
   .contrib .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 650; }
   .btn {
     display: inline-flex; align-items: center; gap: 6px; margin-top: 16px;
@@ -404,7 +405,7 @@
 
 <script>
 const LEAGUES = ["mlb", "nba", "nhl", "nfl"];
-const LEAGUE_EMOJI = { mlb: "⚾", nba: "🏀", nhl: "🏒", nfl: "🏈" };
+const LEAGUE_LABEL = { mlb: "MLB", nba: "NBA", nhl: "NHL", nfl: "NFL" };
 // a game's weight: an MLB game's share of the year (365 / 162), scaled up for
 // shorter seasons by the square root of how much shorter they are, so every
 // league's month or season moves the index by about the same amount
@@ -595,7 +596,7 @@ function bannerHtml(mo, { big = false, i = 0, raise = false } = {}) {
   const name = MONTHS[mo.month - 1];
   const legend = s.teams.map(t => `<li>
       <span class="sw" style="background:${LEAGUE_COLOR[t.league]}"></span>
-      <span class="nm">${LEAGUE_EMOJI[t.league]} ${esc(t.nickname)}</span>
+      <span class="nm">${esc(t.nickname)}</span>
       ${t.played ? `<span class="rec">${fmtRec(t)}</span>` : ""}
       <span class="v ${signCls(t.value)}">${t.played ? fmtSigned(t.value) : "—"}</span>
     </li>`).join("");
@@ -645,7 +646,7 @@ function heroHtml() {
     const pct = 50 * Math.abs(t.value) / maxAbs;
     const bar = t.value >= 0 ? `left:50%;width:${pct}%` : `right:50%;width:${pct}%`;
     return `<li>
-      <span>${LEAGUE_EMOJI[t.league]}</span>
+      <span class="lg">${LEAGUE_LABEL[t.league]}</span>
       <span>${esc(t.nickname)}</span>
       <span class="rec">${t.played ? fmtRec(t) : "off-season"}</span>
       <span class="v ${signCls(t.value)}">${t.played ? fmtSigned(t.value) : "—"}</span>
@@ -797,7 +798,10 @@ async function init() {
   } catch (err) {
     const e = document.getElementById("error");
     e.style.display = "block";
-    e.textContent = `Could not load data (${err.message}). Serve this page over HTTP from the repo root, e.g.: python3 -m http.server`;
+    // a developer opening the file from disk gets the fix; a visitor gets the cause and a next step
+    e.textContent = location.protocol === "file:"
+      ? `Could not load data (${err.message}). Serve this page over HTTP from the repo root, e.g.: python3 -m http.server`
+      : `Couldn't load the banners (${err.message}). Check your connection and reload the page.`;
     document.getElementById("app").innerHTML = "";
   }
 }

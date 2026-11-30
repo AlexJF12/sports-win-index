@@ -76,7 +76,7 @@ Because these totals move slowly between runs, selection is tuned for variety: o
 - `findings.json` — everything the renderer and the summary are built from
 - `summary.md` — headlines plus copy-pasteable stats (record, weighted points, percentile, streaks, who drove it)
 - `history.json` — the run log the cooldown reads
-- two or three plotnine PNGs per finding, depending on the detector: `year` gets `*_year.png` + `*_field.png`; the month-scoped kinds get `*_race.png` (the group vs the whole field this month) and `*_teams.png` (per-team contribution, month vs last 7 days) plus `*_history.png`, `*_timeline.png`, or `*_bump.png`
+- two or three plotnine PNGs per finding, depending on the detector: `year` gets `*_year.png` + `*_field.png`; the month-scoped kinds lead with the chart that proves the headline — `*_history.png` (month), `*_timeline.png` (streak, turnaround) or `*_bump.png` (climb) — then `*_race.png` (where the group sits in the whole field this month) and `*_teams.png` (per-team contribution, month vs last 7 days). The lead is first because it carries the headline and is the blog's social card: a city can have its worst November on record and still sit mid-pack this month, so the race chart never leads
 
 Replay a run with `python fandom_analysis.py --date 20260716 && python render_content.py`; `--kinds`, `--compare`, `--top`, and `--no-novelty` narrow what a run considers. Only the **month** and **turnaround** detectors need a few days of games on the clock, so a run on the 1st of a month now returns year, streak and climb findings instead of the blank page it used to.
 

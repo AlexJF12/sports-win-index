@@ -928,13 +928,18 @@ def race_series(by_team: dict, groups: list, ref: date) -> dict:
     return {"days": [int(d[-2:]) for d in days], "series": series}
 
 
-IMAGES = {"month": ("race", "history", "teams"),
+# the first chart leads: it carries the headline (render_content.titles) and is
+# the blog's social card, so it is the one that proves the claim — the group's
+# own history, the run, the flip, the climb. The race against the field is
+# context, never the lead: a city can have its worst November on record and
+# still sit mid-pack this month
+IMAGES = {"month": ("history", "race", "teams"),
           # no per-team card here: that chart is month-scoped, and a year
           # finding can land on a group whose season is already over
           "year": ("year", "field"),
-          "streak": ("race", "timeline", "teams"),
-          "turnaround": ("race", "timeline", "teams"),
-          "climb": ("race", "bump", "teams")}
+          "streak": ("timeline", "race", "teams"),
+          "turnaround": ("timeline", "race", "teams"),
+          "climb": ("bump", "race", "teams")}
 
 
 def main():

@@ -59,17 +59,23 @@ def accent(finding):
     return HOT if finding["direction"] == "hot" else COLD
 
 
-def titles(finding, subtitle, title=None):
+def titles(finding, path, subtitle, title=None):
     """Wrap a chart's title and subtitle so neither runs off the canvas.
 
-    The headline is the default, but only the lead chart of a finding should
-    carry it: a finding renders two or three charts, and stacked on the blog
-    the same sentence three times reads like a machine wrote the page. The
-    supporting charts pass their own title saying what *they* add, the way the
-    per-team chart always has ("Who's sinking Los Angeles"). Every subtitle
-    names the group, so a chart lifted out on its own still stands up.
+    The lead chart — the finding's first image, the one the blog opens on and
+    the social card uses — carries the headline; every other chart takes the
+    title it passes, saying what *it* adds ("Who's sinking Los Angeles"). A
+    finding renders two or three charts, and stacked on the blog the same
+    sentence three times reads like a machine wrote the page. Which chart
+    leads is IMAGES' order in fandom_analysis, and that order puts the chart
+    that proves the headline first: "worst November on record" sits on the
+    history chart, not on a race where five cities are lower this month.
+    Every subtitle names the group, so a chart lifted out on its own still
+    stands up.
     """
-    return {"title": textwrap.fill(title or finding["headline"], TITLE_WRAP),
+    lead = os.path.basename(path) == finding["images"][0]
+    return {"title": textwrap.fill(finding["headline"] if lead or not title else title,
+                                   TITLE_WRAP),
             "subtitle": textwrap.fill(subtitle, SUBTITLE_WRAP)}
 
 
@@ -103,8 +109,10 @@ def render_race(data, finding, path):
                    color=INK, size=10, fontweight="bold")
         + scale_x_continuous(breaks=[d for d in days if d % 7 == 1],
                              expand=(0.01, 0, 0.06, 1.2))
-        + labs(**titles(finding, f"{finding['label']} vs every other city group — "
-                                 f"cumulative weighted index, {month_name(data)}"),
+        + labs(**titles(finding, path, f"{finding['label']} vs every other city group — "
+                                       f"cumulative weighted index, {month_name(data)}",
+                        f"Where {finding['city']} sits in the field this "
+                        f"{month_name(data).split(' ')[0]}"),
                x=f"day of {month_name(data).split(' ')[0]}",
                caption=CAPTION)
         + spotlight_theme()
@@ -192,7 +200,7 @@ def render_history(data, finding, path):
         + scale_color_manual(values={"up": HOT, "down": COLD}, guide=None)
         + x_scale
         + expand_limits(y=[v * 1.15 for v in (df["weighted"].min(), df["weighted"].max())])
-        + labs(**titles(finding, subtitle, title), caption=CAPTION)
+        + labs(**titles(finding, path, subtitle, title), caption=CAPTION)
         + spotlight_theme()
         + theme(axis_title_x=element_blank(), axis_title_y=element_blank())
     )
@@ -296,7 +304,7 @@ def render_timeline(data, finding, path):
                              breaks=["Win", "Loss"])
         + scale_size_manual(values={True: 3.2, False: 1.8}, guide=None)
         + scale_x_continuous(expand=(0.02, 0, 0.08, 0.8))
-        + labs(**titles(finding, subtitle, title), x="game", caption=CAPTION)
+        + labs(**titles(finding, path, subtitle, title), x="game", caption=CAPTION)
         + spotlight_theme()
         + theme(axis_title_y=element_blank())
     )
@@ -324,7 +332,7 @@ def render_bump(data, finding, path):
         + scale_x_date(date_breaks="1 week", date_labels="%b %-d",
                        expand=(0.02, 0, 0.02, 2.5))
         # a lower rank number is a better place, so to < from is a climb
-        + labs(**titles(finding, f"{finding['label']} — place among all {c['field']} "
+        + labs(**titles(finding, path, f"{finding['label']} — place among all {c['field']} "
                                  f"city groups on the {data['month'][:4]} weighted "
                                  f"index, last {len(df)} days",
                         f"{finding['city']} "
@@ -376,7 +384,7 @@ def render_year(data, finding, path):
                    color=INK, size=9, fontweight="bold")
         + scale_x_continuous(breaks=MONTH_STARTS, labels=MONTH_TICKS,
                              expand=(0.01, 0, 0.09, 0))
-        + labs(**titles(finding, f"{finding['label']} — every game since January 1 "
+        + labs(**titles(finding, path, f"{finding['label']} — every game since January 1 "
                                  f"added up. The dots mark where each year stood on "
                                  f"this date."),
                caption=CAPTION)
@@ -406,7 +414,7 @@ def render_field(data, finding, path):
                    va="center", color=INK, size=9, fontweight="bold")
         + scale_x_continuous(breaks=[1, 25, 50, 75, len(values)],
                              expand=(0.02, 0, 0.10, 0))
-        + labs(**titles(finding, f"{finding['label']} — every city group's "
+        + labs(**titles(finding, path, f"{finding['label']} — every city group's "
                                  f"{data['month'][:4]} weighted index, best to "
                                  f"worst. Metros with several teams appear once "
                                  f"per combination.",
