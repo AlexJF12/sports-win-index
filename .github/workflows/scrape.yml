@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       date:
-        description: "Override date (YYYYMMDD), defaults to yesterday"
+        description: "Scrape exactly this date (YYYYMMDD); blank = the last 3 days"
         required: false
 
 permissions:
@@ -34,7 +34,14 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # Looks back over the last three days, so a failed or skipped run, or a
+      # game that wasn't final yet, is picked up the next morning. A league
+      # that fails to fetch doesn't stop the job: what did come in is still
+      # aggregated and committed, and the last step fails the run afterwards
+      # so the alert still fires.
       - name: Run scraper
+        id: scrape
+        continue-on-error: true
         run: python scrape_scores.py --date "${{ inputs.date }}"
 
       - name: Aggregate city rankings
@@ -45,7 +52,11 @@ jobs:
       # charts, files them into content/posts/<date>/ and rewrites the manifest
       # blog.html reads. The banner race is one of the seven but only on its
       # own days (the 5th, 12th, 19th, 26th and the last of the month).
+      # Skipped when the scrape was partial: a post drawn from a day with a
+      # league missing would publish the wrong numbers. The next run's
+      # lookback fills the day in and posts carry on from there.
       - name: Plan and publish the day's two posts
+        if: steps.scrape.outcome == 'success'
         run: python plan_posts.py --date "${{ inputs.date }}"
 
       # The two posts are announced on Bluesky by .github/workflows/bluesky.yml,
@@ -61,6 +72,12 @@ jobs:
           git commit -m "Add scores for ${{ inputs.date || 'yesterday' }} ($(date -u +%Y-%m-%dT%H:%MZ))"
           git pull --rebase origin "$GITHUB_REF_NAME"   # tolerate pushes that landed mid-run
           git push
+
+      - name: Fail the run if a league didn't scrape
+        if: steps.scrape.outcome == 'failure'
+        run: |
+          echo "::error::The scraper could not fetch every league; what it did get was committed. See the 'Run scraper' step."
+          exit 1
 
       - name: Alert on failure
         if: failure()
