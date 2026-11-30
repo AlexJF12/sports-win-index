@@ -321,8 +321,47 @@ const state = {
   view: (() => { const now = new Date(); return { y: now.getFullYear(), m: now.getMonth() + 1 }; })(),
   teams: null,       // teams.json: league -> {ABBR: display name}
   picks: null,       // league -> abbr
-  scores: {},        // league -> rows
+  scores: {},        // league -> rows, for the seasons loaded so far
+  manifest: null,    // data/manifest.json: league -> years on disk
+  years: new Map(),  // year -> promise of that season's load, so each loads once
+  latest: "",        // YYYYMMDD of the newest score: charts stop here, not at today
 };
+
+// seasons load when the view first needs them: the page opens on this year,
+// and stepping back to 2014 fetches 2014 then, instead of every season since
+// 2010 before anything renders
+function loadYear(y) {
+  if (!state.years.has(y)) {
+    state.years.set(y, Promise.all(LEAGUES.map(async l => {
+      if (!(state.manifest[l] || []).includes(y)) return;
+      const rows = await fetchScores(l, [y]);
+      state.scores[l] = (state.scores[l] || []).concat(rows);
+    })).catch(err => { state.years.delete(y); throw err; }));
+  }
+  return state.years.get(y);
+}
+
+// render once the viewed season is loaded; a click that lands on an older
+// season waits for it, and a stale load never overwrites a newer view
+async function show() {
+  const want = state.view.y;
+  try {
+    await loadYear(want);
+  } catch (err) {
+    loadError(err);
+    return;
+  }
+  if (state.view.y === want) render();
+}
+
+function loadError(err) {
+  const e = document.getElementById("error");
+  e.style.display = "block";
+  // a developer opening the file from disk gets the fix; a visitor gets the cause and a next step
+  e.textContent = location.protocol === "file:"
+    ? `Could not load data (${err.message}). Serve this page over HTTP from the repo root, e.g.: python3 -m http.server`
+    : `Couldn't load the scores (${err.message}). Check your connection and reload the page.`;
+}
 
 function monthKey(v) { return `${v.y}${String(v.m).padStart(2, "0")}`; }
 function monthLabel(v) { return `${MONTHS[v.m - 1]} ${v.y}`; }
@@ -570,15 +609,21 @@ function render() {
   const periodName = yearMode ? String(state.view.y) : monthLabel(state.view);
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  // sparkline span: the viewed period, capped at today
+  // chart span: the viewed period, capped at the newest score — not at today,
+  // or the line runs flat across days that simply aren't scored yet
+  const scored = state.latest
+    ? new Date(+state.latest.slice(0, 4), +state.latest.slice(4, 6) - 1, +state.latest.slice(6, 8))
+    : today;
+  const cap = scored < today ? scored : today;
   let start, end;
   if (yearMode) {
     start = new Date(state.view.y, 0, 1);
-    end = state.view.y === now.getFullYear() ? today : new Date(state.view.y, 11, 31);
+    end = state.view.y === now.getFullYear() ? cap : new Date(state.view.y, 11, 31);
   } else {
     start = new Date(state.view.y, state.view.m - 1, 1);
-    end = cmpMonth(state.view, currentMonth()) === 0 ? today : new Date(state.view.y, state.view.m, 0);
+    end = cmpMonth(state.view, currentMonth()) === 0 ? cap : new Date(state.view.y, state.view.m, 0);
   }
+  if (end < start) end = start;  // the 1st, before its first score
   document.getElementById("month-label").textContent = periodName;
   document.getElementById("prev").disabled = yearMode
     ? state.view.y <= DATA_START.y
@@ -705,7 +750,7 @@ function shiftPeriod(delta) {
     if (m === 13) { m = 1; y++; }
   }
   state.view = { y, m };
-  render();
+  show();
 }
 
 function setScope(scope) {
@@ -727,7 +772,7 @@ async function init() {
   document.getElementById("next").addEventListener("click", () => shiftPeriod(1));
   document.getElementById("month-label").addEventListener("click", () => {
     state.view = currentMonth();
-    render();
+    show();
   });
   document.getElementById("scope-month").addEventListener("click", () => setScope("month"));
   document.getElementById("scope-year").addEventListener("click", () => setScope("year"));
@@ -765,18 +810,22 @@ async function init() {
       fetchJson("my_teams.json"),
       fetchJson("data/manifest.json"),
     ]);
-    const scores = await Promise.all(LEAGUES.map(l => fetchScores(l, manifest[l] || [])));
+    state.manifest = manifest;
     state.teams = teams;
-    LEAGUES.forEach((l, i) => { state.scores[l] = scores[i]; });
     // the nav's floor is whatever the earliest scraped year actually is
     const years = LEAGUES.flatMap(l => manifest[l] || []);
     if (years.length) DATA_START = { y: Math.min(...years), m: 1 };
+    // the season in view, plus the newest season on disk for the scores' date
+    // (on New Year's Day this year has no file yet)
+    const newest = years.length ? Math.max(...years) : state.view.y;
+    await Promise.all([loadYear(state.view.y), loadYear(newest)]);
     const defaults = Object.fromEntries(myTeams.teams.map(t => [t.league, t.abbreviation]));
     state.defaults = defaults;
     state.picks = picksFromUrl(defaults) || loadPicks(defaults);
     syncUrl();
-    const latest = LEAGUES.flatMap(l => state.scores[l].map(r => r.date))
+    const latest = LEAGUES.flatMap(l => state.scores[l] || []).map(r => r.date)
       .reduce((a, b) => (a > b ? a : b), "");
+    state.latest = latest;
     if (latest) {
       document.getElementById("freshness").textContent =
         `Scores through ${fmtDate(latest)}, ${latest.slice(0, 4)} — updated each morning.`;
@@ -784,12 +833,7 @@ async function init() {
     renderPickers();
     render();
   } catch (err) {
-    const e = document.getElementById("error");
-    e.style.display = "block";
-    // a developer opening the file from disk gets the fix; a visitor gets the cause and a next step
-    e.textContent = location.protocol === "file:"
-      ? `Could not load data (${err.message}). Serve this page over HTTP from the repo root, e.g.: python3 -m http.server`
-      : `Couldn't load the scores (${err.message}). Check your connection and reload the page.`;
+    loadError(err);
   }
 }
 init();
