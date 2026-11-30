@@ -4,7 +4,7 @@
 
 A scheduled pipeline that pulls final scores for NFL, NBA, MLB, and NHL games from the previous day via ESPN's public scoreboard API, appends them to per-league CSV files, and commits them to this repo. The CSVs are the data layer for a backend app that answers: *"How many wins have my teams had this month?"*
 
-- **Cadence:** Daily at 10:00 UTC (~5–6am US/Eastern depending on DST) via GitHub Actions
+- **Cadence:** Daily at 08:33 UTC (3:33am US/Eastern in winter, 4:33am in summer) via GitHub Actions
 - **Source:** ESPN's unofficial scoreboard JSON endpoints
 - **Output:** One append-only CSV per league per year (`data/nfl/2026/nfl_scores_2026.csv`, etc.), deduped on `game_id`
 - **Consumer:** Backend app aggregating wins-per-team-per-month
@@ -16,7 +16,7 @@ A reference implementation of the scraper (`scrape_scores.py`) and workflow alre
 ## 1. Architecture
 
 ```
-GitHub Actions (cron, 10:00 UTC)
+GitHub Actions (cron, 08:33 UTC)
         │
         ▼
 scrape_scores.py ──► GET ESPN scoreboard JSON (4 leagues, dates=YYYYMMDD)
@@ -101,7 +101,7 @@ Python 3.12. Single dependency: `requests`. Stdlib `csv`, `argparse`, `logging`,
 
 ### 4.1 Flow (as implemented in the reference script)
 
-1. **Compute target date:** `--date YYYYMMDD` if given, else yesterday in `America/New_York`. Running at 10:00 UTC means every previous-day game (including West Coast extra innings) is long finished.
+1. **Compute target dates:** `--date YYYYMMDD` if given, else the last three days ending yesterday in `America/New_York`, oldest first (`--days N` widens the window), so a failed or skipped run is picked up the next morning. Running at 08:33 UTC (3:33–4:33am ET) means every previous-day game (including West Coast extra innings) is finished.
 2. **Fetch:** For each league, GET the scoreboard with `dates=<target>`. Retry loop: 3 attempts, 15 s timeout, backoff of `5 × attempt` seconds. A league that fails all attempts is logged as an error and skipped; the run continues so partial success still writes what it can, then exits non-zero at the end.
 3. **Flatten:** For each event, keep only completed games; extract home/away competitors, scores, winner, status description. A malformed event is logged and skipped, never fatal.
 4. **Append:** Load existing `game_id`s from the league CSV, write only new rows, creating the file with a header if absent. Returns the count written.
@@ -153,7 +153,7 @@ sports-win-index/
 
 ## 5. GitHub Actions Workflow
 
-10:00 UTC is comfortably after every league's last game ends, and DST only shifts the local run time between 5am and 6am ET — no dual-cron tricks needed.
+08:33 UTC is after every league's last game ends, and DST only shifts the local run time between 3:33am and 4:33am ET — no dual-cron tricks needed. It is off the hour because GitHub delays scheduled runs most at the top of the hour.
 
 ### `scrape.yml`
 
@@ -162,9 +162,12 @@ name: Daily Scores Scrape
 
 on:
   schedule:
-    # 10:00 UTC daily (~5-6am US/Eastern depending on DST) —
-    # comfortably after every league's last game of the previous day finishes.
-    - cron: "0 10 * * *"
+    # 08:33 UTC daily: 3:33am Eastern in winter, 4:33am in summer. Late
+    # West Coast games (extra innings, overtime) are final by then. Off the
+    # hour on purpose: GitHub starts scheduled runs late when it is busy, and
+    # the top of the hour is when it is busiest (runs at 10:00 UTC were
+    # starting 7-12 hours late in November 2026).
+    - cron: "33 8 * * *"
   workflow_dispatch:
     inputs:
       date:
@@ -225,7 +228,7 @@ Notes:
 - The `date` input on `workflow_dispatch` gives **free backfill** — run it manually for any past date. On scheduled runs the input is empty and the script defaults to yesterday (see fix 4.3.3).
 - The `git diff --cached --quiet && exit 0` guard skips the commit on zero-change days (off-season, or a rerun that found nothing new).
 - `git pull --rebase` before push plus the `concurrency` group keep a manual backfill and the nightly run from clobbering each other.
-- The failure step opens a GitHub issue; otherwise a broken scraper fails silently at 5am forever.
+- The failure step opens a GitHub issue; otherwise a broken scraper fails silently before dawn forever.
 - **Scheduled workflow auto-disable:** GitHub disables cron on repos with no activity for 60 days. The daily commit itself counts as activity, so this self-sustains — but if the scraper fails for 60 straight days, the schedule dies. The failure-issue alerting is the mitigation: a human sees the issue long before day 60.
 
 ---

@@ -1,8 +1,8 @@
 name: Share to Bluesky
 
-# Split off from the scrape on purpose. The scrape has to run at 10:00 UTC —
+# Split off from the scrape on purpose. The scrape has to run at 08:33 UTC —
 # it is timed to land after every league's last game of the previous day — and
-# 10:00 UTC is 5-6am Eastern, which is close to the worst hour of the day to
+# 08:33 UTC is 3:33-4:33am Eastern, which is close to the worst hour of the day to
 # post anything. Publishing and announcing want opposite clocks, so the site
 # still updates at dawn and the timeline hears about it in the evening.
 #

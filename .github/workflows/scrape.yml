@@ -2,9 +2,12 @@ name: Daily Scores Scrape
 
 on:
   schedule:
-    # 10:00 UTC daily (~5-6am US/Eastern depending on DST) —
-    # comfortably after every league's last game of the previous day finishes.
-    - cron: "0 10 * * *"
+    # 08:33 UTC daily: 3:33am Eastern in winter, 4:33am in summer. Late
+    # West Coast games (extra innings, overtime) are final by then. Off the
+    # hour on purpose: GitHub starts scheduled runs late when it is busy, and
+    # the top of the hour is when it is busiest (runs at 10:00 UTC were
+    # starting 7-12 hours late in November 2026).
+    - cron: "33 8 * * *"
   workflow_dispatch:
     inputs:
       date:
