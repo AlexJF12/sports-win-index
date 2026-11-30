@@ -12,7 +12,7 @@
     --surface:        #fcfcfb;
     --text-primary:   #0b0b0b;
     --text-secondary: #52514e;
-    --text-muted:     #898781;
+    --text-muted:     #6f6e69;
     --hairline:       #e1e0d9;
     --border:         rgba(11, 11, 11, 0.10);
     --loss:           #d03b3b;
@@ -30,7 +30,7 @@
       --text-muted:     #898781;
       --hairline:       #2c2c2a;
       --border:         rgba(255, 255, 255, 0.10);
-      --loss:           #d03b3b;
+      --loss:           #ea5a52;
       --accent:         #9d6bff;
       --accent-ink:     #12071f;
       --chip:           rgba(255, 255, 255, 0.07);
@@ -136,13 +136,12 @@
 </main>
 
 <script>
-const LEAGUE_EMOJI = { mlb: "⚾", nba: "🏀", nhl: "🏒", nfl: "🏈" };
 
 function slug(city) { return "g-" + city.toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
 
 function roster(g, varying) {
   return g.teams.map(t => {
-    const txt = `${LEAGUE_EMOJI[t.league]} ${t.nickname}`;
+    const txt = t.nickname;
     return varying && varying.has(t.league) ? `<span class="varies">${txt}</span>` : txt;
   }).join(" · ");
 }
@@ -197,7 +196,10 @@ async function init() {
   } catch (err) {
     const e = document.getElementById("error");
     e.style.display = "block";
-    e.textContent = `Could not load city_groups.json (${err.message}). Serve this page over HTTP from the repo root, e.g.: python3 -m http.server`;
+    // a developer opening the file from disk gets the fix; a visitor gets the cause and a next step
+    e.textContent = location.protocol === "file:"
+      ? `Could not load city_groups.json (${err.message}). Serve this page over HTTP from the repo root, e.g.: python3 -m http.server`
+      : `Couldn't load the city groups (${err.message}). Check your connection and reload the page.`;
   }
 }
 init();

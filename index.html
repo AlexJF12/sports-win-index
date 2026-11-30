@@ -5,14 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Banner Month — City Index</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><rect x=%220.5%22 y=%229%22 width=%223.6%22 height=%226%22 rx=%221.3%22 fill=%22%23a5a49c%22/><rect x=%226.2%22 y=%225.5%22 width=%223.6%22 height=%229.5%22 rx=%221.3%22 fill=%22%236f6e69%22/><rect x=%2211.9%22 y=%221%22 width=%223.6%22 height=%2214%22 rx=%221.3%22 fill=%22%237d3ff0%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap">
 <style>
   :root {
     color-scheme: light;
+    --display:        "Oswald", "Bebas Neue", "Arial Narrow", Impact, sans-serif-condensed, sans-serif;  /* the Banners page face, same stylesheet */
     --page:           #f9f9f7;
     --surface:        #fcfcfb;
     --text-primary:   #0b0b0b;
     --text-secondary: #52514e;
-    --text-muted:     #898781;
+    --text-muted:     #6f6e69;
     --hairline:       #e1e0d9;
     --border:         rgba(11, 11, 11, 0.10);
     --win:            #006300;
@@ -20,7 +24,7 @@
     --baseline:       #c3c2b7;
     --deemph:         #c3c2b7;
     --series-1:       #2a78d6;
-    --series-2:       #008300;
+    --series-2:       #8a5a2b;  /* brown, not green: green means "winning" in every score */
     --series-3:       #e87ba4;
     --series-4:       #eda100;
     --series-5:       #1baf7a;
@@ -41,11 +45,11 @@
       --hairline:       #2c2c2a;
       --border:         rgba(255, 255, 255, 0.10);
       --win:            #0ca30c;
-      --loss:           #d03b3b;
+      --loss:           #ea5a52;
       --baseline:       #383835;
       --deemph:         #52514e;
       --series-1:       #3987e5;
-      --series-2:       #008300;
+      --series-2:       #a8896a;
       --series-3:       #d55181;
       --series-4:       #c98500;
       --series-5:       #199e70;
@@ -100,7 +104,7 @@
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
   .page-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  h1 { font-size: 25px; font-weight: 700; letter-spacing: -0.03em; margin: 0; }
+  h1 { font-family: var(--display); font-size: 30px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1; margin: 0; }
   .tagline { color: var(--text-muted); font-size: 13.5px; margin: 5px 0 0; }
   a.glink { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--text-muted); }
   a.glink:hover { border-bottom-style: solid; }
@@ -120,23 +124,23 @@
   .day-box .dom { font-size: 15px; font-weight: 650; color: var(--text-primary); font-variant-numeric: tabular-nums; }
   .day-box.future { opacity: 0.45; border-style: dashed; }
   .day-box.future .dom { color: var(--text-secondary); }
+  .day-box.pending .dom { color: var(--text-muted); }
   .day-box.today { background: var(--accent); border-color: var(--accent); }
   .day-box.today .dow, .day-box.today .dom { color: var(--accent-ink); }
 
   /* the month leads the page: bigger heading, a progress rail, a bigger champion */
   section.hero { margin-bottom: 44px; }
   section.hero .eyebrow {
-    color: var(--accent); font-size: 12px; font-weight: 650;
-    text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px;
+    color: var(--accent); font-size: 14px; font-weight: 650; margin-bottom: 2px;
   }
-  section.hero h2 { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 4px; }
+  section.hero h2 { font-family: var(--display); font-size: 36px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1; margin-bottom: 6px; }
   .month-rail { height: 6px; border-radius: 999px; background: var(--chip); overflow: hidden; margin-bottom: 14px; }
   .month-rail span { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
   section.hero .champ { padding: 18px 20px 18px 24px; }
   section.hero .champ::before { width: 4px; }
-  section.hero .champ .city, section.hero .champ .score { font-size: 34px; }
-  .also { color: var(--text-muted); font-size: 12px; font-weight: 650; text-transform: uppercase;
-    letter-spacing: 0.06em; margin: 0 0 14px; padding-top: 18px; border-top: 1px solid var(--hairline); }
+  section.hero .champ .city, section.hero .champ .score { font-size: 38px; }
+  .also { color: var(--text-secondary); font-size: 14px; font-weight: 650;
+    margin: 0 0 14px; padding-top: 18px; border-top: 1px solid var(--hairline); }
 
   .champ {
     background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
@@ -146,8 +150,8 @@
   }
   /* the winner gets the brand rule down its edge — the one card on the page that does */
   .champ::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); }
-  .champ .city { font-size: 25px; font-weight: 700; letter-spacing: -0.025em; }
-  .champ .score { font-size: 25px; font-weight: 700; letter-spacing: -0.025em; margin-left: auto; font-variant-numeric: tabular-nums; }
+  .champ .city, .champ .score { font-family: var(--display); font-size: 28px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1; }
+  .champ .score { margin-left: auto; font-variant-numeric: tabular-nums; }
   .champ .score.pos { color: var(--win); }
   .champ .score.neg { color: var(--loss); }
   .champ .detail { color: var(--text-muted); font-size: 13px; flex-basis: 100%; }
@@ -177,7 +181,8 @@
   tbody td { transition: background 0.12s ease; }
   tbody tr:hover td { background: var(--chip); }
   td.num { font-variant-numeric: tabular-nums; }
-  td.teams { color: var(--text-muted); font-size: 13px; white-space: normal; }
+  td.teams, .teams-m { color: var(--text-muted); font-size: 13px; white-space: normal; }
+  .teams-m { display: none; margin-top: 2px; }
   .empty { color: var(--text-muted); padding: 18px 14px; }
   .show-more { text-align: center; padding: 9px; border-top: 1px solid var(--hairline); }
   .show-more button {
@@ -196,10 +201,12 @@
 
   .hl-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; color: var(--text-secondary); }
   .hl-row select {
+    flex: 0 1 auto; min-width: 0; max-width: 100%;  /* long roster labels must not push the page sideways on phones */
     padding: 5px 8px; font: inherit; font-size: 13px;
     background: var(--surface); color: var(--text-primary);
     border: 1px solid var(--border); border-radius: 8px;
   }
+  .hl-row label { flex: none; }
   tbody tr.hl td, tbody tr.hl:hover td { background: color-mix(in srgb, var(--highlight) 12%, transparent); }
 
   .fandom-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
@@ -217,14 +224,18 @@
     main { padding: 16px 12px 48px; }
     .bar { padding: 8px 12px; }
     nav { flex-basis: 100%; }
-    h1 { font-size: 21px; }
-    th, td { padding: 7px 10px; }
-    .champ .city, .champ .score { font-size: 21px; }
+    h1 { font-size: 26px; }
+    th, td { padding: 7px 8px; }
+    .teams { display: none; }
+    .teams-m { display: block; }
+    td:last-child, th:last-child { text-align: right; }
+    .hl-row select { font-size: 16px; }  /* 16px keeps iOS from zooming in on focus */
+    .champ .city, .champ .score { font-size: 24px; }
     .week-strip { gap: 4px; }
     .day-box { padding: 6px 2px; }
     .day-box .dom { font-size: 13px; }
-    section.hero h2 { font-size: 24px; }
-    section.hero .champ .city, section.hero .champ .score { font-size: 26px; }
+    section.hero h2 { font-size: 30px; }
+    section.hero .champ .city, section.hero .champ .score { font-size: 30px; }
   }
 </style>
 </head>
@@ -252,13 +263,12 @@
   </div>
   <p class="tagline">Every city fields one team per league. Which one is having a banner month?</p>
   <p id="error"></p>
-  <div id="sections"></div>
+  <div id="sections"><p class="range">Loading this month’s scores…</p></div>
 </main>
 
 <script>
 const LEAGUES = ["mlb", "nba", "nhl", "nfl"];
 const LEAGUE_LABEL = { mlb: "MLB", nba: "NBA", nhl: "NHL", nfl: "NFL" };
-const LEAGUE_EMOJI = { mlb: "⚾", nba: "🏀", nhl: "🏒", nfl: "🏈" };
 // a game's weight: an MLB game's share of the year (365 / 162), scaled up for
 // shorter seasons by the square root of how much shorter they are, so every
 // league's month or season moves the index by about the same amount
@@ -315,13 +325,16 @@ function todayKey() {
 }
 
 // Tue-through-Mon strip of day boxes for the "Best week" section: today is
-// marked, and days without scores yet (after data.reference_date) are dimmed
+// marked, days still to come are dashed, and days already played whose
+// scores aren't in yet are dimmed — a played Sunday is not a future one
 function weekStrip(p) {
   const today = todayKey();
   const boxes = [...dayRange(p.start, p.end)].map(d => {
     const dt = new Date(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8));
-    const cls = d === today ? "today" : d > data.reference_date ? "future" : "";
-    return `<div class="day-box ${cls}">
+    const pending = d > data.reference_date;
+    const cls = d === today ? "today" : d > today ? "future" : pending ? "pending" : "";
+    const title = d > today ? "" : pending ? ` title="Scores not in yet"` : "";
+    return `<div class="day-box ${cls}"${title}>
       <span class="dow">${DAY_ABBR[dt.getDay()]}</span>
       <span class="dom">${dt.getDate()}</span>
     </div>`;
@@ -329,14 +342,18 @@ function weekStrip(p) {
   return `<div class="week-strip">${boxes}</div>`;
 }
 
-// how far through the month today is: "Day 24 of 30" plus a filled rail
+// how far through the month today is: "Day 24 of 30" plus a filled rail.
+// "Final" waits for the scores, not the calendar: on the 30th with scores
+// through the 28th the month is still being played
 function monthProgress(p) {
   const today = todayKey();
   const end = today < p.end ? today : p.end;
   const done = [...dayRange(p.start, end)].length;
   const total = [...dayRange(p.start, p.end)].length;
+  const scored = data.reference_date >= p.end;
   return {
-    label: done >= total ? "Final" : `Day ${done} of ${total}`,
+    label: scored ? "Final"
+      : `Day ${done} of ${total} · scores through ${fmtDate(data.reference_date)}`,
     rail: `<div class="month-rail" role="img" aria-label="Day ${done} of ${total}">
       <span style="width:${(100 * done / total).toFixed(1)}%"></span></div>`,
   };
@@ -394,10 +411,16 @@ function teamRecord(league, abbr, period, through) {
   return { w, l, t };
 }
 
-// each team with its own win-loss record for the period
+// each team with its own win-loss record for the period; a team that hasn't
+// played in it (off-season) is left out — "Angels 0–0" on every November row
+// is noise, and the score already counts only games played
+function playedIn(t, period) {
+  const r = teamRecord(t.league, t.abbr, period);
+  return r.w + r.l + r.t > 0;
+}
 function roster(g, period) {
-  return g.teams.map(t =>
-    `${LEAGUE_EMOJI[t.league]} ${t.nickname} ${fmtRec(teamRecord(t.league, t.abbr, period))}`
+  return g.teams.filter(t => playedIn(t, period)).map(t =>
+    `${t.nickname}\u00a0${fmtRec(teamRecord(t.league, t.abbr, period))}`
   ).join("  ·  ");
 }
 
@@ -452,9 +475,16 @@ function raceChart(period, ranked) {
     let cum = 0;
     return days.map(d => (cum += dayMetric(g.daily[d])));
   };
-  const series = top.map(g => ({
-    name: g.name, color: cityColors[g.city] || SLOT_COLORS[0], values: cumulative(g), g,
-  }));
+  // a city keeps its page-wide color where it can, but no two lines in one
+  // chart share one: past six cities the page-wide slots wrap around, so a
+  // later city takes the first color this chart hasn't used yet
+  const used = new Set();
+  const series = top.map(g => {
+    let color = cityColors[g.city];
+    if (!color || used.has(color)) color = SLOT_COLORS.find(c => !used.has(c)) || SLOT_COLORS[0];
+    used.add(color);
+    return { name: g.name, color, values: cumulative(g), g };
+  });
   // best-year comparison: the picked group joins the chart as a highlighted
   // line; picked from all combinations, not just each city's best one
   const hl = period === "year" && highlightGroup && !top.some(g => g.name === highlightGroup)
@@ -560,8 +590,8 @@ function wireRaceHover() {
       tip.innerHTML = `<div class="tt-date">${fmtDate(days[idx])}</div>` + series.map(s => {
         const v = s.values[idx];
         // each team's record through the hovered day
-        const recs = s.g.teams.map(t =>
-          `${LEAGUE_EMOJI[t.league]} ${fmtRec(teamRecord(t.league, t.abbr, period, days[idx]))}`).join(" · ");
+        const recs = s.g.teams.filter(t => playedIn(t, period)).map(t =>
+          `${LEAGUE_LABEL[t.league]} ${fmtRec(teamRecord(t.league, t.abbr, period, days[idx]))}`).join(" · ");
         return `<div class="tt-row"><span class="swatch" style="background:${s.color};width:8px;height:8px;border-radius:2px;display:inline-block"></span>
           ${s.name}: ${fmtSigned(v, 1)}</div><div class="tt-recs">${recs}</div>`;
       }).join("");
@@ -677,7 +707,7 @@ function render() {
       const isHl = key === "year" && highlightGroup && g.name === highlightGroup;
       return `<tr${isHl ? ' class="hl"' : ""}>
         <td class="num">${cityLink(g, rank)}</td>
-        <td>${cityLink(g)}</td>
+        <td>${cityLink(g)}<div class="teams-m">${roster(g, key)}</div></td>
         <td class="teams">${roster(g, key)}</td>
         <td class="num">${fmtScore(score(g, key))}</td>
       </tr>`;
@@ -710,7 +740,7 @@ function render() {
       ${hlControl}
       ${raceChart(key, ranked)}
       <div class="table-wrap"><table>
-        <thead><tr><th>#</th><th>City</th><th>Teams</th><th>Score</th></tr></thead>
+        <thead><tr><th>#</th><th>City</th><th class="teams">Teams</th><th>Score</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>${ranked.length > TOP_N ? `<div class="show-more">
         <button data-period="${key}">${isExpanded ? `Show top ${TOP_N}` : `Show all ${ranked.length} cities`}</button>
@@ -765,7 +795,7 @@ function fandomCard(title, prefix) {
   const total = picks.reduce((s, p) => s + p.value, 0);
   const cls = total > 0 ? " pos" : total < 0 ? " neg" : "";
   const rows = picks.map(p => `<tr>
-    <td>${LEAGUE_EMOJI[p.league]} ${LEAGUE_LABEL[p.league]}</td>
+    <td>${LEAGUE_LABEL[p.league]}</td>
     <td>${(teams[p.league] || {})[p.abbr] || p.abbr}</td>
     <td class="num">${fmtRec(p.rec)}</td>
     <td class="num">${fmtScore(p.value)}</td>
@@ -800,9 +830,14 @@ async function shareView() {
     try { await navigator.share({ title: document.title, url: location.href }); }
     catch (err) { /* user closed the sheet */ }
   } else {
-    await navigator.clipboard.writeText(location.href);
-    btn.textContent = "Copied!";
-    setTimeout(() => { btn.textContent = "Share"; }, 1500);
+    // clipboard can be blocked (permissions, an http page): say so rather than do nothing
+    try {
+      await navigator.clipboard.writeText(location.href);
+      btn.textContent = "Link copied";
+    } catch (err) {
+      btn.textContent = "Copy the address bar";
+    }
+    setTimeout(() => { btn.textContent = "Share"; }, 2000);
   }
 }
 
@@ -826,9 +861,13 @@ async function init() {
     buildGamesIndex();
     render();
   } catch (err) {
+    document.getElementById("sections").replaceChildren();
     const e = document.getElementById("error");
     e.style.display = "block";
-    e.textContent = `Could not load data (${err.message}). Serve this page over HTTP from the repo root, e.g.: python3 -m http.server`;
+    // a developer opening the file from disk gets the fix; a visitor gets the cause and a next step
+    e.textContent = location.protocol === "file:"
+      ? `Could not load data (${err.message}). Serve this page over HTTP from the repo root, e.g.: python3 -m http.server`
+      : `Couldn't load the scores (${err.message}). Check your connection and reload the page.`;
   }
 }
 init();

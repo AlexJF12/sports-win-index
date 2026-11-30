@@ -5,14 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Teams — Banner Month</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><rect x=%220.5%22 y=%229%22 width=%223.6%22 height=%226%22 rx=%221.3%22 fill=%22%23a5a49c%22/><rect x=%226.2%22 y=%225.5%22 width=%223.6%22 height=%229.5%22 rx=%221.3%22 fill=%22%236f6e69%22/><rect x=%2211.9%22 y=%221%22 width=%223.6%22 height=%2214%22 rx=%221.3%22 fill=%22%237d3ff0%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap">
 <style>
   :root {
     color-scheme: light;
+    --display:        "Oswald", "Bebas Neue", "Arial Narrow", Impact, sans-serif-condensed, sans-serif;  /* the Banners page face, same stylesheet */
     --page:           #f9f9f7;
     --surface:        #fcfcfb;
     --text-primary:   #0b0b0b;
     --text-secondary: #52514e;
-    --text-muted:     #898781;
+    --text-muted:     #6f6e69;
     --hairline:       #e1e0d9;
     --border:         rgba(11, 11, 11, 0.10);
     --win:            #006300;
@@ -35,7 +39,7 @@
       --hairline:       #2c2c2a;
       --border:         rgba(255, 255, 255, 0.10);
       --win:            #0ca30c;
-      --loss:           #d03b3b;
+      --loss:           #ea5a52;
       --spark:          #52514e;
       --baseline:       #383835;
       --trend:          #3987e5;
@@ -88,7 +92,7 @@
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
   .page-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  h1 { font-size: 25px; font-weight: 700; letter-spacing: -0.03em; margin: 0; }
+  h1 { font-family: var(--display); font-size: 30px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1; margin: 0; }
   .tagline { color: var(--text-muted); font-size: 13.5px; margin: 5px 0 0; }
   .share-btn {
     background: var(--surface); color: var(--text-secondary);
@@ -99,6 +103,7 @@
   .share-btn:hover { color: var(--text-primary); border-color: var(--accent); }
   .as-of { color: var(--text-muted); font-size: 13px; margin: 6px 0 0; }
   .metric-note { color: var(--text-muted); font-size: 12px; margin-top: 6px; }
+  .metric-note a { color: var(--text-secondary); }
 
   .controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; }
   .scope {
@@ -146,10 +151,19 @@
     main { padding: 16px 12px 48px; }
     .bar { padding: 8px 12px; }
     nav { flex-basis: 100%; }
-    h1 { font-size: 21px; }
-    th, td { padding: 8px 10px; }
-    .col-status, .col-pts { display: none; }
-    .hero .num { font-size: 46px; }
+    h1 { font-size: 26px; }
+    th, td { padding: 8px 4px; }
+    th:first-child, td:first-child { padding-left: 10px; }
+    th:last-child, td:last-child { padding-right: 10px; }
+    table { font-size: 13px; }
+    table th { letter-spacing: 0; }
+    td .res { min-width: 0; }
+    /* one pick per league, so on a phone the league names your team: the
+       League column folds into the matchup ("NHL at STL") and the W/L and
+       running total stay on screen */
+    .col-pts, .col-league, .who, .extra { display: none; }
+    td .who-m { display: inline; }  /* outranks the base .who-m rule further down */
+    .hero .num { font-size: 56px; }
   }
 
   .pickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 20px 0 28px; }
@@ -162,8 +176,8 @@
 
   .hero { text-align: center; margin: 8px 0 28px; }
   .hero .num {
-    font-size: 60px; font-weight: 700; line-height: 1.05;
-    letter-spacing: -0.04em; font-variant-numeric: tabular-nums;
+    font-family: var(--display); font-size: 72px; font-weight: 600; text-transform: uppercase;
+    line-height: 1; letter-spacing: 0.01em; font-variant-numeric: tabular-nums;
   }
   .hero .caption { color: var(--text-secondary); margin-top: 2px; }
 
@@ -192,8 +206,8 @@
   .tile .label { font-size: 13px; color: var(--text-secondary); }
   .tile .league { color: var(--text-muted); }
   .tile .value {
-    font-size: 34px; font-weight: 700; margin: 2px 0 0;
-    letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+    font-family: var(--display); font-size: 36px; font-weight: 600; text-transform: uppercase;
+    line-height: 1.05; margin: 4px 0 0; letter-spacing: 0.01em; font-variant-numeric: tabular-nums;
   }
   .tile .value.pos { color: var(--win); }
   .tile .value.neg { color: var(--loss); }
@@ -213,6 +227,10 @@
   .res.W { color: var(--win); }
   .res.L { color: var(--loss); }
   .res.T { color: var(--text-secondary); }
+  .res { display: inline-block; min-width: 1.1em; }
+  .extra { color: var(--text-muted); font-size: 12px; }
+  .who-m { display: none; }
+  th.num, td.col-pts, td.num:last-child { text-align: right; }
   .empty { color: var(--text-muted); padding: 18px 14px; }
   #error { color: var(--loss); margin: 24px 0; display: none; }
 </style>
@@ -272,7 +290,7 @@
   <div class="table-wrap">
     <table>
       <thead>
-        <tr><th>Date</th><th>League</th><th>Matchup</th><th>Score</th><th>Result</th><th class="col-status">Status</th><th class="col-pts">Pts</th><th>Total</th></tr>
+        <tr><th>Date</th><th class="col-league">League</th><th>Matchup</th><th>Result</th><th class="num col-pts">Pts</th><th class="num">Total</th></tr>
       </thead>
       <tbody id="games-body"></tbody>
     </table>
@@ -284,7 +302,6 @@
 <script>
 const LEAGUES = ["mlb", "nba", "nhl", "nfl"];
 const LEAGUE_LABEL = { mlb: "MLB", nba: "NBA", nhl: "NHL", nfl: "NFL" };
-const LEAGUE_EMOJI = { mlb: "⚾", nba: "🏀", nhl: "🏒", nfl: "🏈" };
 // a game's weight: an MLB game's share of the year (365 / 162), scaled up for
 // shorter seasons by the square root of how much shorter they are, so every
 // league's month or season moves the index by about the same amount
@@ -527,7 +544,7 @@ function wireCombinedHover() {
         if (g.league !== league || g.date > days[idx]) continue;
         if (g.res === "W") w++; else if (g.res === "T") t++; else l++;
       }
-      return `<div class="tt-rec">${LEAGUE_EMOJI[league]} ${fmtRec(w, l, t)}</div>`;
+      return `<div class="tt-rec">${LEAGUE_LABEL[league]} ${fmtRec(w, l, t)}</div>`;
     }).join("");
     tip.innerHTML = `<div class="tt-date">${fmtDate(days[idx])}</div>` +
       `<div>${fmtSigned(v, dec)}</div>${recs}`;
@@ -588,7 +605,7 @@ function render() {
       : `No games this ${yearMode ? "year" : "month"}`;
     const valueClass = games.length ? (value > 0 ? " pos" : value < 0 ? " neg" : "") : "";
     tiles.push(`<div class="tile">
-      <div class="label">${name} <span class="league">· ${LEAGUE_EMOJI[league]} ${LEAGUE_LABEL[league]}</span></div>
+      <div class="label">${name} <span class="league">· ${LEAGUE_LABEL[league]}</span></div>
       <div class="value${valueClass}">${games.length ? fmtSigned(value, decimals) : "–"}</div>
       <div class="record">${record}</div>
       ${sparkline(games, start, end)}
@@ -617,6 +634,13 @@ function render() {
   const visible = truncated ? allGames.slice(0, LOG_LIMIT) : allGames;
   const body = document.getElementById("games-body");
   let lastMonth = null;
+  // only final games are stored, so a Status column read "Final" on every row;
+  // what it carried beyond that (OT, a shootout, extra innings) rides on the score
+  const extra = status => {
+    const tag = (status || "").split("/")[1];
+    if (!tag) return "";
+    return ` <span class="extra">${/^\d+$/.test(tag) ? `${tag} inn` : tag}</span>`;
+  };
   body.innerHTML = visible.map(g => {
     const opp = g.away_team === g.team ? `at ${g.home_team}` : `vs ${g.away_team}`;
     const score = g.res === "W" || (g.res === "T")
@@ -626,19 +650,17 @@ function render() {
     if (yearMode) {
       const m = g.date.slice(0, 6);
       if (lastMonth !== null && m !== lastMonth) {
-        sep = `<tr class="sep"><td colspan="8">${MONTHS[+m.slice(4, 6) - 1]}</td></tr>`;
+        sep = `<tr class="sep"><td colspan="6">${MONTHS[+m.slice(4, 6) - 1]}</td></tr>`;
       } else if (lastMonth === null) {
-        sep = `<tr class="sep"><td colspan="8">${MONTHS[+m.slice(4, 6) - 1]}</td></tr>`;
+        sep = `<tr class="sep"><td colspan="6">${MONTHS[+m.slice(4, 6) - 1]}</td></tr>`;
       }
       lastMonth = m;
     }
     return `${sep}<tr>
       <td>${fmtDate(g.date)}</td>
-      <td>${LEAGUE_EMOJI[g.league]} ${LEAGUE_LABEL[g.league]}</td>
-      <td>${g.team} ${opp}</td>
-      <td class="num">${score}</td>
-      <td><span class="res ${g.res}">${g.res}</span></td>
-      <td class="col-status">${g.status}</td>
+      <td class="col-league">${LEAGUE_LABEL[g.league]}</td>
+      <td><span class="who">${g.team}</span><span class="who-m">${LEAGUE_LABEL[g.league]}</span> ${opp}</td>
+      <td class="num"><span class="res ${g.res}">${g.res}</span> ${score}${extra(g.status)}</td>
       <td class="num col-pts">${g.pts ? fmtSigned(g.pts, decimals) : "0"}</td>
       <td class="num">${fmtSigned(g.cum, decimals)}</td>
     </tr>`;
@@ -727,9 +749,14 @@ async function init() {
       try { await navigator.share({ title: document.title, url: location.href }); }
       catch (err) { /* user closed the sheet */ }
     } else {
-      await navigator.clipboard.writeText(location.href);
-      btn.textContent = "Copied!";
-      setTimeout(() => { btn.textContent = "Share"; }, 1500);
+      // clipboard can be blocked (permissions, an http page): say so rather than do nothing
+      try {
+        await navigator.clipboard.writeText(location.href);
+        btn.textContent = "Link copied";
+      } catch (err) {
+        btn.textContent = "Copy the address bar";
+      }
+      setTimeout(() => { btn.textContent = "Share"; }, 2000);
     }
   });
   try {
@@ -759,7 +786,10 @@ async function init() {
   } catch (err) {
     const e = document.getElementById("error");
     e.style.display = "block";
-    e.textContent = `Could not load data (${err.message}). Serve this page over HTTP from the repo root, e.g.: python3 -m http.server`;
+    // a developer opening the file from disk gets the fix; a visitor gets the cause and a next step
+    e.textContent = location.protocol === "file:"
+      ? `Could not load data (${err.message}). Serve this page over HTTP from the repo root, e.g.: python3 -m http.server`
+      : `Couldn't load the scores (${err.message}). Check your connection and reload the page.`;
   }
 }
 init();
