@@ -1,10 +1,171 @@
 {
- "generated": "2026-11-29",
+ "generated": "2026-12-02",
  "retain_days": 90,
  "base_url": "https://alexjf12.github.io/sports-win-index",
  "archive": null,
  "archived_count": 0,
  "posts": [
+  {
+   "date": "2026-12-01",
+   "kind": "hotcold",
+   "title": "Chicago has won 9 straight. Baltimore has lost 7 straight.",
+   "dek": "The longest active runs in every city, through December 1, 2026",
+   "hook": "\ud83d\udd25 Chicago: 9 straight wins (Bulls 4, Blackhawks 4, Bears 1)\n\ud83e\uddca Baltimore: 7 straight losses (Ravens)\nWhich fans are enjoying this more? (Easy one.)",
+   "score": 0.55,
+   "cities": [
+    "Chicago",
+    "Baltimore"
+   ],
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "Hottest",
+       "value": "Chicago: Cubs/Bulls/Blackhawks/Bears \u2014 9 straight wins since November 23, 2026, +32.3 weighted"
+      },
+      {
+       "label": "Coldest",
+       "value": "Baltimore: Orioles/Ravens \u2014 7 straight losses since October 18, 2026, -48.7 weighted"
+      },
+      {
+       "label": "How a run is counted",
+       "value": "Every game by every team in the group, in the order they were played. One loss by any of them ends it."
+      }
+     ],
+     "table": {
+      "columns": [
+       "Run",
+       "City",
+       "Teams in it",
+       "Since"
+      ],
+      "rows": [
+       [
+        "W9",
+        "Chicago",
+        "Bulls 4, Blackhawks 4, Bears 1",
+        "November 23, 2026"
+       ],
+       [
+        "W6",
+        "Houston",
+        "Rockets 5, Texans 1",
+        "November 23, 2026"
+       ],
+       [
+        "W5",
+        "Raleigh",
+        "Hurricanes",
+        "November 21, 2026"
+       ],
+       [
+        "W4",
+        "Portland",
+        "Trail Blazers",
+        "November 23, 2026"
+       ],
+       [
+        "W3",
+        "Miami",
+        "Heat 2, Panthers 1",
+        "November 29, 2026"
+       ],
+       [
+        "L7",
+        "Baltimore",
+        "Ravens",
+        "October 18, 2026"
+       ],
+       [
+        "L5",
+        "Cleveland",
+        "Cavaliers 4, Browns 1",
+        "November 23, 2026"
+       ],
+       [
+        "L5",
+        "Montreal",
+        "Canadiens",
+        "November 21, 2026"
+       ],
+       [
+        "L5",
+        "Phoenix",
+        "Suns 4, Cardinals 1",
+        "November 25, 2026"
+       ],
+       [
+        "L5",
+        "Vancouver",
+        "Canucks",
+        "November 22, 2026"
+       ]
+      ]
+     },
+     "images": [
+      {
+       "file": "hotcold-runs.png",
+       "caption": "The five longest active winning runs and the five longest active losing runs, one bar per city.",
+       "alt": "The longest active runs in every city, through December 1, 2026 \u2014 The five longest active winning runs and the five longest active losing runs, one bar per city"
+      }
+     ]
+    }
+   ],
+   "slot": 2,
+   "page": "content/posts/2026-12-01/hotcold.html"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "h2h",
+   "title": "Los Angeles vs Minnesota: who's had the better 2026?",
+   "dek": "Dodgers/Lakers/Ducks/Rams against Twins/Timberwolves/Wild/Vikings, through December 1",
+   "hook": "Los Angeles or Minnesota: who's had the better 2026?\nLos Angeles: 206-144 (2nd of 49 cities) \u00b7 Minnesota: 181-156 (6th)\nDec 1: Wild 5, Ducks 4.",
+   "score": 0.872,
+   "cities": [
+    "Los Angeles",
+    "Minnesota"
+   ],
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "Los Angeles",
+       "value": "Los Angeles: Dodgers/Lakers/Ducks/Rams \u2014 206-144, +182.4 weighted, 2nd of 49"
+      },
+      {
+       "label": "Minnesota",
+       "value": "Minnesota: Twins/Timberwolves/Wild/Vikings \u2014 181-156, +109.2 weighted, 6th of 49"
+      },
+      {
+       "label": "The gap",
+       "value": "Los Angeles by 73.2"
+      },
+      {
+       "label": "December 1",
+       "value": "Wild 5, Ducks 4"
+      },
+      {
+       "label": "Meetings in 2026",
+       "value": "7 \u2014 Los Angeles 4, Minnesota 3"
+      }
+     ],
+     "table": null,
+     "images": [
+      {
+       "file": "h2h-year.png",
+       "caption": "Both cities' cumulative weighted index this year, every game since January 1 added up.",
+       "alt": "Dodgers/Lakers/Ducks/Rams against Twins/Timberwolves/Wild/Vikings, through December 1 \u2014 Both cities' cumulative weighted index this year, every game since January 1 added up"
+      }
+     ]
+    }
+   ],
+   "slot": 1,
+   "page": "content/posts/2026-12-01/h2h.html"
+  },
   {
    "date": "2026-11-28",
    "kind": "timemachine",

@@ -1,35 +1,36 @@
-# Fandom spotlight — 2026-11-28
+# Fandom spotlight — 2026-12-01
 
-## 1. 🔄 Tampa Bay's November has come apart: 8-3 before this week, 1-4 since
-*Tampa Bay: Rays/Lightning/Buccaneers* · `turnaround`
+## 1. 🧊 Vancouver is having its worst year on record — 79th of 88 this year
+*Vancouver: Canucks* · `year`
 
-- **Before this week:** 8-3, +15.8 weighted (+1.44 per game)
-- **Since:** 1-4, -13.3 weighted (-2.66 per game)
-- **This month (through November 28):** 9-7, +2.5 weighted
-- **Last 7 days:** 1-4, -13.3 weighted
-- **Driving it this week:** Buccaneers (0-1, -7.0)
+- **2026 so far (through December 1):** 15-58, -136.2 weighted — the worst of the 17 years on record, at the same point
+- **Against the field:** 79th of 88 city groups on the year (10th percentile)
+- **This month (through December 1):** 0-1, -3.2 weighted
+- **Last 7 days:** 0-4, -12.7 weighted
+- **Driving it this week:** Canucks (0-4, -12.7)
+- **Active streaks:** Canucks L5
 
-Images: `tampa-bay_race.png` · `tampa-bay_timeline.png` · `tampa-bay_teams.png`
+Images: `vancouver_year.png` · `vancouver_field.png`
 
-## 2. 🧊 Sacramento is having its worst year on record — 85th of 88 this year
+## 2. 📈 Chicago's teams have won 9 straight — their longest since May 8, 2026
+*Chicago: Cubs/Bulls/Blackhawks/Bears* · `streak`
+
+- **The run:** 9 straight wins since November 23, 2026, +32.3 weighted (previous best 11)
+- **This month (through December 1):** 1-0, +3.2 weighted
+- **Last 7 days:** 8-0, +29.1 weighted
+- **Driving it this week:** Blackhawks (4-0, +12.7)
+- **Active streaks:** Bulls W4, Blackhawks W6, Bears W6
+
+Images: `chicago-1_timeline.png` · `chicago-1_teams.png`
+
+## 3. 🧊 Sacramento is having its worst year on record — 85th of 88 this year
 *Sacramento: Athletics/Kings* · `year`
 
-- **2026 so far (through November 28):** 80-148, -184.3 weighted — the worst of the 17 years on record, at the same point
+- **2026 so far (through December 1):** 80-151, -193.8 weighted — the worst of the 17 years on record, at the same point
 - **Against the field:** 85th of 88 city groups on the year (3rd percentile)
-- **This month (through November 28):** 2-10, -25.3 weighted
-- **Last 7 days:** 0-2, -6.3 weighted
-- **Driving it this week:** Kings (0-2, -6.3)
+- **Last 7 days:** 0-3, -9.5 weighted
+- **Driving it this week:** Kings (0-3, -9.5)
+- **Active streaks:** Kings L4
 
 Images: `sacramento_year.png` · `sacramento_field.png`
-
-## 3. 🥶 Baltimore is having its worst November on record
-*Baltimore: Orioles/Ravens* · `month`
-
-- **This month (through November 28):** 0-4, -27.8 weighted — the worst November of the 17 on record
-- **vs all months:** tied for the 7th-worst of 157 months on record (4th percentile)
-- **Last 7 days:** 0-1, -7.0 weighted
-- **Driving it this week:** Ravens (0-1, -7.0)
-- **Active streaks:** Ravens L6
-
-Images: `baltimore_race.png` · `baltimore_history.png` · `baltimore_teams.png`
 

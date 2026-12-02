@@ -1,33 +1,23 @@
 {
- "date": "2026-11-28",
+ "date": "2026-12-01",
  "year": 2026,
- "city": "Los Angeles",
- "label": "Los Angeles: Angels/Clippers/Ducks/Chargers",
+ "city": "Salt Lake City",
+ "label": "Salt Lake City: Jazz/Mammoth",
  "season": {
-  "w": 138,
-  "l": 186,
+  "w": 57,
+  "l": 92,
   "t": 0,
-  "games": 324
+  "games": 149
  },
  "recent": {
-  "w": 11,
-  "l": 22,
+  "w": 10,
+  "l": 20,
   "t": 0,
-  "games": 33,
+  "games": 30,
   "longest": {
    "type": "L",
-   "length": 9
+   "length": 13
   }
  },
- "month": {
-  "w": 11,
-  "l": 21,
-  "t": 0,
-  "games": 32,
-  "name": "November",
-  "in_progress": true,
-  "place": 16,
-  "worse": 1,
-  "field": 17
- }
+ "month": null
 }
