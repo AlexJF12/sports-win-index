@@ -1,22 +1,22 @@
 {
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "year": 2026,
- "city": "Salt Lake City",
- "label": "Salt Lake City: Jazz/Mammoth",
+ "city": "Boston",
+ "label": "Boston: Red Sox/Celtics/Bruins/Patriots",
  "season": {
-  "w": 57,
-  "l": 92,
+  "w": 192,
+  "l": 141,
   "t": 0,
-  "games": 149
+  "games": 333
  },
  "recent": {
-  "w": 10,
-  "l": 20,
+  "w": 15,
+  "l": 14,
   "t": 0,
-  "games": 30,
+  "games": 29,
   "longest": {
-   "type": "L",
-   "length": 13
+   "type": "W",
+   "length": 4
   }
  },
  "month": null

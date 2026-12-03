@@ -1,16 +1,17 @@
-# City of the day — Salt Lake City
-*Salt Lake City: Jazz/Mammoth* · 2026-12-01
+# City of the day — Boston
+*Boston: Red Sox/Celtics/Bruins/Patriots* · 2026-12-02
 
-- **2026 so far:** 57-92, -110.8 weighted over 149 games; longest run 13 straight losses
-- **Order of results:** about as clumped as coin flips (-0.3)
-- **Earlier seasons (full-year weighted):** 2010 +91.8, 2011 -53.8, 2012 +6.3, 2013 -25.3, 2014 -88.7, 2015 +3.2, 2016 +28.5, 2017 +12.7, 2018 +53.8, 2019 +79.2, 2020 +19.0, 2021 +158.3, 2022 -12.7, 2023 -38.0, 2024 -117.2, 2025 -139.3
-- **Last 30 days:** 10-20, -31.7 weighted; longest run 13 straight losses
-- **Window opens:** November 2, 2026
+- **2026 so far:** 192-141, +167.5 weighted over 333 games; longest run 14 straight wins
+- **Order of results:** about as clumped as coin flips (+0.3)
+- **Earlier seasons (full-year weighted):** 2010 +181.0, 2011 +223.5, 2012 +66.1, 2013 +210.9, 2014 -46.4, 2015 +96.2, 2016 +158.0, 2017 +292.6, 2018 +286.6, 2019 +254.7, 2020 +21.1, 2021 +105.0, 2022 +222.8, 2023 +165.2, 2024 +104.0, 2025 +167.3
+- **Last 30 days:** 15-14, -0.6 weighted; longest run 4 straight wins
+- **Window opens:** November 4, 2026
 
 | Team | Last 30 days | Weighted | Longest run |
 |---|---|---|---|
-| Jazz | 4-12 | -25.3 | 8 straight losses |
-| Mammoth | 6-8 | -6.3 | 6 straight losses |
+| Celtics | 9-6 | +9.5 | 6 straight wins |
+| Bruins | 5-6 | -3.2 | 3 straight losses |
+| Patriots | 1-2 | -7.0 | 2 straight losses |
 
 Images: `season.png` · `form.png`
 
