@@ -1,22 +1,22 @@
 {
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "year": 2026,
- "city": "Boston",
- "label": "Boston: Red Sox/Celtics/Bruins/Patriots",
+ "city": "Calgary",
+ "label": "Calgary: Flames",
  "season": {
-  "w": 192,
-  "l": 141,
+  "w": 28,
+  "l": 44,
   "t": 0,
-  "games": 333
+  "games": 72
  },
  "recent": {
-  "w": 15,
-  "l": 14,
+  "w": 5,
+  "l": 10,
   "t": 0,
-  "games": 29,
+  "games": 15,
   "longest": {
-   "type": "W",
-   "length": 4
+   "type": "L",
+   "length": 3
   }
  },
  "month": null

@@ -207,3 +207,4 @@ date,league,game_id,away_team,away_score,home_team,home_score,winner,status
 20261129,nfl,401873091,SEA,17,SF,20,SF,Final
 20261129,nfl,401873086,LV,16,CLE,13,LV,Final
 20261130,nfl,401873094,CAR,38,TB,20,CAR,Final
+20261203,nfl,401873096,KC,17,LAR,10,KC,Final
