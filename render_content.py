@@ -15,13 +15,15 @@ race and teams charts; the middle one depends on what the detector found:
                         every month on record — or every July on record when
                         the calendar lane won — current month highlighted
     <slug>_timeline.png (streak) who won each game of the run: a lane per team,
-                        a tile per game with the opponent and the score
+                        a tile per game with the opponent and the score — or,
+                        when one team ran it alone, a grid of cards
                         (turnaround) game by game, result-colored, with the
                         last-7-day flip picked out
     <slug>_bump.png     (climb) place in the year-to-date standings over the
                         last 30 days, featured group against the field
 
-Charts are plotnine (grammar of graphics), 1600x900 at 2x, light surface.
+Charts are plotnine (grammar of graphics), 1600x900 at 2x, light surface —
+all but the streak chart, a layout of tiles drawn in matplotlib directly.
 
 Usage:
     python render_content.py                 # newest folder under content/
@@ -36,14 +38,16 @@ import textwrap
 from datetime import datetime
 
 import pandas as pd
+from matplotlib.figure import Figure
 from matplotlib.font_manager import FontProperties
+from matplotlib.patches import FancyBboxPatch
 from matplotlib.textpath import TextPath
 from plotnine import (aes, annotate, coord_flip, element_blank, expand_limits,
-                      geom_col, geom_hline, geom_line, geom_point, geom_rect,
-                      geom_segment, geom_step, geom_text, geom_vline, ggplot,
-                      labs, position_dodge, scale_color_manual,
-                      scale_fill_manual, scale_size_manual, scale_x_continuous,
-                      scale_x_date, scale_y_continuous, scale_y_reverse, theme)
+                      geom_col, geom_hline, geom_line, geom_point, geom_segment,
+                      geom_step, geom_text, geom_vline, ggplot, labs,
+                      position_dodge, scale_color_manual, scale_fill_manual,
+                      scale_size_manual, scale_x_continuous, scale_x_date,
+                      scale_y_reverse, theme)
 
 from chart_theme import (BASELINE, CAPTION, COLD, FIELD, GRID, HOT, INK, INK_2,
                          MONTH_STARTS, MONTH_TICKS, MUTED, SURFACE, clear_of,
@@ -275,17 +279,22 @@ def render_teams(data, finding, path):
 
 
 STREAK_TEXT = {"W": "win", "L": "loss", "T": "tie"}
-CHART_W = 7.6           # inches of the 8in canvas the lanes and their names get
 NAME_PT, DATE_PT, HEAD_PT = 12, 7.5, 11
+
+# The streak chart is drawn straight onto the canvas in inches rather than
+# through plotnine: it is a layout of tiles, not data on axes, and a tile is
+# only right when its text is measured against it. Title, subtitle and caption
+# match spotlight_theme so it sits beside the other charts as one set.
+FIG_W, FIG_H, MARGIN = 8.0, 4.5, 0.24
+TILE_ROUND = 0.05       # corner radius, inches
+GRID_MAX = 1.15         # the largest a card gets in the one-team grid
+SANS = "sans-serif"     # what plotnine draws in, whatever matplotlibrc prefers
 
 
 def text_inches(text, size, weight="normal"):
     """How wide a label prints, so the layout can make room for the longest
     team name rather than guess at it ("Timberwolves" is twice "Bears")."""
-    # plotnine draws in the generic sans-serif whatever matplotlibrc prefers,
-    # so measure in that and not in rcParams' first choice
-    path = TextPath((0, 0), text, size=size,
-                    prop=FontProperties(family="sans-serif", weight=weight))
+    path = TextPath((0, 0), text, size=size, prop=FontProperties(family=SANS, weight=weight))
     return path.get_extents().width / 72
 
 
@@ -299,27 +308,38 @@ def matchup(game):
     return f"{'vs' if game.get('home') else '@'} {game['opponent']}"
 
 
-TILE_PT = (8.5, 7.5, 6.5)
+TILE_PT = (13, 12, 11, 10, 9, 8.5, 8, 7.5, 6.5)
+READABLE_PT = 8         # below this a tile gives up words before type size
 
 
-def tile_text(games, tile_in):
-    """What the tiles can say at this width: (top lines, score lines or None,
-    type size). The matchup over the score where every tile fits them, then
-    the bare opponent over the score, then either without it, then nothing —
-    measured, because "@ WPG" and "vs NY" are not the same width and a word
-    cut by its tile reads as a bug."""
-    room = tile_in - 0.05
+def tile_text(games, tile_in, tile_h=None, max_pt=11):
+    """What the tiles can say at this size: (top lines, score lines or None,
+    type size). The matchup over the score where every tile fits them at a
+    readable size, then the bare opponent over the score, then either without
+    it, then nothing — each at the largest size that fits every tile, because
+    "@ WPG" and "vs NY" are not the same width and a word cut by its tile
+    reads as a bug. With `tile_h`, two lines have to fit the height as well."""
+    room = tile_in - 0.08
     def fits(texts, size, weight="normal"):
         return all(text_inches(t, size, weight) <= room for t in texts if t)
+    def tall_enough(size, two):
+        if tile_h is None:
+            return True
+        return (size + (size - 1 if two else 0)) * 1.3 / 72 + 0.08 <= tile_h
     full = [matchup(g) for g in games]
     bare = [g["opponent"] for g in games]
     scores = [g.get("score") or "" for g in games]
-    # the score is worth more than the "vs"/"@", and both are worth more than
-    # the last point of type size
-    for top, with_score, sizes in ((full, True, TILE_PT[:2]), (bare, True, TILE_PT[:2]),
-                                   (full, False, TILE_PT[:2]), (bare, False, TILE_PT)):
+    has_scores = any(scores)
+    sizes = [pt for pt in TILE_PT if pt <= max_pt]
+    for top, with_score, floor in ((full, True, READABLE_PT), (bare, True, READABLE_PT),
+                                   (full, False, READABLE_PT), (bare, False, 0)):
+        if with_score and not has_scores:
+            continue
         for size in sizes:
-            if fits(top, size, "bold") and (not with_score or fits(scores, size - 1)):
+            if size < floor:
+                break
+            if (fits(top, size, "bold") and tall_enough(size, with_score)
+                    and (not with_score or fits(scores, size - 1))):
                 return top, scores if with_score else None, size
     return None, None, TILE_PT[-1]
 
@@ -352,160 +372,250 @@ def game_counts(n, fixed, size, col_in):
     return sorted(x for x, _, _ in kept if 1 <= x <= n)
 
 
+def grid_shape(cells, width, height, gap):
+    """(columns, rows, card size) for the one-team grid: the largest square
+    cards the space allows, but one row — the run as a chain — whenever that
+    costs less than a tenth of the size."""
+    shapes = []
+    for cols in range(1, cells + 1):
+        rows = -(-cells // cols)
+        size = min((width + gap) / cols - gap, (height + gap) / rows - gap, GRID_MAX)
+        shapes.append((cols, rows, size))
+    best = max(size for _, _, size in shapes)
+    return min((s for s in shapes if s[2] >= 0.9 * best), key=lambda s: (s[1], -s[2]))
+
+
+class Canvas:
+    """An 8x4.5in figure whose axes are its own inches, y up from the bottom."""
+
+    def __init__(self):
+        self.fig = Figure(figsize=(FIG_W, FIG_H), dpi=200, facecolor=SURFACE)
+        self.ax = self.fig.add_axes([0, 0, 1, 1])
+        self.ax.set_xlim(0, FIG_W)
+        self.ax.set_ylim(0, FIG_H)
+        self.ax.axis("off")
+
+    def text(self, x, y, s, size, color, weight="normal", **kw):
+        kw.setdefault("ha", "center")
+        kw.setdefault("va", "center")
+        self.ax.text(x, y, s, fontsize=size, color=color, fontweight=weight,
+                     family=SANS, **kw)
+
+    def box(self, x, y, w, h, fill, edge=None, lw=0, dashed=False, r=TILE_ROUND,
+            alpha=1.0):
+        self.ax.add_patch(FancyBboxPatch(
+            (x, y), w, h, boxstyle=f"round,pad=0,rounding_size={min(r, w / 2, h / 2)}",
+            facecolor=fill, edgecolor=edge or "none", linewidth=lw, alpha=alpha,
+            linestyle=(0, (3, 2)) if dashed else "solid"))
+
+    def frame(self, title, subtitle, caption):
+        """Title, subtitle and caption as spotlight_theme sets them; returns
+        the (top, bottom) of the space left between them for the chart."""
+        y = FIG_H - MARGIN
+        self.text(MARGIN, y, title, 14, INK, "bold", ha="left", va="top", linespacing=1.15)
+        y -= (title.count("\n") + 1) * 14 * 1.15 * 1.17 / 72 + 0.1
+        self.text(MARGIN, y, subtitle, 10, INK_2, ha="left", va="top", linespacing=1.25)
+        y -= (subtitle.count("\n") + 1) * 10 * 1.25 * 1.17 / 72
+        self.text(FIG_W - MARGIN, MARGIN, caption, 6.5, MUTED, ha="right", va="bottom")
+        return y - 0.3, MARGIN + 6.5 * 1.2 / 72 + 0.2
+
+    def save(self, path):
+        self.fig.savefig(path, dpi=200, facecolor=SURFACE)
+
+
+def plural(word, n):
+    return f"{n} {word}" if n == 1 else f"{n} {word}{'es' if word == 'loss' else 's'}"
+
+
 def render_streak(data, finding, path):
-    """Who won each game of the run: one lane per team, one tile per game in
-    the order they were played.
+    """Who won each game of the run, in the order they were played.
 
     A group's streak is every team's games interleaved — "Chicago has won 9
     straight" is the Bulls, the Blackhawks and the Bears taking turns — and
     the step chart this replaced drew all nine as the same blue dot on a
-    weighted-index axis nobody outside the site can read. Teams here are told
-    apart by position (their own lane, named at the left) rather than by
-    color, so blue still means a win and red a loss, as on every other chart.
-    Each tile carries the opponent and the score, the first thing a fan looks
-    for. The game that ended the run before this one opens the chart, so the
-    run has a start; a dashed column closes it, because the next game is the
-    question the post asks.
+    weighted-index axis nobody outside the site can read. Now each game is a
+    tile carrying the opponent and the score, the first thing a fan looks for.
+    Blue is still a win and red a loss, as on every other chart, so teams are
+    told apart by position: a lane each, named at the left (render_lanes).
+    A run that is all one team's has nothing to tell apart, and is the most
+    common kind, so it gets the room instead: the tiles wrap into a grid of
+    cards with the game number and date on each (render_cards).
+
+    Either way the game that ended the run before this one opens it, so the
+    run has a start, and a dashed tile closes it, because the next game is
+    the question the post asks.
     """
     s = finding["streak"]
     run = [g for g in finding["timeline"] if g["phase"] == "streak"]
     lead_in = [g for g in finding["timeline"] if g["phase"] != "streak"][-1:]
-    ac = accent(finding)
     teams = s.get("teams") or run_teams(run)
+    word = STREAK_TEXT[s["type"]]
     order = [t["nickname"] for t in teams]
     order += [g["nickname"] for g in lead_in if g["nickname"] not in order]
-    lane = {nick: -i for i, nick in enumerate(order)}
+    if len(order) == 1:
+        subtitle = (f"All {plural(word, len(run))} by the {order[0]} — every {word} in "
+                    f"order, with the score")
+    else:
+        subtitle = f"{finding['label']} — every {word} in order, with the score"
+    other = (f"Who won each game of {finding['city']}'s run" if s["type"] == "W"
+             else f"Who lost each game of {finding['city']}'s run")
+    canvas = Canvas()
+    top, bottom = canvas.frame(**titles(finding, path, subtitle, other),
+                               caption=RUN_CAPTION[s["type"]])
+    draw = render_cards if len(order) == 1 else render_lanes
+    draw(canvas, top, bottom, run, lead_in, teams, order, accent(finding), word)
+    canvas.save(path)
+
+
+def lead_in_style(game):
+    """The game before the run: an outline in its own result's color."""
+    return {"W": HOT, "L": COLD}.get(game["result"], MUTED), f"last {STREAK_TEXT[game['result']]}"
+
+
+def render_lanes(c, top, bottom, run, lead_in, teams, order, ac, word):
+    """A lane per team, a column per game, the game numbers above and the
+    dates below. Lanes grow to fill the height when there are few of them,
+    up to a little taller than a tile is wide."""
     n, rows = len(run), len(order)
+    left, right = MARGIN, FIG_W - MARGIN
+    label_w = max(text_inches(nick, NAME_PT, "bold") for nick in order) + 0.28
+    split = 0.1 if lead_in else 0.0            # the gap before the run starts
+    cols = len(lead_in) + n + 1
+    cw = (right - (left + label_w) - split) / cols
+    gap = min(0.06, cw * 0.12)
+    tile_w = cw - gap
+    head_h, date_h = 0.34, 0.3
+    games = lead_in + run
+    # Lanes are a little taller than a tile is wide, so tiles stay tiles; a
+    # long run whose tiles are too narrow for words reads as a barcode
+    # instead, and its bars may stand taller to fill the space.
+    worded = tile_text(games, tile_w)[0] is not None
+    tallest = max(0.5, min(1.0, tile_w * 1.25 + 0.08)) if worded else 0.75
+    lane_h = min((top - bottom - head_h - date_h) / rows, tallest)
+    tile_h = lane_h - 0.1
+    block = head_h + rows * lane_h + date_h
+    lanes_top = top - (top - bottom - block) / 2 - head_h
+    lanes_bottom = lanes_top - rows * lane_h
 
-    # columns: the lead-in at 0, the run at 1..n, the next game at n + 1.
-    # The row labels sit left of the lead-in and need real inches, so the
-    # left limit is solved for the width the longest name takes.
-    # The right edge keeps room for half the "{n+1}?" over the last column,
-    # which on a long run is wider than the column it heads.
-    label_in = 0.3 + max(text_inches(nick, NAME_PT, "bold") for nick in order)
-    a = label_in / CHART_W
-    right, head_pt = n + 1.55, HEAD_PT
-    for _ in range(3):
-        left = (-0.55 - a * right) / (1 - a)
-        col_in = CHART_W / (right - left)    # inches per column
-        head_pt = HEAD_PT if col_in >= 0.4 else HEAD_PT - 2
-        next_w = text_inches(f"{n + 1}?", head_pt, "bold")
-        right = n + 1 + max(0.55, (next_w / 2 + 0.04) / col_in)
-    half_w, half_h = 0.44, 0.38
-    top, bottom, tile_pt = tile_text(lead_in + run, 2 * half_w * col_in)
-    show_text, show_score = top is not None, bottom is not None
+    def cx(col):                               # col 0 is the lead-in if any
+        return left + label_w + (col + 0.5) * cw + (split if lead_in and col >= 1 else 0)
 
-    cells = []
-    for x, game in enumerate(lead_in + run, start=0 if lead_in else 1):
-        cells.append({**game, "x": x, "y": lane[game["nickname"]],
-                      "streak": game["phase"] == "streak"})
-    df = pd.DataFrame(cells)
-    df["xmin"], df["xmax"] = df["x"] - half_w, df["x"] + half_w
-    df["ymin"], df["ymax"] = df["y"] - half_h, df["y"] + half_h
-    df["top"] = top if show_text else ""
-    df["bottom"] = bottom if show_score else ""
-    wins, before = df[df["streak"]], df[~df["streak"]]
-    text_y = 0.13 if show_score else 0.0
-
-    lanes = pd.DataFrame([{"y": lane[nick], "xmin": 0.5, "xmax": n + 0.5} for nick in order])
-    names = pd.DataFrame([{"y": lane[nick], "label": nick} for nick in order])
+    first_run = len(lead_in)
+    lane_y = {nick: lanes_top - (i + 0.5) * lane_h for i, nick in enumerate(order)}
+    for nick, y in lane_y.items():
+        c.box(cx(first_run) - cw / 2, y - lane_h / 2 + 0.03, cw * n, lane_h - 0.06,
+              GRID, alpha=0.35, r=0.06)
     counts = {t["nickname"]: t["games"] for t in teams}
-    word = STREAK_TEXT[s["type"]]
-    tallies = pd.DataFrame([{"y": lane[nick],
-                             "label": (f"{counts[nick]} {word}{'es' if word == 'loss' else 's'}"
-                                       if counts.get(nick, 0) != 1 else f"1 {word}")
-                             if nick in counts else "none in the run"}
-                            for nick in order])
-    top_y, bottom_y = 0.0, -(rows - 1)
-    # the counter over the columns: "{n+1}?" and the lead-in's "last loss"
-    # always, then as many game numbers as fit beside them
-    ends = STREAK_TEXT[before.iloc[0]["result"]] if not before.empty else ""
-    lead_label = f"last{' ' if col_in >= 0.6 else chr(10)}{ends}"
-    lead_w = max(text_inches(part, DATE_PT) for part in lead_label.split("\n"))
-    fixed = [(n + 1, f"{n + 1}?", next_w)] + ([(0, lead_label, lead_w)] if ends else [])
-    heads = pd.DataFrame([{"x": x, "label": str(x)}
-                          for x in game_counts(n, fixed, head_pt, col_in)],
-                         columns=["x", "label"])
-    # dates once per day, under the middle of that day's games — and on a long
-    # run, only as many as fit side by side without printing into each other
-    days = (df.groupby("date", sort=True)["x"].mean().reset_index()
-              .assign(label=lambda d: d["date"].map(short_date)))
-    days = pd.DataFrame(
-        [{"x": x, "label": label} for x, label, _ in keep_apart(
-            [(n + 1, "next", text_inches("next", DATE_PT))]
-            + [(x, label, text_inches(label, DATE_PT))
-               for x, label in zip(days["x"], days["label"])], col_in, gap=0.15)
-         if label != "next"],
-        columns=["x", "label"])
+    two_lines = lane_h >= 0.55           # else the tally crowds the next name
+    for nick, y in lane_y.items():
+        tally = plural(word, counts[nick]) if nick in counts else "none in the run"
+        if two_lines:
+            c.text(left, y + 0.1, nick, NAME_PT, INK, "bold", ha="left")
+            c.text(left, y - 0.13, tally, 9, MUTED, ha="left")
+        else:
+            c.text(left, y, nick, NAME_PT, INK, "bold", ha="left")
 
-    p = (
-        ggplot()
-        + geom_rect(lanes, aes(xmin="xmin", xmax="xmax", ymin="y - 0.44", ymax="y + 0.44"),
-                    fill=GRID, alpha=0.35, color=None)
-        + geom_rect(wins, aes(xmin="xmin", xmax="xmax", ymin="ymin", ymax="ymax"),
-                    fill=ac, color=None)
-        + geom_text(heads, aes("x", top_y + 0.72, label="label"), color=INK,
-                    size=head_pt, fontweight="bold", va="center")
-        + geom_text(days, aes("x", bottom_y - 0.7, label="label"), color=MUTED,
-                    size=DATE_PT, va="center")
-        + geom_text(names, aes(left + 0.15 * (right - left) / CHART_W, "y + 0.12",
-                               label="label"),
-                    color=INK, size=NAME_PT, fontweight="bold", ha="left", va="center")
-        + geom_text(tallies, aes(left + 0.15 * (right - left) / CHART_W, "y - 0.2",
-                                 label="label"),
-                    color=MUTED, size=9, ha="left", va="center")
-        # the next game: the column the post's question is about
-        + annotate("rect", xmin=n + 1 - half_w, xmax=n + 1 + half_w,
-                   ymin=bottom_y - half_h, ymax=top_y + half_h, fill=SURFACE,
-                   color=ac, linetype="dashed", size=0.6)
-        + annotate("text", x=n + 1, y=top_y + 0.72, label=f"{n + 1}?", color=INK,
-                   size=head_pt, fontweight="bold", va="center")
-        + annotate("text", x=n + 1, y=bottom_y - 0.7, label="next", color=MUTED,
-                   size=7.5, va="center")
-    )
-    if show_text:
-        p = p + geom_text(wins, aes("x", f"y + {text_y}", label="top"), color=SURFACE,
-                          size=tile_pt, fontweight="bold", va="center")
-    if show_score:
-        p = p + geom_text(wins, aes("x", "y - 0.16", label="bottom"), color=SURFACE,
-                          size=tile_pt - 1, va="center")
-    if not before.empty:
-        g = before.iloc[0]
-        ring = {"W": HOT, "L": COLD}.get(g["result"], MUTED)
-        p = (p
-             + geom_rect(before, aes(xmin="xmin", xmax="xmax", ymin="ymin", ymax="ymax"),
-                         fill=SURFACE, color=ring, size=0.8)
-             + geom_text(before, aes("x", f"y + {text_y}", label="top"),
-                         color=INK_2, size=tile_pt, fontweight="bold", va="center")
-             + annotate("text", x=0, y=top_y + 0.72,
-                        label=lead_label, color=MUTED, size=DATE_PT, va="center")
-             + geom_segment(aes(x=0.5, xend=0.5, y=bottom_y - half_h - 0.05,
-                                yend=top_y + half_h + 0.05),
-                            color=BASELINE, size=0.5))
-        if show_score:
-            p = p + geom_text(before, aes("x", "y - 0.16", label="bottom"), color=INK_2,
-                              size=tile_pt - 1, va="center")
+    top_lines, scores, pt = tile_text(games, tile_w, tile_h)
+    for col, game in enumerate(games):
+        x, y = cx(col), lane_y[game["nickname"]]
+        if game["phase"] == "streak":
+            c.box(x - tile_w / 2, y - tile_h / 2, tile_w, tile_h, ac)
+            ink = SURFACE
+        else:
+            ring, _ = lead_in_style(game)
+            c.box(x - tile_w / 2, y - tile_h / 2, tile_w, tile_h, SURFACE, ring, lw=1.6)
+            ink = INK_2
+        if top_lines:
+            if scores:
+                c.text(x, y + pt * 0.65 / 72, top_lines[col], pt, ink, "bold")
+                c.text(x, y - (pt - 1) * 0.75 / 72, scores[col], pt - 1, ink)
+            else:
+                c.text(x, y, top_lines[col], pt, ink, "bold")
 
-    # a one-team run would otherwise stretch its single lane to the full
-    # height; keep every lane the height of a three-lane chart's
-    spare = max(0, 3 - rows) / 2
-    p = (
-        p
-        + scale_x_continuous(limits=(left, right), expand=(0, 0))
-        + scale_y_continuous(limits=(bottom_y - 1.0 - spare, top_y + 1.0 + spare),
-                             expand=(0, 0))
-        + labs(**titles(finding, path, f"{finding['label']} — every "
-                                       f"{'win' if s['type'] == 'W' else 'loss'} "
-                                       f"in order, with the score",
-                        f"Who won each game of {finding['city']}'s run"
-                        if s["type"] == "W" else
-                        f"Who lost each game of {finding['city']}'s run"),
-               caption=RUN_CAPTION[s["type"]])
-        + spotlight_theme()
-        + theme(axis_title=element_blank(), axis_text=element_blank(),
-                panel_grid_major=element_blank())
-    )
-    p.save(path, verbose=False)
+    # the next game: one dashed column across every lane
+    nx = cx(cols - 1)
+    c.box(nx - tile_w / 2, lanes_bottom + 0.05, tile_w, lanes_top - lanes_bottom - 0.1,
+          "none", ac, lw=1.3, dashed=True)
+    if lead_in:
+        c.ax.plot([cx(0) + cw / 2 + split / 2] * 2, [lanes_bottom + 0.03, lanes_top - 0.03],
+                  color=BASELINE, lw=1)
+
+    # game numbers over the columns, as many as fit; "next?" and "last loss"
+    # always. Dates once per day, under the middle of that day's games
+    head_pt = HEAD_PT if cw >= 0.4 else HEAD_PT - 2
+    head_y, date_y = lanes_top + head_h / 2, lanes_bottom - date_h / 2
+    fixed = [(n + first_run, f"{n + 1}?", text_inches(f"{n + 1}?", head_pt, "bold"))]
+    lead_label = None
+    if lead_in:
+        _, lead_label = lead_in_style(lead_in[0])
+        if text_inches(lead_label, DATE_PT) > cw - 0.04:
+            lead_label = lead_label.replace(" ", "\n")
+        fixed.append((0, lead_label, max(text_inches(p, DATE_PT)
+                                          for p in lead_label.split("\n"))))
+        c.text(cx(0), head_y, lead_label, DATE_PT, MUTED, linespacing=1.1)
+    c.text(nx, head_y, f"{n + 1}?", head_pt, INK, "bold")
+    shift = [(x - first_run + 1, label, w) for x, label, w in fixed]   # in game numbers
+    for k in game_counts(n, shift, head_pt, cw):
+        c.text(cx(k - 1 + first_run), head_y, str(k), head_pt, INK, "bold")
+    days = {}
+    for col, game in enumerate(games):
+        days.setdefault(game["date"], []).append(cx(col))
+    items = [(nx / cw, "next", text_inches("next", DATE_PT))]
+    items += [(sum(xs) / len(xs) / cw, short_date(d), text_inches(short_date(d), DATE_PT))
+              for d, xs in sorted(days.items())]
+    for x, label, _ in keep_apart(items, cw, gap=0.15):
+        c.text(x * cw, date_y, label, DATE_PT, MUTED)
+
+
+def render_cards(c, top, bottom, run, lead_in, teams, order, ac, word):
+    """One team's run: the tiles wrap into a grid of square cards, each with
+    its game number and date in the top corners, the matchup and the score.
+    A run of four reads as one chain; a run of twenty-one as three rows."""
+    games = lead_in + run
+    cells = len(games) + 1
+    gap = 0.08
+    cols, rows, size = grid_shape(cells, FIG_W - 2 * MARGIN, top - bottom, gap)
+    width, height = cols * size + (cols - 1) * gap, rows * size + (rows - 1) * gap
+    x0 = (FIG_W - width) / 2
+    y0 = top - (top - bottom - height) / 2
+
+    def corner(k):
+        r, col = divmod(k, cols)
+        return x0 + col * (size + gap), y0 - r * (size + gap) - size
+
+    top_lines, scores, pt = tile_text(games, size, size * 0.62, max_pt=14)
+    small = max(6.5, min(9, size * 8.5))
+    inset = 0.07 + size * 0.03
+    for k, game in enumerate(games):
+        x, y = corner(k)
+        mid = x + size / 2
+        if game["phase"] == "streak":
+            c.box(x, y, size, size, ac, r=0.07)
+            ink, faint, label = SURFACE, SURFACE, str(k + 1 - len(lead_in))
+        else:
+            ring, label = lead_in_style(game)
+            c.box(x, y, size, size, SURFACE, ring, lw=1.8, r=0.07)
+            ink, faint = INK_2, MUTED
+        date = short_date(game["date"])
+        if text_inches(label, small, "bold") + text_inches(date, small) + 2 * inset + 0.06 > size:
+            date = ""                          # the number matters more
+        c.text(x + inset, y + size - inset, label, small, faint, "bold", ha="left", va="top",
+               alpha=0.9)
+        if date:
+            c.text(x + size - inset, y + size - inset, date, small, faint, ha="right", va="top",
+                   alpha=0.9)
+        body = y + size * 0.42
+        if top_lines and scores:
+            c.text(mid, body + pt * 0.62 / 72, top_lines[k], pt, ink, "bold")
+            c.text(mid, body - (pt - 1) * 0.8 / 72, scores[k], pt - 1, ink)
+        elif top_lines:
+            c.text(mid, body, top_lines[k], pt, ink, "bold")
+
+    x, y = corner(len(games))
+    c.box(x, y, size, size, "none", ac, lw=1.5, dashed=True, r=0.07)
+    c.text(x + inset, y + size - inset, "next", small, MUTED, ha="left", va="top")
+    c.text(x + size / 2, y + size * 0.42, f"{len(run) + 1}?",
+           min(22, max(11, size * 20)), INK, "bold")
 
 
 def render_timeline(data, finding, path):
