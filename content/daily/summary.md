@@ -1,15 +1,15 @@
-# City of the day — Calgary
-*Calgary: Flames* · 2026-12-03
+# City of the day — Winnipeg
+*Winnipeg: Jets* · 2026-12-04
 
-- **2026 so far:** 28-44, -50.7 weighted over 72 games; longest run 5 straight losses
-- **Order of results:** about as clumped as coin flips (-1.4)
-- **Earlier seasons (full-year weighted):** 2010 -38.0, 2011 +3.2, 2012 -15.8, 2013 -69.7, 2014 +9.5, 2015 +3.2, 2016 -25.3, 2017 +6.3, 2018 +3.2, 2019 +15.8, 2020 +12.7, 2021 -3.2, 2022 +34.8, 2023 -31.7, 2024 -3.2, 2025 -9.5
-- **Last 30 days:** 5-10, -15.8 weighted; longest run 3 straight losses
-- **Window opens:** November 4, 2026
+- **2026 so far:** 34-40, -19.0 weighted over 74 games; longest run 9 straight losses
+- **Order of results:** about as clumped as coin flips (+1.6)
+- **Earlier seasons (full-year weighted):** 2011 +0.0, 2012 -25.3, 2013 -12.7, 2014 -12.7, 2015 -9.5, 2016 -44.3, 2017 +28.5, 2018 +88.7, 2019 +9.5, 2020 -9.5, 2021 +6.3, 2022 +22.2, 2023 +22.2, 2024 +79.2, 2025 +19.0
+- **Last 30 days:** 9-5, +12.7 weighted; longest run 5 straight wins
+- **Window opens:** November 5, 2026
 
 | Team | Last 30 days | Weighted | Longest run |
 |---|---|---|---|
-| Flames | 5-10 | -15.8 | 3 straight losses |
+| Jets | 9-5 | +12.7 | 5 straight wins |
 
 Images: `season.png` · `form.png`
 

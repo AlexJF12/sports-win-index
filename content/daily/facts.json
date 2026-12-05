@@ -1,22 +1,22 @@
 {
- "date": "2026-12-03",
+ "date": "2026-12-04",
  "year": 2026,
- "city": "Calgary",
- "label": "Calgary: Flames",
+ "city": "Winnipeg",
+ "label": "Winnipeg: Jets",
  "season": {
-  "w": 28,
-  "l": 44,
+  "w": 34,
+  "l": 40,
   "t": 0,
-  "games": 72
+  "games": 74
  },
  "recent": {
-  "w": 5,
-  "l": 10,
+  "w": 9,
+  "l": 5,
   "t": 0,
-  "games": 15,
+  "games": 14,
   "longest": {
-   "type": "L",
-   "length": 3
+   "type": "W",
+   "length": 5
   }
  },
  "month": null

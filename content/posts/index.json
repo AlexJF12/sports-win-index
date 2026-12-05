@@ -1,10 +1,161 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-05",
  "retain_days": 90,
  "base_url": "https://alexjf12.github.io/sports-win-index",
  "archive": null,
  "archived_count": 0,
  "posts": [
+  {
+   "date": "2026-12-04",
+   "kind": "timemachine",
+   "title": "December 2011: the banner went to Boston",
+   "dek": "15 years ago this month \u2014 Red Sox/Celtics/Bruins/Patriots, +9.5 clear of New Orleans",
+   "hook": "Remember December 2011? Boston went 14-6 (Patriots went 4-0).\nThis December they're 20th of 44.\nBetter then, or better now?",
+   "score": 0.45,
+   "cities": [
+    "Boston"
+   ],
+   "year": 2011,
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "December 2011 banner",
+       "value": "Boston: Red Sox/Celtics/Bruins/Patriots \u2014 14-6, +40.5 weighted"
+      },
+      {
+       "label": "Runner-up",
+       "value": "New Orleans: Pelicans/Saints \u2014 6-1, +31.0 weighted"
+      },
+      {
+       "label": "Who carried it",
+       "value": "Patriots \u2014 4-0, +27.8 weighted"
+      },
+      {
+       "label": "Boston this December, through day 4",
+       "value": "20th of 44 \u2014 1-1, +0.0 weighted"
+      }
+     ],
+     "table": {
+      "columns": [
+       "Place",
+       "City",
+       "Teams",
+       "Record",
+       "Weighted"
+      ],
+      "rows": [
+       [
+        "1",
+        "Boston",
+        "Red Sox/Celtics/Bruins/Patriots",
+        "14-6",
+        "+40.5"
+       ],
+       [
+        "2",
+        "New Orleans",
+        "Pelicans/Saints",
+        "6-1",
+        "+31.0"
+       ],
+       [
+        "3",
+        "Philadelphia",
+        "Phillies/76ers/Flyers/Eagles",
+        "14-7",
+        "+29.7"
+       ],
+       [
+        "4",
+        "Winnipeg",
+        "Jets",
+        "10-4",
+        "+19.0"
+       ],
+       [
+        "5",
+        "Detroit",
+        "Tigers/Pistons/Red Wings/Lions",
+        "13-10",
+        "+17.1"
+       ]
+      ]
+     },
+     "images": [
+      {
+       "file": "timemachine-month.png",
+       "caption": "The top five cities of December 2011 on the weighted index, the banner winner picked out.",
+       "alt": "15 years ago this month \u2014 Red Sox/Celtics/Bruins/Patriots, +9.5 clear of New Orleans \u2014 The top five cities of December 2011 on the weighted index, the banner winner picked out"
+      }
+     ]
+    }
+   ],
+   "slot": 2,
+   "page": "content/posts/2026-12-04/timemachine.html"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "record",
+   "title": "Miami is tied for its best December on record",
+   "dek": "Miami: Marlins/Heat/Panthers/Dolphins",
+   "hook": "Miami is tied for its best December on record\n4-0 this month. The Heat are 3-0 this week.\nWho saw this coming?",
+   "score": 0.8,
+   "cities": [
+    "Miami"
+   ],
+   "finding": "miami",
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "This month (through December 4)",
+       "value": "4-0, +12.7 weighted \u2014 tied for the best December of the 16 on record"
+      },
+      {
+       "label": "vs all months",
+       "value": "tied for the fourth-best of 183 months on record (98th percentile)"
+      },
+      {
+       "label": "Last 7 days",
+       "value": "5-2, +5.7 weighted"
+      },
+      {
+       "label": "Driving it this week",
+       "value": "Heat (3-0, +9.5)"
+      },
+      {
+       "label": "Active streaks",
+       "value": "Heat W4, Dolphins L5"
+      }
+     ],
+     "table": null,
+     "images": [
+      {
+       "file": "record-miami_history.png",
+       "caption": "Every comparable month on record, this one picked out.",
+       "alt": "Miami: Marlins/Heat/Panthers/Dolphins \u2014 Every comparable month on record, this one picked out"
+      },
+      {
+       "file": "record-miami_race.png",
+       "caption": "The group against the whole field this month, cumulative weighted index.",
+       "alt": "Miami: Marlins/Heat/Panthers/Dolphins \u2014 The group against the whole field this month, cumulative weighted index"
+      },
+      {
+       "file": "record-miami_teams.png",
+       "caption": "Per-team contribution \u2014 the full month against the last 7 days.",
+       "alt": "Miami: Marlins/Heat/Panthers/Dolphins \u2014 Per-team contribution \u2014 the full month against the last 7 days"
+      }
+     ]
+    }
+   ],
+   "slot": 1,
+   "page": "content/posts/2026-12-04/record.html"
+  },
   {
    "hook": "Calgary, you're up. (Flames)\n28-44 in 2026. Last 30 days: 5-10.\nDid anyone see this coming?",
    "score": 0.5,
