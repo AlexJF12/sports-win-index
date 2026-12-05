@@ -514,3 +514,27 @@ def test_a_turnaround_timeline_is_captioned_as_the_week_not_a_streak(tmp_path):
 
     caption = spotlight_post(folder)["sections"][0]["images"][0]["caption"]
     assert "last 7 days" in caption and "streak" not in caption
+
+
+def test_a_streak_timeline_is_captioned_team_by_team_and_its_alt_reads_out_the_games(tmp_path):
+    folder = weekly_dir(tmp_path)
+    path = os.path.join(folder, "findings.json")
+    data = json.load(open(path))
+    data["findings"][0].update(
+        kind="streak", images=["new-york-4_timeline.png"],
+        streak={"type": "W", "length": 2},
+        timeline=[{"date": "20260729", "nickname": "Mets", "opponent": "ATL", "home": True,
+                   "score": "2-5", "phase": "before"},
+                  {"date": "20260731", "nickname": "Mets", "opponent": "ATL", "home": True,
+                   "score": "6-1", "phase": "streak"},
+                  {"date": "20260801", "nickname": "Jets", "opponent": "NE", "home": False,
+                   "score": "24-17", "phase": "streak"}])
+    with open(path, "w") as f:
+        json.dump(data, f)
+    png(folder, "new-york-4_timeline.png")
+
+    img = spotlight_post(folder)["sections"][0]["images"][0]
+    assert "team by team" in img["caption"]
+    assert img["alt"].endswith("The 2 wins in order: Mets vs ATL 6-1 (Jul 31); "
+                               "Jets at NE 24-17 (Aug 1).")
+    assert "detail" not in img

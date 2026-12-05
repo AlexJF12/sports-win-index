@@ -8,7 +8,7 @@ from fandom_analysis import (detect_climb, detect_month, detect_streak,
                              longest_prior_run, mtd_window, month_range,
                              novelty_factor, recency_share, select_findings,
                              shrunk_percentile, slugify, tally,
-                             trailing_streak, ytd_rank_series)
+                             run_teams, trailing_streak, ytd_rank_series)
 
 MLB_W = 365 / 162
 
@@ -256,6 +256,29 @@ def test_detect_streak_needs_a_live_long_run_and_flags_records():
     # same games, but the reference date is two weeks later: the run is stale
     stale = group_context(by_team, GROUP, date(2026, 7, 24))
     assert detect_streak(by_team, stale) is None
+
+
+def test_a_game_carries_its_score_from_the_teams_side_and_where_it_was_played():
+    rows = [row("20260701", "STL", 5, "CHC", 3, "STL", gid="a"),     # away win
+            row("20260702", "CHC", 9, "STL", 1, "CHC", gid="b")]     # home loss
+    away, home = group_games(by_team_index(rows), GROUP, "20260701", "20260731")
+    assert (away["home"], away["opponent"], away["score"]) == (False, "CHC", "5-3")
+    assert (home["home"], home["opponent"], home["score"]) == (True, "CHC", "1-9")
+
+
+def test_a_run_is_split_by_team_most_games_first_ties_by_who_joined_first():
+    games = [{"nickname": n} for n in
+             ["Bulls", "Blackhawks", "Bulls", "Bears", "Blackhawks", "Bulls", "Blackhawks"]]
+    assert run_teams(games) == [{"nickname": "Bulls", "games": 3},
+                                {"nickname": "Blackhawks", "games": 3},
+                                {"nickname": "Bears", "games": 1}]
+
+
+def test_a_streak_finding_says_whose_games_the_run_is_made_of():
+    rows = make_history([(4, 6)], [(2026, 7)])
+    by_team = by_team_index(rows)
+    f = detect_streak(by_team, group_context(by_team, GROUP, date(2026, 7, 10)))
+    assert f["streak"]["teams"] == [{"nickname": "Cards", "games": 6}]
 
 
 def test_detect_streak_ignores_short_runs():

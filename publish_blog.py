@@ -130,6 +130,8 @@ SPOTLIGHT_CAPTIONS = {
     "teams": "Per-team contribution — the full month against the last 7 days.",
     "history": "Every comparable month on record, this one picked out.",
     "timeline": "Game by game, with the streak picked out.",
+    # a streak's timeline is its own chart: a lane per team, a tile per game
+    "timeline-streak": "Every game of the run, team by team, with the score.",
     # the same chart on a turnaround highlights the week, not a run
     "timeline-turnaround": "Game by game this month, with the last 7 days picked out.",
     "bump": "Place in the year-to-date standings over the last 30 days.",
@@ -262,7 +264,49 @@ def name_images(post: dict) -> dict:
         subject = section.get("subhead") or post.get("dek") or post["title"]
         for img in section["images"]:
             img["alt"] = f"{subject} — {img['caption'].rstrip('.')}"
+            detail = img.pop("detail", "")
+            if detail:
+                img["alt"] += f". {detail}"
     return post
+
+
+ALT_GAMES = 25      # past this the alt says how many more rather than reading
+                    # out a month of box scores
+
+
+def streak_alt(finding: dict) -> str:
+    """What the streak chart shows, for anyone who can't see it: every game of
+    the run in order, whose it was, and the score."""
+    run = [g for g in finding.get("timeline") or [] if g.get("phase") == "streak"]
+    if not run:
+        return ""
+    word = "wins" if finding["streak"]["type"] == "W" else "losses"
+    games = []
+    for g in run[:ALT_GAMES]:
+        where = "vs" if g.get("home") else "at"
+        score = f" {g['score']}" if g.get("score") else ""
+        when = as_date(g["date"])
+        games.append(f"{g['nickname']} {where} {g['opponent']}{score} "
+                     f"({when.strftime('%b')} {when.day})")
+    more = len(run) - ALT_GAMES
+    tail = f"; and {more} more" if more > 0 else ""
+    return f"The {len(run)} {word} in order: " + "; ".join(games) + tail + "."
+
+
+def finding_images(src_dir: str, finding: dict, prefix: str) -> list:
+    """A finding's charts that made it to disk, captioned for its kind."""
+    images = []
+    for name in finding.get("images") or []:
+        if not os.path.exists(os.path.join(src_dir, name)):
+            continue
+        suffix = name.rsplit("_", 1)[-1].removesuffix(".png")
+        caption = (SPOTLIGHT_CAPTIONS.get(f"{suffix}-{finding.get('kind')}")
+                   or SPOTLIGHT_CAPTIONS.get(suffix, ""))
+        img = image(src_dir, name, prefix, caption)
+        if suffix == "timeline" and finding.get("kind") == "streak":
+            img["detail"] = streak_alt(finding)
+        images.append(img)
+    return images
 
 
 RECORD_FLOOR = 0.5      # below this a finding is true and not worth a post
@@ -386,14 +430,8 @@ def spotlight_post(src_dir: str = WEEKLY_DIR) -> dict | None:
         if body is None:
             body = parsed[n] if n < len(parsed) else {"stats": [], "table": None}
         # the first spotlight runs listed their images only in summary.md
-        images = []
-        for name in finding.get("images") or body.get("images", []):
-            if not os.path.exists(os.path.join(src_dir, name)):
-                continue
-            suffix = name.rsplit("_", 1)[-1].removesuffix(".png")
-            caption = (SPOTLIGHT_CAPTIONS.get(f"{suffix}-{finding.get('kind')}")
-                       or SPOTLIGHT_CAPTIONS.get(suffix, ""))
-            images.append(image(src_dir, name, "spotlight", caption))
+        images = finding_images(src_dir, {**finding, "images": finding.get("images")
+                                          or body.get("images", [])}, "spotlight")
         sections.append({"heading": finding["headline"], "subhead": finding["label"],
                          "stats": body["stats"], "table": body.get("table"),
                          "images": images})
@@ -430,13 +468,7 @@ def record_post(src_dir: str = WEEKLY_DIR, n: int = 0) -> dict | None:
     _, parsed = parse_summary(text)
     body = next((s for s in parsed if s["subhead"] == best["label"]
                  and s["tag"] == best["kind"]), {"stats": [], "table": None})
-    images = []
-    for name in best.get("images") or []:
-        suffix = name.rsplit("_", 1)[-1].removesuffix(".png")
-        caption = (SPOTLIGHT_CAPTIONS.get(f"{suffix}-{best['kind']}")
-                   or SPOTLIGHT_CAPTIONS.get(suffix, ""))
-        if os.path.exists(os.path.join(src_dir, name)):
-            images.append(image(src_dir, name, "record", caption))
+    images = finding_images(src_dir, best, "record")
     return name_images({
         "date": as_date(data["reference_date"]).isoformat(), "kind": "record",
         "title": best["headline"], "dek": best["label"],

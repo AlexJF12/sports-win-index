@@ -40,10 +40,16 @@ def finding(kind, direction="cold", **extra):
             **extra}
 
 
+# the longest split a run can have: four teams, the longest nicknames on the map
+FOUR = [{"nickname": "Timberwolves", "games": 6}, {"nickname": "Golden Knights", "games": 5},
+        {"nickname": "Trail Blazers", "games": 4}, {"nickname": "Diamondbacks", "games": 2}]
 FINDINGS = [
-    finding("streak", streak={"type": "L", "length": 17, "record": False, "prior_best": 18}),
+    finding("streak", streak={"type": "L", "length": 17, "record": False, "prior_best": 18,
+                              "teams": FOUR}),
     finding("streak", "hot", streak={"type": "W", "length": 17, "record": True,
-                                     "prior_best": 12}),
+                                     "prior_best": 12, "teams": FOUR[:2]}),
+    finding("streak", "hot", streak={"type": "W", "length": 9, "record": False,
+                                     "prior_best": 30, "teams": FOUR[:1]}),
     finding("year", year={"rank": 1, "totals": {"w": 113, "l": 179, "t": 0}}),
     finding("month", rank=1, basis="all"),
     finding("turnaround", "hot"),
@@ -74,8 +80,8 @@ WRITERS = {
          "Best year on record: 2024. Worst: 2011"], n),
     "banner": lambda n: hooks.banner_hook(RACE, n),
     "banner won": lambda n: hooks.banner_hook({**RACE, "final": True}, n),
-    **{f"record {f['kind']} {f['direction']}": (lambda n, f=f: hooks.record_hook(f, n))
-       for f in FINDINGS},
+    **{f"record {f['kind']} {f['direction']} {i}": (lambda n, f=f: hooks.record_hook(f, n))
+       for i, f in enumerate(FINDINGS)},
 }
 
 
@@ -114,3 +120,39 @@ def test_the_same_two_cities_again_is_less_of_a_story():
 def test_two_cities_near_the_top_outrank_two_near_the_bottom():
     low_a, low_b = {**ROW_A, "place": 41}, {**ROW_B, "place": 44}
     assert hooks.h2h_score(ROW_A, ROW_B, 49, True) > hooks.h2h_score(low_a, low_b, 49, True)
+
+
+CHICAGO = {**finding("streak", "hot"),
+           "headline": "Chicago's teams have won 9 straight — their longest since May 8, 2026",
+           "streak": {"type": "W", "length": 9, "record": False, "prior_best": 11,
+                      "teams": [{"nickname": "Bulls", "games": 4},
+                                {"nickname": "Blackhawks", "games": 4},
+                                {"nickname": "Bears", "games": 1}]}}
+
+
+def test_a_streak_post_says_who_won_them_what_is_at_stake_and_asks_about_the_next():
+    text = hooks.record_hook(CHICAGO, 0)
+    assert text.splitlines() == [
+        CHICAGO["headline"],
+        "The wins: Bulls 4, Blackhawks 4, Bears 1.",
+        "Three more wins and it's the longest since records began in 2010.",
+        "Who makes it 10?",
+    ]
+
+
+def test_a_streak_one_short_of_the_record_counts_one_win():
+    close = {**CHICAGO, "streak": {**CHICAGO["streak"], "length": 11}}
+    assert "One more win and it's the longest" in hooks.record_hook(close, 0)
+
+
+def test_a_one_team_run_and_a_far_off_record_say_so_plainly():
+    run = {"type": "L", "length": 7, "record": False, "prior_best": 19,
+           "teams": [{"nickname": "Ravens", "games": 7}]}
+    text = hooks.record_hook({**finding("streak"), "streak": run}, 0)
+    assert "All 7 by the Ravens." in text
+    assert "Their longest since 2010: 19." in text
+
+
+def test_a_streak_too_long_to_say_in_full_keeps_the_teams_and_the_question():
+    text = hooks.record_hook(FINDINGS[0], 0)
+    assert "Timberwolves 6" in text and text.endswith("?")

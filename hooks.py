@@ -103,6 +103,48 @@ RECORD_ASK = {
 }
 
 
+# A streak post's chart ends on a dashed column headed "10?", so its question
+# is about that game: a prediction anyone can make, and a reply that names a
+# team. {next} is the game that would extend the run.
+STREAK_ASK = {
+    "W": ["Who makes it {next}?", "Which team keeps it going?", "Does it get to {next}?",
+          "Who snaps it?", "How far does this go?"],
+    "L": ["Who finally ends it?", "Does it get to {next}?", "Which team snaps it?",
+          "Where's the bottom?", "Who stops the bleeding?"],
+}
+# what compose() leaves the hook beside the shortened link and the longest
+# hashtag foot discovery.py writes (tests/test_hooks.py: 290 - 34 - 26)
+HOOK_ROOM = 230
+MORE = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five"}
+
+
+def run_split(run: dict) -> str:
+    """"The wins: Bulls 4, Blackhawks 4, Bears 1." — whose run it is, the
+    same split the chart's lanes show. One team's run says so instead."""
+    teams = run.get("teams") or []
+    if not teams:
+        return ""
+    if len(teams) == 1:
+        return f"All {run['length']} by the {teams[0]['nickname']}."
+    word = "wins" if run["type"] == "W" else "losses"
+    return (f"The {word}: "
+            + ", ".join(f"{t['nickname']} {t['games']}" for t in teams) + ".")
+
+
+def run_stakes(run: dict) -> str:
+    """What the next few games are playing for: the group's longest run since
+    records began. A record that is out of reach is only worth a number."""
+    if run["record"]:
+        return "No run this long since records began in 2010."
+    more = run["prior_best"] - run["length"] + 1
+    if more in MORE:
+        word = "win" if run["type"] == "W" else "loss"
+        noun = word if more == 1 else ("losses" if word == "loss" else "wins")
+        return (f"{MORE[more]} more {noun} and it's the longest since records "
+                f"began in 2010.")
+    return f"Their longest since 2010: {run['prior_best']}."
+
+
 def driver(finding: dict) -> dict | None:
     """The team doing most of it this week."""
     playing = [t for t in finding["per_team"] if t["week"]["games"]]
@@ -115,16 +157,19 @@ def record_hook(finding: dict, n: int = 0) -> str:
     led = (f" The {lead['nickname']} are {rec(lead['week'])} this week."
            if lead and len(finding["per_team"]) > 1 else "")
     if kind == "streak":
+        # who won them (the chart's lanes), what the next games are playing
+        # for, and the question the chart's empty column asks. When that is
+        # too long the stakes are dropped before the teams: the team names are
+        # what a fan stops for, and what discovery.py finds hashtags in
         run = finding["streak"]
-        detail = ("No run this long since records began in 2010."
-                  if run["record"] else f"Their longest before this one: {run['prior_best']}.")
-        runs = [t for t in finding["per_team"]
-                if t["streak"] and t["streak"]["type"] == run["type"]
-                and t["streak"]["length"] >= 2]
-        if len(finding["per_team"]) > 1 and runs:
-            detail += " " + ", ".join(
-                f"{t['nickname']} {t['streak']['type']}{t['streak']['length']}"
-                for t in runs) + "."
+        ask = turn(STREAK_ASK[run["type"]], n).format(next=run["length"] + 1)
+        for parts in ((finding["headline"], run_split(run), run_stakes(run), ask),
+                      (finding["headline"], run_split(run), ask),
+                      (finding["headline"], run_stakes(run), ask)):
+            text = lines(*parts)
+            if len(text) <= HOOK_ROOM:
+                return text
+        return lines(finding["headline"], ask)
     elif kind == "year":
         totals = finding["year"]["totals"]
         detail = f"{rec(totals)} on the year."
