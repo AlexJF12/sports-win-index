@@ -108,7 +108,9 @@ def month_range(start: tuple, end_exclusive: tuple):
 def group_games(by_team: dict, group: dict, lo: str, hi: str) -> list:
     """The group's games in [lo, hi] (YYYYMMDD strings), sorted by date then id.
 
-    Each item: {date, league, abbr, nickname, result ('W'/'L'/'T'), weighted}.
+    Each item: {date, league, abbr, nickname, opponent, home, score, result
+    ('W'/'L'/'T'), weighted, game_id}. `score` is the team's own score first
+    ("112-104"), blank when the scrape has none.
     A team's games from before it arrived in the group's city are left out
     (see ARRIVALS).
     """
@@ -124,10 +126,15 @@ def group_games(by_team: dict, group: dict, lo: str, hi: str) -> list:
                 result, weighted = "T", 0.0
             else:
                 result, weighted = "L", -LEAGUE_WEIGHT[team["league"]]
-            opp = row["home_team"] if row["away_team"] == team["abbr"] else row["away_team"]
+            home = row["home_team"] == team["abbr"]
+            opp = row["away_team"] if home else row["home_team"]
+            ours, theirs = ((row.get("home_score"), row.get("away_score")) if home
+                            else (row.get("away_score"), row.get("home_score")))
             games.append({"date": row["date"], "league": team["league"],
                           "abbr": team["abbr"], "nickname": team["nickname"],
-                          "opponent": opp, "result": result, "weighted": weighted,
+                          "opponent": opp, "home": home,
+                          "score": f"{ours}-{theirs}" if ours and theirs else "",
+                          "result": result, "weighted": weighted,
                           "game_id": row["game_id"]})
     games.sort(key=lambda g: (g["date"], g["game_id"]))
     return games
@@ -236,6 +243,20 @@ def run_word(kind: str) -> str:
     """What a run of this result is called. Every chart and every summary in
     the repo needs it, so none of them spell the ternary out."""
     return "wins" if kind == "W" else "losses"
+
+
+def run_teams(games: list) -> list:
+    """Who a run belongs to: [{nickname, games}] for every team with a game in
+    it, most games first, ties in the order each team joined the run. A run is
+    every team's games in the order they were played, so "Chicago has won 9
+    straight" is really "the Bulls 4, the Blackhawks 4, the Bears 1" — and the
+    chart, the post and the alt text all say it the same way from this."""
+    counts, first = {}, {}
+    for i, game in enumerate(games):
+        counts[game["nickname"]] = counts.get(game["nickname"], 0) + 1
+        first.setdefault(game["nickname"], i)
+    return [{"nickname": nick, "games": counts[nick]}
+            for nick in sorted(counts, key=lambda k: (-counts[k], first[k]))]
 
 
 def display_label(group: dict) -> str:
@@ -469,7 +490,8 @@ def detect_streak(by_team: dict, ctx: dict) -> dict | None:
         streak={"type": kind, "length": length, "prior_best": prior_best,
                 "since": since, "record": length > prior_best,
                 "start": games[0]["date"], "weighted": round(
-                    sum(g["weighted"] for g in games), 2)},
+                    sum(g["weighted"] for g in games), 2),
+                "teams": run_teams(games)},
         timeline=[{**g, "phase": "streak" if g in games else "before"}
                   for g in context_games],
     )
