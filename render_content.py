@@ -276,7 +276,7 @@ def render_teams(data, finding, path):
 
 STREAK_TEXT = {"W": "win", "L": "loss", "T": "tie"}
 CHART_W = 7.6           # inches of the 8in canvas the lanes and their names get
-NAME_PT, DATE_PT = 12, 7.5
+NAME_PT, DATE_PT, HEAD_PT = 12, 7.5, 11
 
 
 def text_inches(text, size, weight="normal"):
@@ -324,6 +324,34 @@ def tile_text(games, tile_in):
     return None, None, TILE_PT[-1]
 
 
+def keep_apart(items, col_in, gap=0.08):
+    """The labels of one row that fit side by side: items are (x, label,
+    width in inches) in priority order, and each is kept only if it clears
+    every label already kept. A 29-game run has 29 game numbers and room for
+    six; this keeps the ones a reader counts by."""
+    kept = []
+    for x, label, width in items:
+        if all(abs(x - kx) * col_in >= (width + kw) / 2 + gap for kx, _, kw in kept):
+            kept.append((x, label, width))
+    return kept
+
+
+def game_counts(n, fixed, size, col_in):
+    """The game numbers over the columns: every one when they fit, else an
+    even step — every 2nd, 5th or 10th, like an axis — and the last game
+    too when it clears its neighbours. `fixed` are the labels in the same
+    row that always print ("{n+1}?", "last loss")."""
+    def item(x):
+        return (x, str(x), text_inches(str(x), size, "bold"))
+    for k in (1, 2, 5, 10, 20):
+        steps = list(range(k, n + 1, k)) + ([1] if k >= 5 else [])
+        kept = keep_apart(fixed + [item(x) for x in steps], col_in)
+        if len(kept) == len(fixed) + len(steps):
+            break
+    kept = keep_apart(kept + [item(n)], col_in)
+    return sorted(x for x, _, _ in kept if 1 <= x <= n)
+
+
 def render_streak(data, finding, path):
     """Who won each game of the run: one lane per team, one tile per game in
     the order they were played.
@@ -352,11 +380,17 @@ def render_streak(data, finding, path):
     # columns: the lead-in at 0, the run at 1..n, the next game at n + 1.
     # The row labels sit left of the lead-in and need real inches, so the
     # left limit is solved for the width the longest name takes.
+    # The right edge keeps room for half the "{n+1}?" over the last column,
+    # which on a long run is wider than the column it heads.
     label_in = 0.3 + max(text_inches(nick, NAME_PT, "bold") for nick in order)
-    right = n + 1.55
     a = label_in / CHART_W
-    left = (-0.55 - a * right) / (1 - a)
-    col_in = CHART_W / (right - left)        # inches per column
+    right, head_pt = n + 1.55, HEAD_PT
+    for _ in range(3):
+        left = (-0.55 - a * right) / (1 - a)
+        col_in = CHART_W / (right - left)    # inches per column
+        head_pt = HEAD_PT if col_in >= 0.4 else HEAD_PT - 2
+        next_w = text_inches(f"{n + 1}?", head_pt, "bold")
+        right = n + 1 + max(0.55, (next_w / 2 + 0.04) / col_in)
     half_w, half_h = 0.44, 0.38
     top, bottom, tile_pt = tile_text(lead_in + run, 2 * half_w * col_in)
     show_text, show_score = top is not None, bottom is not None
@@ -383,18 +417,26 @@ def render_streak(data, finding, path):
                              if nick in counts else "none in the run"}
                             for nick in order])
     top_y, bottom_y = 0.0, -(rows - 1)
-    heads = pd.DataFrame([{"x": x, "label": str(x)} for x in range(1, n + 1)])
+    # the counter over the columns: "{n+1}?" and the lead-in's "last loss"
+    # always, then as many game numbers as fit beside them
+    ends = STREAK_TEXT[before.iloc[0]["result"]] if not before.empty else ""
+    lead_label = f"last{' ' if col_in >= 0.6 else chr(10)}{ends}"
+    lead_w = max(text_inches(part, DATE_PT) for part in lead_label.split("\n"))
+    fixed = [(n + 1, f"{n + 1}?", next_w)] + ([(0, lead_label, lead_w)] if ends else [])
+    heads = pd.DataFrame([{"x": x, "label": str(x)}
+                          for x in game_counts(n, fixed, head_pt, col_in)],
+                         columns=["x", "label"])
     # dates once per day, under the middle of that day's games — and on a long
     # run, only as many as fit side by side without printing into each other
     days = (df.groupby("date", sort=True)["x"].mean().reset_index()
               .assign(label=lambda d: d["date"].map(short_date)))
-    room = (text_inches("Nov 30", DATE_PT) + 0.08) / col_in    # in columns
-    kept, last = [], None
-    for i, x in enumerate(days["x"]):
-        if last is None or x - last >= room:
-            kept.append(i)
-            last = x
-    days = days.iloc[kept]
+    days = pd.DataFrame(
+        [{"x": x, "label": label} for x, label, _ in keep_apart(
+            [(n + 1, "next", text_inches("next", DATE_PT))]
+            + [(x, label, text_inches(label, DATE_PT))
+               for x, label in zip(days["x"], days["label"])], col_in, gap=0.15)
+         if label != "next"],
+        columns=["x", "label"])
 
     p = (
         ggplot()
@@ -403,7 +445,7 @@ def render_streak(data, finding, path):
         + geom_rect(wins, aes(xmin="xmin", xmax="xmax", ymin="ymin", ymax="ymax"),
                     fill=ac, color=None)
         + geom_text(heads, aes("x", top_y + 0.72, label="label"), color=INK,
-                    size=11, fontweight="bold", va="center")
+                    size=head_pt, fontweight="bold", va="center")
         + geom_text(days, aes("x", bottom_y - 0.7, label="label"), color=MUTED,
                     size=DATE_PT, va="center")
         + geom_text(names, aes(left + 0.15 * (right - left) / CHART_W, "y + 0.12",
@@ -417,7 +459,7 @@ def render_streak(data, finding, path):
                    ymin=bottom_y - half_h, ymax=top_y + half_h, fill=SURFACE,
                    color=ac, linetype="dashed", size=0.6)
         + annotate("text", x=n + 1, y=top_y + 0.72, label=f"{n + 1}?", color=INK,
-                   size=11, fontweight="bold", va="center")
+                   size=head_pt, fontweight="bold", va="center")
         + annotate("text", x=n + 1, y=bottom_y - 0.7, label="next", color=MUTED,
                    size=7.5, va="center")
     )
@@ -436,9 +478,7 @@ def render_streak(data, finding, path):
              + geom_text(before, aes("x", f"y + {text_y}", label="top"),
                          color=INK_2, size=tile_pt, fontweight="bold", va="center")
              + annotate("text", x=0, y=top_y + 0.72,
-                        label=f"last{' ' if col_in >= 0.6 else chr(10)}"
-                              f"{STREAK_TEXT[g['result']]}", color=MUTED,
-                        size=7.5, va="center")
+                        label=lead_label, color=MUTED, size=DATE_PT, va="center")
              + geom_segment(aes(x=0.5, xend=0.5, y=bottom_y - half_h - 0.05,
                                 yend=top_y + half_h + 0.05),
                             color=BASELINE, size=0.5))
