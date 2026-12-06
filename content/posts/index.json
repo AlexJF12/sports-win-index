@@ -1,10 +1,149 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "retain_days": 90,
  "base_url": "https://alexjf12.github.io/sports-win-index",
  "archive": null,
  "archived_count": 0,
  "posts": [
+  {
+   "date": "2026-12-05",
+   "kind": "banner",
+   "title": "December banner watch \u2014 Minnesota leads at day 5",
+   "dek": "Minnesota is +15.8 weighted, +3.2 ahead of New York, with 26 days to play",
+   "hook": "December banner race, day 5: Minnesota leads.\nMinnesota 5-0 this month \u00b7 New York 4-0.\nCan anyone catch them?",
+   "cities": [
+    "Minnesota"
+   ],
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "Leading",
+       "value": "Minnesota: Twins/Timberwolves/Wild/Vikings \u2014 5-0, +15.8 weighted"
+      },
+      {
+       "label": "Closest chaser",
+       "value": "New York: Mets/Nets/Devils/Giants \u2014 4-0, +12.7 weighted"
+      },
+      {
+       "label": "Banners since 2010",
+       "value": "It would be #5 for Minnesota"
+      },
+      {
+       "label": "Last month's banner",
+       "value": "Los Angeles, +59.5 in November 2026"
+      }
+     ],
+     "table": {
+      "columns": [
+       "Place",
+       "City",
+       "Teams",
+       "Record",
+       "Weighted"
+      ],
+      "rows": [
+       [
+        "1",
+        "Minnesota",
+        "Twins/Timberwolves/Wild/Vikings",
+        "5-0",
+        "+15.8"
+       ],
+       [
+        "2",
+        "New York",
+        "Mets/Nets/Devils/Giants",
+        "4-0",
+        "+12.7"
+       ],
+       [
+        "3",
+        "Miami",
+        "Marlins/Heat/Panthers/Dolphins",
+        "4-1",
+        "+9.5"
+       ],
+       [
+        "4",
+        "Kansas City",
+        "Royals/Chiefs",
+        "1-0",
+        "+7.0"
+       ],
+       [
+        "5",
+        "Boston",
+        "Red Sox/Celtics/Bruins/Patriots",
+        "3-1",
+        "+6.3"
+       ]
+      ]
+     },
+     "images": [
+      {
+       "file": "banner-race.png",
+       "caption": "The leader's banner as it would hang today \u2014 the running total in black, each team's share in its league color \u2014 beside the top five cities in the race.",
+       "alt": "Minnesota is +15.8 weighted, +3.2 ahead of New York, with 26 days to play \u2014 The leader's banner as it would hang today \u2014 the running total in black, each team's share in its league color \u2014 beside the top five cities in the race"
+      }
+     ]
+    }
+   ],
+   "slot": 2,
+   "page": "content/posts/2026-12-05/banner.html"
+  },
+  {
+   "date": "2026-12-05",
+   "kind": "h2h",
+   "title": "Boston vs Detroit: who's had the better 2026?",
+   "dek": "Red Sox/Celtics/Bruins/Patriots against Tigers/Pistons/Red Wings/Lions, through December 5",
+   "hook": "Pick one: Boston's 2026 or Detroit's?\nBoston: 194-141 (3rd of 49 cities) \u00b7 Detroit: 168-161 (13th)\nDec 5: Celtics 117, Pistons 103.",
+   "score": 0.834,
+   "cities": [
+    "Boston",
+    "Detroit"
+   ],
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "Boston",
+       "value": "Boston: Red Sox/Celtics/Bruins/Patriots \u2014 194-141, +173.9 weighted, 3rd of 49"
+      },
+      {
+       "label": "Detroit",
+       "value": "Detroit: Tigers/Pistons/Red Wings/Lions \u2014 168-161, +54.0 weighted, 13th of 49"
+      },
+      {
+       "label": "The gap",
+       "value": "Boston by 119.8"
+      },
+      {
+       "label": "December 5",
+       "value": "Celtics 117, Pistons 103"
+      },
+      {
+       "label": "Meetings in 2026",
+       "value": "15 \u2014 Boston 10, Detroit 5"
+      }
+     ],
+     "table": null,
+     "images": [
+      {
+       "file": "h2h-year.png",
+       "caption": "Both cities' cumulative weighted index this year, every game since January 1 added up.",
+       "alt": "Red Sox/Celtics/Bruins/Patriots against Tigers/Pistons/Red Wings/Lions, through December 5 \u2014 Both cities' cumulative weighted index this year, every game since January 1 added up"
+      }
+     ]
+    }
+   ],
+   "slot": 1,
+   "page": "content/posts/2026-12-05/h2h.html"
+  },
   {
    "date": "2026-12-04",
    "kind": "timemachine",

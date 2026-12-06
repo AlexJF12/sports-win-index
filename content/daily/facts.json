@@ -1,23 +1,33 @@
 {
- "date": "2026-12-04",
+ "date": "2026-12-05",
  "year": 2026,
- "city": "Winnipeg",
- "label": "Winnipeg: Jets",
+ "city": "Atlanta",
+ "label": "Atlanta: Braves/Hawks/Falcons",
  "season": {
-  "w": 34,
-  "l": 40,
+  "w": 147,
+  "l": 109,
   "t": 0,
-  "games": 74
+  "games": 256
  },
  "recent": {
   "w": 9,
-  "l": 5,
+  "l": 7,
   "t": 0,
-  "games": 14,
+  "games": 16,
   "longest": {
    "type": "W",
    "length": 5
   }
  },
- "month": null
+ "month": {
+  "w": 1,
+  "l": 2,
+  "t": 0,
+  "games": 3,
+  "name": "December",
+  "in_progress": true,
+  "place": 5,
+  "worse": 6,
+  "field": 11
+ }
 }

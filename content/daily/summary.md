@@ -1,15 +1,18 @@
-# City of the day — Winnipeg
-*Winnipeg: Jets* · 2026-12-04
+# City of the day — Atlanta
+*Atlanta: Braves/Hawks/Falcons* · 2026-12-05
 
-- **2026 so far:** 34-40, -19.0 weighted over 74 games; longest run 9 straight losses
-- **Order of results:** about as clumped as coin flips (+1.6)
-- **Earlier seasons (full-year weighted):** 2011 +0.0, 2012 -25.3, 2013 -12.7, 2014 -12.7, 2015 -9.5, 2016 -44.3, 2017 +28.5, 2018 +88.7, 2019 +9.5, 2020 -9.5, 2021 +6.3, 2022 +22.2, 2023 +22.2, 2024 +79.2, 2025 +19.0
-- **Last 30 days:** 9-5, +12.7 weighted; longest run 5 straight wins
-- **Window opens:** November 5, 2026
+- **2026 so far:** 147-109, +82.3 weighted over 256 games; longest run 11 straight wins
+- **Order of results:** about as clumped as coin flips (+0.2)
+- **Earlier seasons (full-year weighted):** 2010 +163.9, 2011 +60.1, 2012 +186.1, 2013 +4.3, 2014 -24.2, 2015 +42.0, 2016 -12.7, 2017 -46.3, 2018 -79.2, 2019 -39.1, 2020 -33.0, 2021 +55.6, 2022 +49.6, 2023 +83.3, 2024 +18.3, 2025 -75.1
+- **Last 30 days:** 9-7, -5.0 weighted; longest run 5 straight wins
+- **Window opens:** November 6, 2026
+- **December 2026 through day 5:** 1-2, -3.2 weighted — the fifth-best of the 11 on record
+- **Same December in earlier years (same stretch):** 2010 +10.1, 2013 +7.0, 2014 +9.5, 2016 -16.5, 2017 -7.0, 2018 -13.3, 2021 -10.1, 2022 -7.0, 2024 -0.6, 2025 -9.5
 
 | Team | Last 30 days | Weighted | Longest run |
 |---|---|---|---|
-| Jets | 9-5 | +12.7 | 5 straight wins |
+| Hawks | 9-4 | +15.8 | 6 straight wins |
+| Falcons | 0-3 | -20.9 | 3 straight losses |
 
-Images: `season.png` · `form.png`
+Images: `season.png` · `month.png` · `form.png`
 

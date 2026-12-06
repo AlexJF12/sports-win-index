@@ -1151,3 +1151,5 @@ date,league,game_id,away_team,away_score,home_team,home_score,winner,status
 20261203,nba,401910089,UTAH,109,POR,118,POR,Final
 20261204,nba,401909450,PHI,98,ATL,107,ATL,Final
 20261204,nba,401909451,SA,129,DAL,122,SA,Final
+20261205,nba,401909452,BOS,117,DET,103,BOS,Final
+20261205,nba,401909453,MEM,102,POR,88,MEM,Final
