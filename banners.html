@@ -339,14 +339,38 @@
   .leader .rk { color: var(--arena-muted); font-variant-numeric: tabular-nums; }
   .leader .nm { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.05em; font-size: 17px; }
   .leader .n { font-family: var(--display); font-size: 20px; text-align: right; color: var(--felt); }
-  .pennants { display: flex; flex-wrap: wrap; gap: 3px; }
-  .pennants i {
-    width: 9px; height: 15px; display: block;
+  .pennants { display: flex; flex-wrap: wrap; gap: 0; margin: -4px 0; }
+  /* the button is the tap target; the pennant itself is drawn inside it */
+  .pennants button {
+    width: 13px; height: 23px; padding: 4px 2px; border: none; background: none; cursor: pointer;
+  }
+  .pennants button::before {
+    content: ""; width: 9px; height: 15px; display: block;
     background: linear-gradient(180deg, var(--felt), var(--felt-deep));
     border-top: 2px solid var(--pewter); opacity: 0.4;
     clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
+    transition: opacity 0.15s ease, transform 0.15s ease;
   }
-  .pennants i.recent { opacity: 1; }
+  .pennants button.recent::before { opacity: 1; }
+  .pennants button:hover::before { opacity: 1; transform: translateY(-1px); }
+  .pennants button[aria-pressed="true"]::before { opacity: 1; background: var(--felt); border-top-color: var(--felt); transform: translateY(-2px); }
+  .pennants button:focus-visible { outline: 2px solid var(--felt); outline-offset: 1px; border-radius: 2px; }
+  /* a city's banners, by month, under its row */
+  .won { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 4px; }
+  .won button {
+    font: inherit; font-size: 13px; font-variant-numeric: tabular-nums;
+    color: var(--arena-ink); background: none; cursor: pointer;
+    border: 1px solid var(--arena-line); border-radius: 999px; padding: 4px 11px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .won button:hover { border-color: var(--pewter); background: rgba(255, 255, 255, 0.06); }
+  .won button.picked { color: var(--cloth-ink); background: var(--felt); border-color: var(--felt); font-weight: 600; }
+  .won .v { color: var(--arena-muted); margin-left: 4px; }
+  .won button.picked .v { color: var(--cloth-muted); }
+  /* the banner a pennant was clicked through to */
+  /* a glow, not an outline: the cloth's swallowtail is a clip-path, which
+     would cut an outline off; a filter on its parent follows the shape */
+  .banner.found .sway { filter: drop-shadow(0 0 3px var(--felt)) drop-shadow(0 0 22px rgba(243, 238, 226, 0.55)); }
   .show-all {
     margin-top: 12px; background: none; border: none; color: var(--arena-muted);
     font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline;
@@ -430,6 +454,7 @@ let months = [];         // [{ym, year, month, days, played, live, ranked}], old
 const teamMonth = {};    // "league|abbr" -> ym -> [{day, delta, res}]
 let year = null;         // year shown in the rafters
 let showAllLeaders = false;
+let picked = null;           // { city, key } — the pennant last clicked in Most banners
 
 function parseCsv(text) {
   const lines = text.trim().split(/\r?\n/);  // python csv writes CRLF
@@ -590,6 +615,8 @@ function chartSvg(mo, s, big) {
   </svg>`;
 }
 
+function ymKey(m) { return `${m.year}-${String(m.month).padStart(2, "0")}`; }
+
 function bannerHtml(mo, { big = false, i = 0, raise = false } = {}) {
   const s = series(mo);
   const c = mo.champ;
@@ -602,7 +629,7 @@ function bannerHtml(mo, { big = false, i = 0, raise = false } = {}) {
     </li>`).join("");
   const cls = ["banner", mo.live ? "live" : "", big ? "solo" : "", raise ? "raise" : ""].filter(Boolean).join(" ");
   const title = `${name} ${mo.year}: ${c.g.city}, ${fmtSigned(c.value)} weighted`;
-  return `<figure class="${cls}" style="--i:${i}">
+  return `<figure class="${cls}" style="--i:${i}" data-ym="${ymKey(mo)}">
     <div class="sway">
       <div class="wires"></div><div class="rod"></div>
       <a class="cloth" href="${myTeamsUrl(c.g.teams)}" title="${esc(title)} — open in My Teams">
@@ -712,22 +739,32 @@ function leadersHtml() {
   let rank = 0, prev = null;
   const html = shown.map(([city, ms], i) => {
     if (ms.length !== prev) { rank = i + 1; prev = ms.length; }
-    const pennants = ms.map(m => `<i class="${m.year === lastYear ? "recent" : ""}"
-      title="${MONTHS[m.month - 1]} ${m.year} · ${fmtSigned(m.champ.value)}"></i>`).join("");
+    const open = picked && picked.city === city;
+    const pennants = ms.map(m => {
+      const label = `${MONTHS[m.month - 1]} ${m.year} · ${fmtSigned(m.champ.value)}`;
+      return `<button class="${m.year === lastYear ? "recent" : ""}" data-city="${esc(city)}" data-ym="${ymKey(m)}"
+        title="${label}" aria-label="${esc(city)}: ${label}" aria-pressed="${open && picked.key === ymKey(m)}"></button>`;
+    }).join("");
+    // newest first: the one most people are asking about
+    const won = !open ? "" : `<div class="won">${[...ms].reverse().map(m =>
+      `<button class="${picked.key === ymKey(m) ? "picked" : ""}" data-ym="${ymKey(m)}"
+        title="See it in the ${m.year} rafters">${MONTHS[m.month - 1]} ${m.year}<span class="v">${fmtSigned(m.champ.value)}</span></button>`
+    ).join("")}</div>`;
     return `<div class="leader">
       <span class="rk">${rank}</span>
       <span class="nm">${esc(city)}</span>
       <span class="pennants">${pennants}</span>
       <span class="n">${ms.length}</span>
+      ${won}
     </div>`;
   }).join("");
   const best = done.reduce((a, m) => !a || m.champ.value > a.champ.value ? m : a, null);
   const close = done.filter(m => m.runnerUp && m.champ.value - m.runnerUp.value >= 0.05)  // a dead heat goes to wins
     .reduce((a, m) => !a || m.champ.value - m.runnerUp.value < a.champ.value - a.runnerUp.value ? m : a, null);
   const fmtMo = m => `${MONTHS[m.month - 1].slice(0, 3)} ${m.year}`;
-  return `<section class="section">
+  return `<section class="section" id="leaders">
     <h2>Most banners</h2>
-    <p class="sub">Every month on record since ${MONTHS[months[0].month - 1]} ${months[0].year}. Bright pennants were won in ${lastYear}.</p>
+    <p class="sub">Every month on record since ${MONTHS[months[0].month - 1]} ${months[0].year}. Bright pennants were won in ${lastYear}. Click a pennant to see when it was won.</p>
     ${best ? `<div class="stat-row">
       <div class="stat"><div class="k">Biggest month</div><div class="v">${fmtSigned(best.champ.value)}</div>
         <div class="sub">${esc(best.champ.g.city)} · ${fmtMo(best)}</div></div>
@@ -779,6 +816,36 @@ function wire() {
   });
   const more = document.querySelector(".show-all");
   if (more) more.onclick = () => { showAllLeaders = !showAllLeaders; render(); };
+  document.querySelectorAll(".pennants button").forEach(b => b.onclick = () => {
+    const same = picked && picked.city === b.dataset.city && picked.key === b.dataset.ym;
+    picked = same ? null : { city: b.dataset.city, key: b.dataset.ym };
+    redrawLeaders(same ? null : `.pennants button[data-ym="${b.dataset.ym}"][aria-pressed="true"]`);
+  });
+  document.querySelectorAll(".won button").forEach(b => b.onclick = () => showBanner(b.dataset.ym));
+}
+
+// only the list changes, so the page doesn't jump; focus stays on the pennant
+function redrawLeaders(focus) {
+  document.getElementById("leaders").outerHTML = leadersHtml();
+  wire();
+  const el = focus && document.querySelector(focus);
+  if (el) el.focus({ preventScroll: true });
+}
+
+// up to that year's rafters, with the banner picked out
+function showBanner(key) {
+  picked = { ...picked, key };
+  year = +key.slice(0, 4);
+  history.replaceState(null, "", `#${year}`);
+  document.getElementById("rafters").outerHTML = raftersHtml();
+  document.getElementById("leaders").outerHTML = leadersHtml();
+  wire();
+  const fig = document.querySelector(`#rafters .banner[data-ym="${key}"]`);
+  if (!fig) return;
+  fig.classList.add("found");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  fig.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
+  fig.querySelector(".cloth").focus({ preventScroll: true });
 }
 
 async function init() {
