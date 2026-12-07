@@ -5,6 +5,8 @@ trimmed, it never says "weighted", and the wording turns from one post of a
 type to the next.
 """
 
+from datetime import date
+
 import pytest
 
 import hooks
@@ -55,10 +57,48 @@ FINDINGS = [
     finding("turnaround", "hot"),
     finding("climb", climb={"from": 31, "to": 37, "field": 88}),
 ]
+# a head-to-head between the two longest names, with the longest nicknames
+# and records on the map, for every angle h2h_angles.py can find
+def h2h(kind, **extra):
+    team = lambda lg, nick: {"league": lg, "nickname": nick, "w": 182, "l": 125, "t": 1,
+                             "weighted": 10.0}
+    facts = {"city_a": LONG, "city_b": LONG_2, "field": 49, "ref": date(2026, 11, 15),
+             "a": {"group": {"city": LONG}, "place": 11}, "b": {"group": {"city": LONG_2},
+                                                              "place": 13},
+             "leagues_a": {"mlb": team("mlb", "Diamondbacks"), "nba": team("nba", "Timberwolves"),
+                           "nfl": team("nfl", "Commanders")},
+             "leagues_b": {"mlb": team("mlb", "Blue Jays"), "nba": team("nba", "Trail Blazers"),
+                           "nhl": team("nhl", "Golden Knights"), "nfl": team("nfl", "Buccaneers")}}
+    return {"angle": kind, "facts": facts, **extra}
+
+
+SINCE = {"w": 182, "l": 125, "t": 1}
+LEAGUE_ANGLE = {"top": "mlb", "shared": ["mlb", "nba", "nfl"], "a_wins": ["mlb"],
+                "b_wins": ["nba", "nfl"], "unmatched": "nhl"}
+H2H = {
+    "comeback": h2h("comeback", low_day=date(2026, 9, 29), then=(48, 12), deficit=80.0,
+                    since_a=SINCE, since_b=SINCE),
+    "comeback no places": h2h("comeback", low_day=date(2026, 9, 29), then=None,
+                              since_a=SINCE, since_b=SINCE),
+    "closing": h2h("closing", peak_day=date(2026, 9, 14), share=0.62,
+                   pass_day=date(2026, 12, 26), since_a=SINCE, since_b=SINCE),
+    "closing late": h2h("closing", peak_day=date(2026, 9, 14), share=0.97,
+                        pass_day=date(2027, 1, 12), since_a=SINCE, since_b=SINCE),
+    "level": h2h("level", team="Golden Knights", any=False),
+    "split": h2h("leagues", variant="split", **LEAGUE_ANGLE),
+    "split even": h2h("leagues", variant="split", **{**LEAGUE_ANGLE, "a_wins": ["mlb", "nfl"],
+                                                     "shared": ["mlb", "nba", "nfl", "nhl"],
+                                                     "unmatched": None}),
+    "flip": h2h("leagues", variant="flip", **LEAGUE_ANGLE),
+    "one": h2h("leagues", variant="one", **{**LEAGUE_ANGLE, "unmatched": "nba"}),
+    "history never": h2h("history", past=[{}] * 16, ahead=[], last=None),
+    "history rare": h2h("history", past=[{}] * 16, ahead=[2011, 2015, 2016, 2025], last=2025),
+    "meetings": h2h("meetings", won_a=2, won_b=11, games=13),
+}
+GAME = "Golden Knights 116, Timberwolves 112"
+
 RUN = {"city": LONG, "type": "W", "length": 13}
 COLD = {"city": LONG_2, "type": "L", "length": 17}
-ROW_A = {"group": {"city": LONG}, "w": 182, "l": 125, "t": 1, "place": 11}
-ROW_B = {"group": {"city": LONG_2}, "w": 133, "l": 103, "t": 0, "place": 13}
 CHAMP = {"w": 22, "l": 7, "t": 0}
 RACE = {"leader": {"city": LONG, "w": 14, "l": 1, "t": 0},
         "runner_up": {"city": LONG_2, "w": 10, "l": 3, "t": 0},
@@ -69,9 +109,8 @@ WRITERS = {
     "daily": lambda n: hooks.daily_hook(FACTS, n),
     "hotcold": lambda n: hooks.hotcold_hook(RUN, COLD, "Timberwolves 6, Golden Knights 5, "
                                             "Diamondbacks 2", "Thunder", n),
-    "h2h": lambda n: hooks.h2h_hook(ROW_A, ROW_B, 49, 2026,
-                                    "Golden Knights 6, Thunder 5", {"games": 3, "a": 2, "b": 1},
-                                    "Sep 30", n),
+    **{f"h2h {name}": (lambda n, angle=angle: hooks.h2h_hook(angle, GAME, n))
+       for name, angle in H2H.items()},
     "timemachine": lambda n: hooks.timemachine_hook(
         LONG, "September", 2018, "8 years ago", CHAMP,
         {"nickname": "Timberwolves", "w": 12, "l": 3}, (39, 48), n),
@@ -118,8 +157,47 @@ def test_the_same_two_cities_again_is_less_of_a_story():
 
 
 def test_two_cities_near_the_top_outrank_two_near_the_bottom():
-    low_a, low_b = {**ROW_A, "place": 41}, {**ROW_B, "place": 44}
-    assert hooks.h2h_score(ROW_A, ROW_B, 49, True) > hooks.h2h_score(low_a, low_b, 49, True)
+    low = h2h("level", team="Twins", any=True)
+    low["facts"] = {**low["facts"], "a": {"place": 41}, "b": {"place": 44}}
+    top = h2h("level", team="Twins", any=True)
+    for angle in (low, top):
+        angle["score"] = 0.5
+    assert hooks.h2h_score(top, True) > hooks.h2h_score(low, True)
+
+
+def test_a_head_to_head_is_less_of_a_story_without_a_game_or_told_lately():
+    angle = {**H2H["comeback"], "score": 0.8}
+    fresh = hooks.h2h_score(angle, True)
+    assert hooks.h2h_score(angle, False) < fresh
+    # the same kind of story as the last head-to-head, or the one before
+    assert hooks.h2h_score(angle, True, ["comeback"]) < \
+        hooks.h2h_score(angle, True, ["closing", "comeback"]) < fresh
+    # and the same city again, however the story is told
+    assert hooks.h2h_score(angle, True, recent_cities={LONG, LONG_2}) < \
+        hooks.h2h_score(angle, True, recent_cities={LONG}) < fresh
+
+
+def test_a_head_to_head_says_its_angle_in_plain_words():
+    assert hooks.h2h_title(H2H["split"]) == f"Team for team, {LONG_2} beats {LONG} 2-1"
+    assert hooks.h2h_title(H2H["flip"]) == f"Take baseball out and {LONG_2} is ahead of {LONG}"
+    assert hooks.h2h_title(H2H["closing late"]) == \
+        f"{LONG_2} has wiped out nearly all of {LONG}'s lead since Sep 14"
+    assert "after the year ends" in hooks.h2h_hook(H2H["closing late"], None, 0)
+    # the fullest version; with these two names a hook trims it to fit
+    claim, evidence, ask = hooks.h2h_lines(H2H["split"], 0)
+    assert evidence[0].endswith("and no hockey team to match the Golden Knights (182-125-1).")
+    assert ask == f"{LONG_2} fans: would you swap the Trail Blazers and Buccaneers " \
+                  f"for the Diamondbacks?"
+    # however long the names, the claim keeps some of the numbers under it
+    for angle in ("split", "flip", "closing", "closing late", "comeback", "history rare"):
+        for n in range(6):
+            assert len(hooks.h2h_hook(H2H[angle], GAME, n).splitlines()) >= 3, (angle, n)
+
+
+def test_a_city_ending_in_s_takes_a_bare_apostrophe():
+    angle = h2h("meetings", won_a=1, won_b=4, games=5)
+    angle["facts"] = {**angle["facts"], "city_a": "Los Angeles", "city_b": "Las Vegas"}
+    assert hooks.h2h_title(angle) == "Las Vegas' teams are 4-1 against Los Angeles' this year"
 
 
 CHICAGO = {**finding("streak", "hot"),

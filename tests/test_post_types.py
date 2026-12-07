@@ -3,8 +3,10 @@ cities playing each other. No charts are drawn (images=False)."""
 
 from datetime import date
 
-from post_types import (active_runs, guess_post, h2h_post, hotcold_post,
-                        pick_pair, timemachine_post)
+from datetime import timedelta
+
+from post_types import (active_runs, candidate_pairs, guess_post, h2h_post, hotcold_post,
+                        timemachine_post)
 from share_bluesky import TEXT_LIMIT, compose
 
 GROUPS = [{"name": city, "city": city,
@@ -53,23 +55,79 @@ def test_hot_and_cold_names_both_ends_and_asks_a_question():
     assert post["hook"].endswith("?") and fits(post)
 
 
-def test_head_to_head_picks_two_cities_that_just_played():
-    post = h2h_post(league(), GROUPS, REF, images=False)
-    assert post["cities"] == ["Ames", "Bend"]          # the leader is named first
-    assert "Aces 101, Bees 99" in post["hook"] and fits(post)
+def season(results, ref=REF, start=date(2026, 7, 1)):
+    """One game a day per team from `start` to the day before ref, against
+    teams on no map. results(day_number, city) -> 'W' or 'L'."""
+    rows, n = [], 0
+    day = start
+    while day < ref:
+        for city, abbr, _ in (("Ames", "AME", ""), ("Bend", "BEN", ""), ("Cody", "COD", "")):
+            stamp = day.strftime("%Y%m%d")
+            won = results(n, city) == "W"
+            rows.append(game(stamp, abbr, abbr, "OUT", abbr if won else "OUT"))
+        day += timedelta(days=1)
+        n += 1
+    return rows
+
+
+def by_team_of(rows):
+    by_team = {}
+    for row in rows:
+        for abbr in (row["home_team"], row["away_team"]):
+            by_team.setdefault(("nba", abbr), []).append(row)
+    return by_team
+
+
+def comeback_league():
+    """Everyone splits until mid-October; then Bend wins ten straight while
+    Ames loses ten, and from October 25 it turns round: Ames wins every game,
+    Bend loses every one. Ames passes Bend in early November, then beats Bend
+    on the night itself."""
+    def results(n, city):
+        day = date(2026, 7, 1) + timedelta(days=n)
+        if city == "Cody" or day < date(2026, 10, 15):
+            return "W" if n % 2 else "L"
+        bad = day < date(2026, 10, 25)
+        return ("L" if bad else "W") if city == "Ames" else ("W" if bad else "L")
+    return by_team_of(season(results) + [game("20261115", 9, "AME", "BEN", "AME")])
+
+
+def test_head_to_head_leads_with_what_the_standings_hide():
+    post = h2h_post(comeback_league(), GROUPS, REF, images=False)
+    assert post["angle"] == "comeback"
+    assert post["cities"] == ["Ames", "Bend"]                 # the leader is named first
+    assert post["title"] == "Ames was behind Bend in October. Not anymore."
+    assert post["hook"].splitlines()[0] == ("Oct 24: Bend 1st of 3 cities, Ames 3rd. "
+                                            "Now Ames is ahead.")
+    assert "Aces 101, Bees 99" in post["hook"] and post["hook"].endswith("?") and fits(post)
+    assert "who's had the better" not in post["hook"].lower()
+
+
+def test_a_pair_with_nothing_hidden_is_not_a_post():
+    # Ames beats everyone, Cody loses to everyone, all season: the standings
+    # already say everything, so there is no head-to-head today
+    def results(n, city):
+        return {"Ames": "W", "Bend": "W" if n % 2 else "L", "Cody": "L"}[city]
+    assert h2h_post(by_team_of(season(results)), GROUPS, REF, images=False) is None
 
 
 def test_head_to_head_does_not_repeat_a_recent_pair():
     before = [{"date": "2026-11-10", "kind": "h2h", "cities": ["Bend", "Ames"]}]
-    post = h2h_post(league(), GROUPS, REF, before, images=False)
-    assert set(post["cities"]) == {"Bend", "Cody"}
+    post = h2h_post(comeback_league(), GROUPS, REF, before, images=False)
+    assert set(post["cities"]) != {"Ames", "Bend"}
 
 
-def test_with_no_game_between_them_the_closest_neighbors_are_compared():
+def test_two_cities_that_just_played_come_first_then_the_neighbors():
     rows = [{"group": g, "weighted": w, "place": n}
             for n, (g, w) in enumerate(zip(GROUPS, (40.0, 12.0, 10.0)), 1)]
-    a, b, meeting = pick_pair(rows, [], set())
-    assert (a["group"]["city"], b["group"]["city"], meeting) == ("Bend", "Cody", None)
+    met = {"league": "nba", "cities": ("Cody", "Ames"),
+           "row": game("20261115", 1, "COD", "AME", "COD")}
+    pairs = [(a["group"]["city"], b["group"]["city"], bool(m))
+             for a, b, m in candidate_pairs(rows, [met], set())]
+    assert pairs == [("Ames", "Cody", True), ("Ames", "Bend", False), ("Bend", "Cody", False)]
+    used = {frozenset(("Ames", "Bend"))}
+    assert ("Ames", "Bend") not in [(a["group"]["city"], b["group"]["city"])
+                                    for a, b, _ in candidate_pairs(rows, [], used)]
 
 
 def test_time_machine_goes_back_to_the_same_month_and_skips_recent_years(monkeypatch):
@@ -102,5 +160,4 @@ def test_a_game_by_a_team_outside_the_compared_group_is_not_the_reason():
             for n, (g, w) in enumerate(zip(GROUPS, (40.0, 30.0, 29.0)), 1)]
     other = {"league": "nba", "cities": ("Ames", "Bend"),
              "row": game("20261115", 9, "AM2", "BEN", "AM2")}
-    a, b, meeting = pick_pair(rows, [other], set())
-    assert meeting is None and (a["group"]["city"], b["group"]["city"]) == ("Bend", "Cody")
+    assert all(meeting is None for _, _, meeting in candidate_pairs(rows, [other], set()))

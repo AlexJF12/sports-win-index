@@ -57,7 +57,7 @@ Each day gets two posts, and a post is never the same type as the one before it.
 | City of the day | One fandom's season against its past, drawn three ways | [`city_of_the_day.py`](city_of_the_day.py) |
 | Record watch | A best or worst month, year or run on record | [`fandom_analysis.py`](fandom_analysis.py) + [`render_content.py`](render_content.py) |
 | Hot & cold | The longest active winning and losing runs | [`post_types.py`](post_types.py) |
-| Head to head | Two cities on the year, usually because their teams just played | `post_types.py` |
+| Head to head | Two cities on the year, led by what their places in the standings hide (see below) | [`h2h_angles.py`](h2h_angles.py) + `post_types.py` |
 | Time machine | This month in an earlier year: who won the banner, and where that city is now | `post_types.py` |
 | Guess the city | A season chart with the name hidden; the answer follows about two hours later | `post_types.py` |
 | Banner race | The month's leader after the 5th, 12th, 19th and 26th, and the champion once the month ends | [`banner_race.py`](banner_race.py) |
@@ -65,6 +65,21 @@ Each day gets two posts, and a post is never the same type as the one before it.
 Every type is drafted each morning and scored for how much of a story it is today, scaled by how long since that type last ran, so a big story jumps the queue without taking over the feed. Nothing in the choice is random: replaying a date picks the same two posts. The wording lives in [`hooks.py`](hooks.py).
 
 In a finding with several charts, the first chart is the one that proves the headline and carries it as its title; the rest are titled for what they add.
+
+### Head to head
+
+Two cities' places in the standings already say which has had the better year, so a head-to-head never asks that. It leads with the thing the standings hide, and [`h2h_angles.py`](h2h_angles.py) tests every pair whose teams played the night before (and every two neighbors in the standings) for six of them:
+
+| Angle | The story | Lead chart |
+|---|---|---|
+| Comeback | The city ahead was far behind within the last four months and has only just gone past | Both years, with the day it was furthest back marked |
+| Closing | The city behind has wiped out most of a big lead, and at the last 30 days' pace passes soon | Both years, the pace carried on to the day they cross |
+| Level | One more win by one of the trailing city's teams would swap them | Both years |
+| Leagues | Team for team, the city behind wins as many matchups, or the whole lead is one league ("take baseball out and Minnesota leads") | Each city's team in each league |
+| History | The city ahead has rarely been ahead on this date since 2010 | The gap on this date in every year |
+| Meetings | The city behind has won most of the games between them this year | Both years |
+
+Each angle is scored for how far it overturns the standings: a comeback from 33rd past a city in 12th beats a shuffle at the foot of the table, and a split between 11th and 39th beats one between 2nd and 3rd. The score is marked down when the two didn't just play, when the last head-to-head told the same kind of story, and when either city was in one in the last two weeks (one city's surge past six others is one story, not six). The strongest pair and angle wins; on a night with nothing worth saying, the slot goes to another post type. The question at the end is one the numbers can't settle ("Minnesota fans: would you swap the Wild and Vikings for the Dodgers?").
 
 ## Blog
 
