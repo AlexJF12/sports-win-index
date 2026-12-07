@@ -1,18 +1,15 @@
-# City of the day — Atlanta
-*Atlanta: Braves/Hawks/Falcons* · 2026-12-05
+# City of the day — San Antonio
+*San Antonio: Spurs* · 2026-12-06
 
-- **2026 so far:** 147-109, +82.3 weighted over 256 games; longest run 11 straight wins
-- **Order of results:** about as clumped as coin flips (+0.2)
-- **Earlier seasons (full-year weighted):** 2010 +163.9, 2011 +60.1, 2012 +186.1, 2013 +4.3, 2014 -24.2, 2015 +42.0, 2016 -12.7, 2017 -46.3, 2018 -79.2, 2019 -39.1, 2020 -33.0, 2021 +55.6, 2022 +49.6, 2023 +83.3, 2024 +18.3, 2025 -75.1
-- **Last 30 days:** 9-7, -5.0 weighted; longest run 5 straight wins
-- **Window opens:** November 6, 2026
-- **December 2026 through day 5:** 1-2, -3.2 weighted — the fifth-best of the 11 on record
-- **Same December in earlier years (same stretch):** 2010 +10.1, 2013 +7.0, 2014 +9.5, 2016 -16.5, 2017 -7.0, 2018 -13.3, 2021 -10.1, 2022 -7.0, 2024 -0.6, 2025 -9.5
+- **2026 so far:** 70-26, +139.3 weighted over 96 games; longest run 12 straight wins
+- **Order of results:** about as clumped as coin flips (-0.0)
+- **Earlier seasons (full-year weighted):** 2010 +101.3, 2011 +50.7, 2012 +174.2, 2013 +139.3, 2014 +123.5, 2015 +136.2, 2016 +167.8, 2017 +101.3, 2018 +0.0, 2019 +15.8, 2020 -9.5, 2021 -41.2, 2022 -66.5, 2023 -152.0, 2024 -47.5, 2025 -3.2
+- **Last 30 days:** 12-3, +28.5 weighted; longest run 5 straight wins
+- **Window opens:** November 7, 2026
 
 | Team | Last 30 days | Weighted | Longest run |
 |---|---|---|---|
-| Hawks | 9-4 | +15.8 | 6 straight wins |
-| Falcons | 0-3 | -20.9 | 3 straight losses |
+| Spurs | 12-3 | +28.5 | 5 straight wins |
 
-Images: `season.png` · `month.png` · `form.png`
+Images: `season.png` · `form.png`
 

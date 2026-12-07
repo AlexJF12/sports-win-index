@@ -1,33 +1,23 @@
 {
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "year": 2026,
- "city": "Atlanta",
- "label": "Atlanta: Braves/Hawks/Falcons",
+ "city": "San Antonio",
+ "label": "San Antonio: Spurs",
  "season": {
-  "w": 147,
-  "l": 109,
+  "w": 70,
+  "l": 26,
   "t": 0,
-  "games": 256
+  "games": 96
  },
  "recent": {
-  "w": 9,
-  "l": 7,
+  "w": 12,
+  "l": 3,
   "t": 0,
-  "games": 16,
+  "games": 15,
   "longest": {
    "type": "W",
    "length": 5
   }
  },
- "month": {
-  "w": 1,
-  "l": 2,
-  "t": 0,
-  "games": 3,
-  "name": "December",
-  "in_progress": true,
-  "place": 5,
-  "worse": 6,
-  "field": 11
- }
+ "month": null
 }
