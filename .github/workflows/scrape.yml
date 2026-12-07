@@ -57,7 +57,9 @@ jobs:
       # own days (the 5th, 12th, 19th, 26th and the last of the month).
       # Skipped when the scrape was partial: a post drawn from a day with a
       # league missing would publish the wrong numbers. The next run's
-      # lookback fills the day in and posts carry on from there.
+      # lookback fills the day in and posts carry on from there. A day whose
+      # run GitHub never started is not planned, except a month-end: a run
+      # within a week writes that month's champion post late.
       - name: Plan and publish the day's two posts
         if: steps.scrape.outcome == 'success'
         run: python plan_posts.py --date "${{ inputs.date }}"

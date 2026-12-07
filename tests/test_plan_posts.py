@@ -97,3 +97,33 @@ def test_a_replayed_date_keeps_the_types_it_published():
 
 def test_one_candidate_of_last_nights_type_is_held_rather_than_repeated():
     assert choose(published("guess"), [{"kind": "guess", "score": 1.0}]) == []
+
+
+# --- a month-end whose run never started --------------------------------------
+
+from datetime import date
+
+from plan_posts import missed_month_ends
+
+
+def test_a_skipped_month_end_is_found():
+    history = [{"date": "2026-11-26", "kind": "banner"}]
+    assert missed_month_ends(date(2026, 12, 1), history) == [date(2026, 11, 30)]
+
+
+def test_a_month_end_that_has_its_banner_is_not():
+    history = [{"date": "2026-11-30", "kind": "banner"}]
+    assert missed_month_ends(date(2026, 12, 1), history) == []
+
+
+def test_yesterday_itself_is_left_to_the_day_s_own_plan():
+    assert missed_month_ends(date(2026, 11, 30), []) == []
+
+
+def test_a_month_end_older_than_a_week_is_let_go():
+    assert missed_month_ends(date(2026, 12, 8), []) == []
+    assert missed_month_ends(date(2026, 12, 7), []) == [date(2026, 11, 30)]
+
+
+def test_a_short_february_counts():
+    assert missed_month_ends(date(2027, 3, 2), []) == [date(2027, 2, 28)]

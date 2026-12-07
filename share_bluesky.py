@@ -95,6 +95,7 @@ PLACEHOLDERS = {"REPLACE-ME.bsky.social", "REPLACE-ME-APP-PASSWORD"}
 # so the day's posts are the only ones in the window and a first run against a
 # manifest full of history shares today's, not ninety days of it.
 MAX_AGE_DAYS = 1
+FINAL_MAX_AGE_DAYS = 14   # a banner champion still goes out this late
 MAX_POSTS = 1              # one post a run, two runs a day: the morning's two
                            # posts go out hours apart, not back to back
 REVEAL_AFTER_HOURS = 2     # how long a guess-the-city post stands before its
@@ -573,7 +574,11 @@ def pending(manifest: dict, state: dict, posts_dir: str = POSTS_DIR,
     for post in sorted(posts, key=lambda p: (p["date"], p.get("slot") or 0, p["kind"])):
         name = key(post)
         if not backfill and days_between(post["date"], newest) > max_age_days:
-            continue
+            # a month's champion is news for a while; a run that was skipped,
+            # or a post written late (plan_posts.catch_up), must not lose it
+            if not (post.get("final")
+                    and days_between(post["date"], newest) <= FINAL_MAX_AGE_DAYS):
+                continue
         if post.get("archived"):
             continue                       # its charts are gone; nothing to show
         if not post.get("slot") and not backfill:

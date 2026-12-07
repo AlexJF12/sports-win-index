@@ -55,6 +55,7 @@ log = logging.getLogger(__name__)
 
 ROTATION = ["daily", "record", "hotcold", "h2h", "timemachine", "guess"]
 SLOTS = 2
+CATCH_UP_DAYS = 7   # how far back a skipped month-end still gets its banner post
 
 
 FULL_VOICE = 6      # posts a type has to sit out before its score counts in full
@@ -241,6 +242,35 @@ class Builder:
                                          images=images)
 
 
+def missed_month_ends(ref: date, published: list, days: int = CATCH_UP_DAYS) -> list:
+    """Last days of a month, in the week before `ref`, that have no banner post.
+
+    Each run plans one date, yesterday, so a day whose run never started is
+    never planned. For most days that costs two posts nobody will miss; for
+    the last day of a month it costs the champion. GitHub skipped the
+    scheduled scrape on Nov 30 and Dec 1 2026, the next run planned Dec 1,
+    and November's banner was never announced.
+    """
+    have = {p["date"] for p in published if p["kind"] == "banner"}
+    return [day for day in (ref - timedelta(days=back) for back in range(days, 0, -1))
+            if (day + timedelta(days=1)).day == 1 and day.isoformat() not in have]
+
+
+def catch_up(ref: date, posts_dir: str = POSTS_DIR, images: bool = True) -> list:
+    """The banner posts that skipped runs left unwritten, one per month-end.
+    Each is the only post on its date, so it takes slot 1."""
+    published = load_manifest(posts_dir)["posts"]
+    posts = []
+    for day in missed_month_ends(ref, published):
+        log.info("%s ended a month and has no banner post — writing it late", day)
+        post = Builder(day, published).build("banner", images=images)
+        if post is None:
+            log.warning("No banner post could be built for %s", day)
+            continue
+        posts.append({**post, "slot": 1})
+    return posts
+
+
 def plan(ref: date, posts_dir: str = POSTS_DIR, images: bool = True) -> list:
     published = load_manifest(posts_dir)["posts"]
     history = [p for p in in_order(published) if p["date"] < ref.isoformat()]
@@ -294,6 +324,17 @@ def main():
         ref = datetime.strptime(args.date, "%Y%m%d").date()
     else:
         ref = (datetime.now(ZoneInfo("America/New_York")) - timedelta(days=1)).date()
+
+    # Only a run that planned "yesterday" looks back: a replay of one date
+    # (--date) does that date and nothing else. The late posts are filed
+    # before the day is planned, because planning the day redraws the banner
+    # race and the late post's picture is still sitting where it would draw.
+    if not args.date:
+        late = catch_up(ref, args.posts_dir, images=not args.dry_run)
+        for post in late:
+            log.info("Late — %s: %s", post["date"], post["title"])
+        if late and not args.dry_run:
+            publish(late, args.posts_dir, args.retain_days, base_url=args.base_url)
 
     posts = plan(ref, args.posts_dir, images=not args.dry_run)
     for post in posts:
