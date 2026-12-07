@@ -818,3 +818,35 @@ def test_a_guess_is_answered_in_a_reply_once_it_has_stood_a_while(posts_dir):
                                          "cid": "cidq"}
     # answered once
     assert share_bluesky.due_reveals(manifest(guess), state, at(23)) == []
+
+
+# --- a month's champion outlasts the age window -------------------------------
+
+def test_a_champion_written_late_still_goes_out(posts_dir):
+    champ = place(posts_dir, {**post(date="2026-11-30", kind="banner",
+                                     title="Los Angeles wins the November 2026 banner",
+                                     images=("banner-race.png",)), "final": True})
+    today = place(posts_dir, post(date="2026-12-06", kind="h2h", title="A vs B",
+                                  images=("h2h-year.png",)))
+    queue = pending(manifest(champ, today), {}, posts_dir, max_posts=5)
+    assert [item["key"] for item in queue] == ["2026-11-30/banner", "2026-12-06/h2h"]
+
+
+def test_a_banner_watch_written_late_does_not(posts_dir):
+    watch = place(posts_dir, post(date="2026-11-26", kind="banner",
+                                  title="November banner watch — Los Angeles leads at day 26",
+                                  images=("banner-race.png",)))
+    today = place(posts_dir, post(date="2026-12-06", kind="h2h", title="A vs B",
+                                  images=("h2h-year.png",)))
+    queue = pending(manifest(watch, today), {}, posts_dir, max_posts=5)
+    assert [item["key"] for item in queue] == ["2026-12-06/h2h"]
+
+
+def test_a_champion_is_not_news_forever(posts_dir):
+    champ = place(posts_dir, {**post(date="2026-10-31", kind="banner",
+                                     title="Boston wins the October 2026 banner",
+                                     images=("banner-race.png",)), "final": True})
+    today = place(posts_dir, post(date="2026-12-06", kind="h2h", title="A vs B",
+                                  images=("h2h-year.png",)))
+    queue = pending(manifest(champ, today), {}, posts_dir, max_posts=5)
+    assert [item["key"] for item in queue] == ["2026-12-06/h2h"]

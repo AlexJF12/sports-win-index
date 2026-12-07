@@ -539,6 +539,7 @@ def banner_post(src_dir: str = BANNER_DIR, n: int = 0) -> dict | None:
     return name_images({
         "date": as_date(data["reference_date"]).isoformat(),
         "kind": "banner",
+        "final": final,
         "title": title,
         "dek": dek,
         "hook": hooks.banner_hook(data, n),
