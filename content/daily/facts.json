@@ -1,23 +1,33 @@
 {
- "date": "2026-12-06",
+ "date": "2026-12-07",
  "year": 2026,
- "city": "San Antonio",
- "label": "San Antonio: Spurs",
+ "city": "New York",
+ "label": "New York: Mets/Nets/Devils/Giants",
  "season": {
-  "w": 70,
-  "l": 26,
-  "t": 0,
-  "games": 96
+  "w": 143,
+  "l": 178,
+  "t": 1,
+  "games": 322
  },
  "recent": {
-  "w": 12,
-  "l": 3,
+  "w": 19,
+  "l": 13,
   "t": 0,
-  "games": 15,
+  "games": 32,
   "longest": {
-   "type": "W",
-   "length": 5
+   "type": "L",
+   "length": 6
   }
  },
- "month": null
+ "month": {
+  "w": 6,
+  "l": 1,
+  "t": 0,
+  "games": 7,
+  "name": "December",
+  "in_progress": true,
+  "place": 1,
+  "worse": 15,
+  "field": 16
+ }
 }

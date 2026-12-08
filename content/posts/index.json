@@ -1,10 +1,163 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "retain_days": 90,
  "base_url": "https://alexjf12.github.io/sports-win-index",
  "archive": null,
  "archived_count": 0,
  "posts": [
+  {
+   "date": "2026-12-07",
+   "kind": "h2h",
+   "title": "San Francisco was way behind New Orleans in August. Not anymore.",
+   "dek": "Giants/Warriors/Sharks/49ers against Pelicans/Saints, through December 7",
+   "hook": "Aug 23: New Orleans 38th of 49 cities, San Francisco 47th. Now San Francisco is ahead.\nSince then: San Francisco's teams 49-50, New Orleans' 10-26.\nDec 7: Warriors 120, Pelicans 119.\nCan San Francisco hold on?",
+   "score": 0.812,
+   "angle": "comeback",
+   "cities": [
+    "San Francisco",
+    "New Orleans"
+   ],
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "San Francisco",
+       "value": "San Francisco: Giants/Warriors/Sharks/49ers \u2014 141-183, -69.7 weighted, 41st of 49"
+      },
+      {
+       "label": "New Orleans",
+       "value": "New Orleans: Pelicans/Saints \u2014 28-56, -115.2 weighted, 45th of 49"
+      },
+      {
+       "label": "The gap",
+       "value": "San Francisco by 45.5"
+      },
+      {
+       "label": "December 7",
+       "value": "Warriors 120, Pelicans 119"
+      },
+      {
+       "label": "Meetings in 2026",
+       "value": "4 \u2014 San Francisco 2, New Orleans 2"
+      },
+      {
+       "label": "August 23, 2026",
+       "value": "New Orleans ahead by 68.1"
+      },
+      {
+       "label": "Since then",
+       "value": "San Francisco 49-50 (+40.2), New Orleans 10-26 (-73.4)"
+      }
+     ],
+     "table": null,
+     "images": [
+      {
+       "file": "h2h-year.png",
+       "caption": "Both cities' cumulative weighted index this year, every game since January 1 added up.",
+       "alt": "Giants/Warriors/Sharks/49ers against Pelicans/Saints, through December 7 \u2014 Both cities' cumulative weighted index this year, every game since January 1 added up"
+      }
+     ]
+    }
+   ],
+   "slot": 2,
+   "page": "content/posts/2026-12-07/h2h.html"
+  },
+  {
+   "hook": "Checking in on New York: Mets, Nets, Devils, Giants\n143-178-1 in 2026. December so far: 6-1, the best of the 16 on record.\nBetter or worse than you expected?",
+   "score": 0.75,
+   "date": "2026-12-07",
+   "kind": "daily",
+   "title": "City of the day \u2014 New York",
+   "dek": "New York: Mets/Nets/Devils/Giants",
+   "cities": [
+    "New York"
+   ],
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "2026 so far",
+       "value": "143-178, -82.9 weighted over 322 games; longest run 10 straight losses"
+      },
+      {
+       "label": "Order of results",
+       "value": "about as clumped as coin flips (-1.4)"
+      },
+      {
+       "label": "Earlier seasons (full-year weighted)",
+       "value": "2010 -216.8, 2011 -19.9, 2012 -1.9, 2013 -89.8, 2014 -49.5, 2015 -62.6, 2016 -127.9, 2017 -268.0, 2018 -157.9, 2019 -96.4, 2020 -75.0, 2021 -21.8, 2022 +62.5, 2023 -62.4, 2024 -100.3, 2025 -191.0"
+      },
+      {
+       "label": "Last 30 days",
+       "value": "19-13, +22.8 weighted; longest run 6 straight losses"
+      },
+      {
+       "label": "Window opens",
+       "value": "November 8, 2026"
+      },
+      {
+       "label": "December 2026 through day 7",
+       "value": "6-1, +12.0 weighted \u2014 the best of the 16 on record"
+      },
+      {
+       "label": "Same December in earlier years (same stretch)",
+       "value": "2010 -15.2, 2011 -10.1, 2012 -16.5, 2013 -2.5, 2014 +7.0, 2015 -10.1, 2016 -10.1, 2017 -0.6, 2018 -2.5, 2019 -16.5, 2021 -13.3, 2022 +6.3, 2023 +9.5, 2024 +3.2, 2025 -13.3"
+      }
+     ],
+     "table": {
+      "columns": [
+       "Team",
+       "Last 30 days",
+       "Weighted",
+       "Longest run"
+      ],
+      "rows": [
+       [
+        "Nets",
+        "5-8",
+        "-9.5",
+        "5 straight losses"
+       ],
+       [
+        "Devils",
+        "11-3",
+        "+25.3",
+        "8 straight wins"
+       ],
+       [
+        "Giants",
+        "3-2",
+        "+7.0",
+        "2 straight wins"
+       ]
+      ]
+     },
+     "images": [
+      {
+       "file": "daily-season.png",
+       "caption": "The group's cumulative weighted index this year, drawn against its own earlier seasons, day of year for day of year.",
+       "alt": "New York: Mets/Nets/Devils/Giants \u2014 The group's cumulative weighted index this year, drawn against its own earlier seasons, day of year for day of year"
+      },
+      {
+       "file": "daily-month.png",
+       "caption": "This calendar month against the same month in every earlier year, added up day by day, with the dots marking where each one stood on the same date.",
+       "alt": "New York: Mets/Nets/Devils/Giants \u2014 This calendar month against the same month in every earlier year, added up day by day, with the dots marking where each one stood on the same date"
+      },
+      {
+       "file": "daily-form.png",
+       "caption": "Each team's running record against .500 over the last 30 days, one panel per team, on a shared calendar.",
+       "alt": "New York: Mets/Nets/Devils/Giants \u2014 Each team's running record against .500 over the last 30 days, one panel per team, on a shared calendar"
+      }
+     ]
+    }
+   ],
+   "slot": 1,
+   "page": "content/posts/2026-12-07/daily.html"
+  },
   {
    "date": "2026-12-06",
    "kind": "guess",
