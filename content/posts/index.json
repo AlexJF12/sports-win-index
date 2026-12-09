@@ -1,10 +1,161 @@
 {
- "generated": "2026-12-08",
+ "generated": "2026-12-09",
  "retain_days": 90,
  "base_url": "https://alexjf12.github.io/sports-win-index",
  "archive": null,
  "archived_count": 0,
  "posts": [
+  {
+   "date": "2026-12-08",
+   "kind": "timemachine",
+   "title": "December 2017: the banner went to San Francisco",
+   "dek": "9 years ago this month \u2014 Giants/Warriors/Sharks/49ers, +17.1 clear of Boston",
+   "hook": "9 years ago this month: San Francisco took the December 2017 banner, 25-8 (Warriors went 13-2).\nThis December they're 16th of 47.\nRemember that month?",
+   "score": 0.45,
+   "cities": [
+    "San Francisco"
+   ],
+   "year": 2017,
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "December 2017 banner",
+       "value": "San Francisco: Giants/Warriors/Sharks/49ers \u2014 25-8, +72.8 weighted"
+      },
+      {
+       "label": "Runner-up",
+       "value": "Boston: Red Sox/Celtics/Bruins/Patriots \u2014 25-11, +55.7 weighted"
+      },
+      {
+       "label": "Who carried it",
+       "value": "Warriors \u2014 13-2, +34.8 weighted"
+      },
+      {
+       "label": "San Francisco this December, through day 8",
+       "value": "16th of 47 \u2014 4-4, +3.8 weighted"
+      }
+     ],
+     "table": {
+      "columns": [
+       "Place",
+       "City",
+       "Teams",
+       "Record",
+       "Weighted"
+      ],
+      "rows": [
+       [
+        "1",
+        "San Francisco",
+        "Giants/Warriors/Sharks/49ers",
+        "25-8",
+        "+72.8"
+       ],
+       [
+        "2",
+        "Boston",
+        "Red Sox/Celtics/Bruins/Patriots",
+        "25-11",
+        "+55.7"
+       ],
+       [
+        "3",
+        "Minnesota",
+        "Twins/Timberwolves/Wild/Vikings",
+        "22-12",
+        "+43.0"
+       ],
+       [
+        "4",
+        "Los Angeles",
+        "Angels/Clippers/Kings/Chargers",
+        "20-13",
+        "+33.5"
+       ],
+       [
+        "5",
+        "Washington",
+        "Nationals/Wizards/Capitals/Commanders",
+        "22-12",
+        "+31.7"
+       ]
+      ]
+     },
+     "images": [
+      {
+       "file": "timemachine-month.png",
+       "caption": "The top five cities of December 2017 on the weighted index, the banner winner picked out.",
+       "alt": "9 years ago this month \u2014 Giants/Warriors/Sharks/49ers, +17.1 clear of Boston \u2014 The top five cities of December 2017 on the weighted index, the banner winner picked out"
+      }
+     ]
+    }
+   ],
+   "slot": 2,
+   "page": "content/posts/2026-12-08/timemachine.html"
+  },
+  {
+   "date": "2026-12-08",
+   "kind": "record",
+   "title": "New York is having its worst month on record",
+   "dek": "New York: Yankees/Knicks/Islanders/Giants",
+   "hook": "New York is having its worst month on record\n1-7 this month. The Giants are 0-1 this week.\nWhat has to change?",
+   "score": 0.95,
+   "cities": [
+    "New York"
+   ],
+   "finding": "new-york-21",
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "This month (through December 8)",
+       "value": "1-7, -22.8 weighted \u2014 the worst of 197 months on record (0th percentile)"
+      },
+      {
+       "label": "vs past Decembers",
+       "value": "the worst December of the 16 on record"
+      },
+      {
+       "label": "Last 7 days",
+       "value": "1-5, -16.5 weighted"
+      },
+      {
+       "label": "Driving it this week",
+       "value": "Giants (0-1, -7.0)"
+      },
+      {
+       "label": "Active streaks",
+       "value": "Knicks L5"
+      }
+     ],
+     "table": null,
+     "images": [
+      {
+       "file": "record-new-york-21_history.png",
+       "caption": "Every comparable month on record, this one picked out.",
+       "alt": "New York: Yankees/Knicks/Islanders/Giants \u2014 Every comparable month on record, this one picked out"
+      },
+      {
+       "file": "record-new-york-21_race.png",
+       "caption": "The group against the whole field this month, cumulative weighted index.",
+       "alt": "New York: Yankees/Knicks/Islanders/Giants \u2014 The group against the whole field this month, cumulative weighted index"
+      },
+      {
+       "file": "record-new-york-21_teams.png",
+       "caption": "Per-team contribution \u2014 the full month against the last 7 days.",
+       "alt": "New York: Yankees/Knicks/Islanders/Giants \u2014 Per-team contribution \u2014 the full month against the last 7 days"
+      }
+     ]
+    }
+   ],
+   "slot": 1,
+   "page": "content/posts/2026-12-08/record.html"
+  },
   {
    "date": "2026-12-07",
    "kind": "h2h",

@@ -1,33 +1,33 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "year": 2026,
- "city": "New York",
- "label": "New York: Mets/Nets/Devils/Giants",
+ "city": "Columbus",
+ "label": "Columbus: Blue Jackets",
  "season": {
-  "w": 143,
-  "l": 178,
-  "t": 1,
-  "games": 322
+  "w": 36,
+  "l": 35,
+  "t": 0,
+  "games": 71
  },
  "recent": {
-  "w": 19,
-  "l": 13,
+  "w": 6,
+  "l": 7,
   "t": 0,
-  "games": 32,
+  "games": 13,
   "longest": {
    "type": "L",
-   "length": 6
+   "length": 4
   }
  },
  "month": {
-  "w": 6,
-  "l": 1,
+  "w": 3,
+  "l": 0,
   "t": 0,
-  "games": 7,
+  "games": 3,
   "name": "December",
   "in_progress": true,
   "place": 1,
-  "worse": 15,
-  "field": 16
+  "worse": 11,
+  "field": 14
  }
 }

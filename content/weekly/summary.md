@@ -1,36 +1,37 @@
-# Fandom spotlight — 2026-12-07
+# Fandom spotlight — 2026-12-08
 
-## 1. 🧊 New York is having its worst year on record — 88th of 88 this year
-*New York: Mets/Nets/Rangers/Jets* · `year`
+## 1. 🥶 New York is having its worst month on record
+*New York: Yankees/Knicks/Islanders/Giants* · `month`
 
-- **2026 so far (through December 7):** 125-194, -224.7 weighted — the worst of the 17 years on record, at the same point
-- **Against the field:** 88th of 88 city groups on the year (0th percentile)
-- **This month (through December 7):** 3-2, +3.2 weighted
-- **Last 7 days:** 3-2, +3.2 weighted
-- **Driving it this week:** Nets (2-0, +6.3)
+- **This month (through December 8):** 1-7, -22.8 weighted — the worst of 197 months on record (0th percentile)
+- **vs past Decembers:** the worst December of the 16 on record
+- **Last 7 days:** 1-5, -16.5 weighted
+- **Driving it this week:** Giants (0-1, -7.0)
+- **Active streaks:** Knicks L5
 
-Images: `new-york-6_year.png` · `new-york-6_field.png`
+Images: `new-york-21_history.png` · `new-york-21_race.png` · `new-york-21_teams.png`
 
-## 2. 🥶 Vancouver is tied for its worst month on record
-*Vancouver: Canucks* · `month`
-
-- **This month (through December 7):** 0-4, -12.7 weighted — tied for the worst of 94 months on record (3rd percentile)
-- **vs past Decembers:** the worst December of the 15 on record
-- **Last 7 days:** 0-4, -12.7 weighted
-- **Driving it this week:** Canucks (0-4, -12.7)
-- **Active streaks:** Canucks L8
-
-Images: `vancouver_history.png` · `vancouver_race.png` · `vancouver_teams.png`
-
-## 3. 🧊 Sacramento is having its worst year on record — 86th of 88 this year
+## 2. 🧊 Sacramento is having its worst year on record — 86th of 88 this year
 *Sacramento: Athletics/Kings* · `year`
 
-- **2026 so far (through December 7):** 80-153, -200.1 weighted — the worst of the 17 years on record, at the same point
+- **2026 so far (through December 8):** 80-153, -200.1 weighted — the worst of the 17 years on record, at the same point
 - **Against the field:** 86th of 88 city groups on the year (2nd percentile)
-- **This month (through December 7):** 0-2, -6.3 weighted
+- **This month (through December 8):** 0-2, -6.3 weighted
 - **Last 7 days:** 0-2, -6.3 weighted
 - **Driving it this week:** Kings (0-2, -6.3)
 - **Active streaks:** Kings L6
 
 Images: `sacramento_year.png` · `sacramento_field.png`
+
+## 3. 🧊 Vancouver is having its worst year on record — 82nd of 88 this year
+*Vancouver: Canucks* · `year`
+
+- **2026 so far (through December 8):** 15-61, -145.7 weighted — the worst of the 17 years on record, at the same point
+- **Against the field:** 82nd of 88 city groups on the year (7th percentile)
+- **This month (through December 8):** 0-4, -12.7 weighted
+- **Last 7 days:** 0-3, -9.5 weighted
+- **Driving it this week:** Canucks (0-3, -9.5)
+- **Active streaks:** Canucks L8
+
+Images: `vancouver_year.png` · `vancouver_field.png`
 
