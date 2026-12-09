@@ -396,7 +396,14 @@
    "shared_at": "2026-12-08T03:53:53Z",
    "uri": "at://did:plc:upcxu22qs2nrtuleghymcik3/app.bsky.feed.post/3n44x7arosx2f",
    "url": "https://alexjf12.github.io/sports-win-index/content/posts/2026-12-06/record.html"
+  },
+  "2026-12-07/daily": {
+   "cid": "bafyreibrokxgut22evv3qh5exbdmp46mmmauhqj7ilfjtt3vniw2gmgxdi",
+   "fingerprint": "052f35cc5b1fc9d20ec2a893e0e750407b875403fb83f4512222d7cf75bd87cc",
+   "shared_at": "2026-12-09T06:23:06Z",
+   "uri": "at://did:plc:upcxu22qs2nrtuleghymcik3/app.bsky.feed.post/3n47pyzbjbc26",
+   "url": "https://alexjf12.github.io/sports-win-index/content/posts/2026-12-07/daily.html"
   }
  },
- "updated": "2026-12-09T03:09:58Z"
+ "updated": "2026-12-09T06:23:06Z"
 }
