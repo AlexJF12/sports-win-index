@@ -1257,3 +1257,6 @@ date,league,game_id,away_team,away_score,home_team,home_score,winner,status
 20261208,nhl,401892888,NSH,5,CGY,6,CGY,Final
 20261208,nhl,401892889,EDM,5,MIN,1,EDM,Final
 20261208,nhl,401892890,SEA,4,SJ,5,SJ,Final/OT
+20261209,nhl,401892891,DET,1,NJ,7,NJ,Final
+20261209,nhl,401892892,TOR,0,DAL,3,DAL,Final
+20261209,nhl,401892893,SJ,3,LA,6,LA,Final

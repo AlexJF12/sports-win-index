@@ -1,10 +1,166 @@
 {
- "generated": "2026-12-09",
+ "generated": "2026-12-11",
  "retain_days": 90,
  "base_url": "https://alexjf12.github.io/sports-win-index",
  "archive": null,
  "archived_count": 0,
  "posts": [
+  {
+   "date": "2026-12-09",
+   "kind": "guess",
+   "title": "Guess the city: two teams (MLB/NHL), 116-118 this year",
+   "dek": "Three clues and a chart with the name taken off",
+   "hook": "Guess the city \ud83d\udd75\ufe0f\n\u2022 Two teams (MLB/NHL)\n\u2022 116-118 this year, 27th of 49 cities\n\u2022 Best year on record: 2013. Worst: 2023\nReply with your guess. Answer in a couple of hours.",
+   "score": 0.5,
+   "cities": [
+    "St. Louis"
+   ],
+   "answer": {
+    "label": "St. Louis: Cardinals/Blues",
+    "detail": "116-118 in 2026, +1.0 weighted \u2014 27th of 49 cities"
+   },
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "Clue 1",
+       "value": "Two teams (MLB/NHL)"
+      },
+      {
+       "label": "Clue 2",
+       "value": "116-118 this year, 27th of 49 cities (+1.0 weighted)"
+      },
+      {
+       "label": "Clue 3",
+       "value": "Best year on record: 2013 (+147.2). Worst: 2023 (-60.9)"
+      }
+     ],
+     "table": null,
+     "images": [
+      {
+       "file": "guess-season.png",
+       "caption": "A mystery city's cumulative weighted index this year, against its own earlier seasons in gray.",
+       "alt": "Three clues and a chart with the name taken off \u2014 A mystery city's cumulative weighted index this year, against its own earlier seasons in gray"
+      }
+     ]
+    }
+   ],
+   "slot": 2,
+   "page": "content/posts/2026-12-09/guess.html"
+  },
+  {
+   "date": "2026-12-09",
+   "kind": "hotcold",
+   "title": "New York has won 7 straight. Vancouver has lost 8 straight.",
+   "dek": "The longest active runs in every city, through December 9, 2026",
+   "hook": "\ud83d\udd25 New York: 7 straight wins (Devils 5, Nets 2)\n\ud83e\uddca Vancouver: 8 straight losses (Canucks)\nEither of these reaching 11?",
+   "score": 0.48,
+   "cities": [
+    "New York",
+    "Vancouver"
+   ],
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "Hottest",
+       "value": "New York: Yankees/Nets/Devils/Jets \u2014 7 straight wins since December 1, 2026, +22.2 weighted"
+      },
+      {
+       "label": "Coldest",
+       "value": "Vancouver: Canucks \u2014 8 straight losses since November 22, 2026, -25.3 weighted"
+      },
+      {
+       "label": "How a run is counted",
+       "value": "Every game by every team in the group, in the order they were played. One loss by any of them ends it."
+      }
+     ],
+     "table": {
+      "columns": [
+       "Run",
+       "City",
+       "Teams in it",
+       "Since"
+      ],
+      "rows": [
+       [
+        "W7",
+        "New York",
+        "Devils 5, Nets 2",
+        "December 1, 2026"
+       ],
+       [
+        "W5",
+        "Edmonton",
+        "Oilers",
+        "November 28, 2026"
+       ],
+       [
+        "W4",
+        "Columbus",
+        "Blue Jackets",
+        "November 30, 2026"
+       ],
+       [
+        "W4",
+        "Orlando",
+        "Magic",
+        "November 28, 2026"
+       ],
+       [
+        "W3",
+        "Indianapolis",
+        "Pacers",
+        "December 1, 2026"
+       ],
+       [
+        "L8",
+        "Vancouver",
+        "Canucks",
+        "November 22, 2026"
+       ],
+       [
+        "L6",
+        "Sacramento",
+        "Kings",
+        "November 23, 2026"
+       ],
+       [
+        "L5",
+        "New York",
+        "Rangers 3, Giants 1, Knicks 1",
+        "December 5, 2026"
+       ],
+       [
+        "L5",
+        "Philadelphia",
+        "Flyers 3, 76ers 1, Eagles 1",
+        "December 3, 2026"
+       ],
+       [
+        "L3",
+        "Charlotte",
+        "Hornets 2, Panthers 1",
+        "December 2, 2026"
+       ]
+      ]
+     },
+     "images": [
+      {
+       "file": "hotcold-runs.png",
+       "caption": "The five longest active winning runs and the five longest active losing runs, one bar per city.",
+       "alt": "The longest active runs in every city, through December 9, 2026 \u2014 The five longest active winning runs and the five longest active losing runs, one bar per city"
+      }
+     ]
+    }
+   ],
+   "slot": 1,
+   "page": "content/posts/2026-12-09/hotcold.html"
+  },
   {
    "date": "2026-12-08",
    "kind": "timemachine",
