@@ -1,33 +1,33 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "year": 2026,
- "city": "Memphis",
- "label": "Memphis: Grizzlies",
+ "city": "Orlando",
+ "label": "Orlando: Magic",
  "season": {
-  "w": 26,
-  "l": 48,
+  "w": 41,
+  "l": 38,
   "t": 0,
-  "games": 74
+  "games": 79
  },
  "recent": {
-  "w": 9,
-  "l": 6,
+  "w": 8,
+  "l": 4,
   "t": 0,
-  "games": 15,
+  "games": 12,
   "longest": {
    "type": "W",
-   "length": 5
+   "length": 4
   }
  },
  "month": {
-  "w": 1,
-  "l": 3,
+  "w": 2,
+  "l": 1,
   "t": 0,
-  "games": 4,
+  "games": 3,
   "name": "December",
   "in_progress": true,
-  "place": 13,
-  "worse": 2,
+  "place": 2,
+  "worse": 10,
   "field": 15
  }
 }

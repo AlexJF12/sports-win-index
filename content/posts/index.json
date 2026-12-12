@@ -1,10 +1,159 @@
 {
- "generated": "2026-12-11",
+ "generated": "2026-12-12",
  "retain_days": 90,
  "base_url": "https://alexjf12.github.io/sports-win-index",
  "archive": null,
  "archived_count": 0,
  "posts": [
+  {
+   "date": "2026-12-10",
+   "kind": "record",
+   "title": "Ottawa is having its best December on record",
+   "dek": "Ottawa: Senators",
+   "hook": "Ottawa is having its best December on record\n4-1 this month.\nHow long does it last?",
+   "score": 0.8,
+   "cities": [
+    "Ottawa"
+   ],
+   "finding": "ottawa",
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "This month (through December 10)",
+       "value": "4-1, +9.5 weighted \u2014 the best December of the 15 on record"
+      },
+      {
+       "label": "vs all months",
+       "value": "tied for the third-best of 100 months on record (94th percentile)"
+      },
+      {
+       "label": "Last 7 days",
+       "value": "4-0, +12.7 weighted"
+      },
+      {
+       "label": "Driving it this week",
+       "value": "Senators (4-0, +12.7)"
+      },
+      {
+       "label": "Active streaks",
+       "value": "Senators W4"
+      }
+     ],
+     "table": null,
+     "images": [
+      {
+       "file": "record-ottawa_history.png",
+       "caption": "Every comparable month on record, this one picked out.",
+       "alt": "Ottawa: Senators \u2014 Every comparable month on record, this one picked out"
+      },
+      {
+       "file": "record-ottawa_race.png",
+       "caption": "The group against the whole field this month, cumulative weighted index.",
+       "alt": "Ottawa: Senators \u2014 The group against the whole field this month, cumulative weighted index"
+      },
+      {
+       "file": "record-ottawa_teams.png",
+       "caption": "Per-team contribution \u2014 the full month against the last 7 days.",
+       "alt": "Ottawa: Senators \u2014 Per-team contribution \u2014 the full month against the last 7 days"
+      }
+     ]
+    }
+   ],
+   "slot": 2,
+   "page": "content/posts/2026-12-10/record.html"
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "h2h",
+   "title": "Team for team, Washington beats Seattle 2-1",
+   "dek": "Mariners/Kraken/Seahawks against Nationals/Wizards/Capitals/Commanders, through December 10",
+   "hook": "Seattle is 31st of 49, Washington 46th. Team for team, Washington wins 2 of 3.\nSeattle's edge: the Seahawks (11-5) over the Commanders (6-6-1), and no basketball team to match the Wizards (18-56).\nWhich matchup would you flip?",
+   "score": 0.822,
+   "angle": "leagues",
+   "cities": [
+    "Seattle",
+    "Washington"
+   ],
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "Seattle",
+       "value": "Seattle: Mariners/Kraken/Seahawks \u2014 119-134, -15.6 weighted, 31st of 49"
+      },
+      {
+       "label": "Washington",
+       "value": "Washington: Nationals/Wizards/Capitals/Commanders \u2014 139-180-1, -122.5 weighted, 46th of 49"
+      },
+      {
+       "label": "The gap",
+       "value": "Seattle by 106.9"
+      },
+      {
+       "label": "December 10",
+       "value": "Capitals 6, Kraken 3"
+      },
+      {
+       "label": "Meetings in 2026",
+       "value": "7 \u2014 Seattle 3, Washington 4"
+      }
+     ],
+     "table": {
+      "columns": [
+       "League",
+       "Seattle",
+       "Washington",
+       "Edge"
+      ],
+      "rows": [
+       [
+        "MLB",
+        "Mariners 76-86 (-22.5)",
+        "Nationals 77-85 (-18.0)",
+        "Washington by 4.5"
+       ],
+       [
+        "NBA",
+        "\u2014",
+        "Wizards 18-56 (-120.3)",
+        "Seattle by 120.3"
+       ],
+       [
+        "NHL",
+        "Kraken 32-43 (-34.8)",
+        "Capitals 38-33 (+15.8)",
+        "Washington by 50.7"
+       ],
+       [
+        "NFL",
+        "Seahawks 11-5 (+41.7)",
+        "Commanders 6-6-1 (+0.0)",
+        "Seattle by 41.7"
+       ]
+      ]
+     },
+     "images": [
+      {
+       "file": "h2h-leagues.png",
+       "caption": "Each city's teams this year, league by league, on the weighted index: Seattle in blue, Washington in gray.",
+       "alt": "Mariners/Kraken/Seahawks against Nationals/Wizards/Capitals/Commanders, through December 10 \u2014 Each city's teams this year, league by league, on the weighted index: Seattle in blue, Washington in gray"
+      },
+      {
+       "file": "h2h-year.png",
+       "caption": "Both cities' cumulative weighted index this year, every game since January 1 added up.",
+       "alt": "Mariners/Kraken/Seahawks against Nationals/Wizards/Capitals/Commanders, through December 10 \u2014 Both cities' cumulative weighted index this year, every game since January 1 added up"
+      }
+     ]
+    }
+   ],
+   "slot": 1,
+   "page": "content/posts/2026-12-10/h2h.html"
+  },
   {
    "date": "2026-12-09",
    "kind": "guess",

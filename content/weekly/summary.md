@@ -1,37 +1,35 @@
-# Fandom spotlight — 2026-12-09
+# Fandom spotlight — 2026-12-10
 
-## 1. 🧊 Los Angeles is having its worst year on record — 87th of 88 this year
-*Los Angeles: Angels/Clippers/Kings/Chargers* · `year`
-
-- **2026 so far (through December 9):** 131-194, -210.2 weighted — the worst of the 17 years on record, at the same point
-- **Against the field:** 87th of 88 city groups on the year (1st percentile)
-- **This month (through December 9):** 4-4, -3.8 weighted
-- **Last 7 days:** 2-3, -7.0 weighted
-- **Driving it this week:** Chargers (0-1, -7.0)
-- **Active streaks:** Chargers L3
-
-Images: `los-angeles-3_year.png` · `los-angeles-3_field.png`
-
-## 2. 🥶 Vancouver is having its worst December on record
-*Vancouver: Canucks* · `month`
-
-- **This month (through December 9):** 0-4, -12.7 weighted — the worst December of the 15 on record
-- **vs all months:** tied for the third-worst of 102 months on record (5th percentile)
-- **Last 7 days:** 0-3, -9.5 weighted
-- **Driving it this week:** Canucks (0-3, -9.5)
-- **Active streaks:** Canucks L8
-
-Images: `vancouver_history.png` · `vancouver_race.png` · `vancouver_teams.png`
-
-## 3. 🧊 Sacramento is having its worst year on record — 86th of 88 this year
+## 1. 🧊 Sacramento is having its worst year on record — 85th of 88 this year
 *Sacramento: Athletics/Kings* · `year`
 
-- **2026 so far (through December 9):** 80-153, -200.1 weighted — the worst of the 17 years on record, at the same point
-- **Against the field:** 86th of 88 city groups on the year (2nd percentile)
-- **This month (through December 9):** 0-2, -6.3 weighted
-- **Last 7 days:** 0-1, -3.2 weighted
-- **Driving it this week:** Kings (0-1, -3.2)
-- **Active streaks:** Kings L6
+- **2026 so far (through December 10):** 81-153, -196.9 weighted — the worst of the 17 years on record, at the same point
+- **Against the field:** 85th of 88 city groups on the year (3rd percentile)
+- **This month (through December 10):** 1-2, -3.2 weighted
+- **Last 7 days:** 1-1, +0.0 weighted
+- **Driving it this week:** Kings (1-1, +0.0)
 
 Images: `sacramento_year.png` · `sacramento_field.png`
+
+## 2. 🔥 Ottawa is having its best December on record
+*Ottawa: Senators* · `month`
+
+- **This month (through December 10):** 4-1, +9.5 weighted — the best December of the 15 on record
+- **vs all months:** tied for the third-best of 100 months on record (94th percentile)
+- **Last 7 days:** 4-0, +12.7 weighted
+- **Driving it this week:** Senators (4-0, +12.7)
+- **Active streaks:** Senators W4
+
+Images: `ottawa_history.png` · `ottawa_race.png` · `ottawa_teams.png`
+
+## 3. 📉 Vancouver's teams have lost 9 straight — their longest since October 25, 2026
+*Vancouver: Canucks* · `streak`
+
+- **The run:** 9 straight losses since November 22, 2026, -28.5 weighted (previous best 11)
+- **This month (through December 10):** 0-5, -15.8 weighted
+- **Last 7 days:** 0-4, -12.7 weighted
+- **Driving it this week:** Canucks (0-4, -12.7)
+- **Active streaks:** Canucks L9
+
+Images: `vancouver_timeline.png` · `vancouver_race.png` · `vancouver_teams.png`
 
