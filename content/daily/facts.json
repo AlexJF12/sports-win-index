@@ -1,33 +1,33 @@
 {
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "year": 2026,
- "city": "Orlando",
- "label": "Orlando: Magic",
+ "city": "Pittsburgh",
+ "label": "Pittsburgh: Pirates/Penguins/Steelers",
  "season": {
-  "w": 41,
-  "l": 38,
+  "w": 129,
+  "l": 129,
   "t": 0,
-  "games": 79
+  "games": 258
  },
  "recent": {
-  "w": 8,
-  "l": 4,
+  "w": 7,
+  "l": 10,
   "t": 0,
-  "games": 12,
+  "games": 17,
   "longest": {
-   "type": "W",
-   "length": 4
+   "type": "L",
+   "length": 7
   }
  },
  "month": {
-  "w": 2,
-  "l": 1,
+  "w": 4,
+  "l": 2,
   "t": 0,
-  "games": 3,
+  "games": 6,
   "name": "December",
   "in_progress": true,
-  "place": 2,
-  "worse": 10,
+  "place": 8,
+  "worse": 7,
   "field": 15
  }
 }
