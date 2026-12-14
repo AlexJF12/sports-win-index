@@ -1,37 +1,35 @@
-# Fandom spotlight — 2026-12-11
+# Fandom spotlight — 2026-12-12
 
-## 1. 🧊 Los Angeles is having its worst year on record — 77th of 88 this year
-*Los Angeles: Angels/Lakers/Kings/Chargers* · `year`
+## 1. 🔄 Toronto has flipped its December: 0-4 before this week, 3-1 since
+*Toronto: Blue Jays/Raptors/Maple Leafs* · `turnaround`
 
-- **2026 so far (through December 11):** 150-188, -131.1 weighted — the worst of the 17 years on record, at the same point
-- **Against the field:** 77th of 88 city groups on the year (13th percentile)
-- **This month (through December 11):** 5-4, -0.6 weighted
-- **Last 7 days:** 3-3, -3.8 weighted
-- **Driving it this week:** Chargers (0-1, -7.0)
-- **Active streaks:** Chargers L3
+- **Before this week:** 0-4, -12.7 weighted (-3.17 per game)
+- **Since:** 3-1, +6.3 weighted (+1.58 per game)
+- **This month (through December 12):** 3-5, -6.3 weighted
+- **Last 7 days:** 3-1, +6.3 weighted
+- **Driving it this week:** Raptors (2-0, +6.3)
 
-Images: `los-angeles-7_year.png` · `los-angeles-7_field.png`
+Images: `toronto_timeline.png` · `toronto_race.png` · `toronto_teams.png`
 
-## 2. 🥶 Vancouver is having its worst December on record
-*Vancouver: Canucks* · `month`
+## 2. 🔥 Edmonton is having its best month on record
+*Edmonton: Oilers* · `month`
 
-- **This month (through December 11):** 0-5, -15.8 weighted — the worst December of the 15 on record
-- **vs all months:** tied for the second-worst of 104 months on record (2nd percentile)
-- **Last 7 days:** 0-3, -9.5 weighted
-- **Driving it this week:** Canucks (0-3, -9.5)
-- **Active streaks:** Canucks L9
+- **This month (through December 12):** 6-0, +19.0 weighted — the best of 108 months on record (100th percentile)
+- **vs past Decembers:** the best December of the 15 on record
+- **Last 7 days:** 4-0, +12.7 weighted
+- **Driving it this week:** Oilers (4-0, +12.7)
+- **Active streaks:** Oilers W7
 
-Images: `vancouver_history.png` · `vancouver_race.png` · `vancouver_teams.png`
+Images: `edmonton_history.png` · `edmonton_race.png` · `edmonton_teams.png`
 
-## 3. 🔄 San Francisco has flipped its December: 1-3 before this week, 5-2 since
-*San Francisco: Giants/Warriors/Sharks/49ers* · `turnaround`
+## 3. 🧊 Indianapolis is having its worst year on record — 80th of 88 this year
+*Indianapolis: Pacers/Colts* · `year`
 
-- **Before this week:** 1-3, -6.3 weighted (-1.58 per game)
-- **Since:** 5-2, +13.3 weighted (+1.90 per game)
-- **This month (through December 11):** 6-5, +7.0 weighted
-- **Last 7 days:** 5-2, +13.3 weighted
-- **Driving it this week:** 49ers (1-0, +7.0)
-- **Active streaks:** 49ers W5
+- **2026 so far (through December 12):** 25-60, -137.4 weighted — the worst of the 17 years on record, at the same point
+- **Against the field:** 80th of 88 city groups on the year (9th percentile)
+- **This month (through December 12):** 3-1, +6.3 weighted
+- **Last 7 days:** 1-1, +0.0 weighted
+- **Driving it this week:** Pacers (1-1, +0.0)
 
-Images: `san-francisco_timeline.png` · `san-francisco_race.png` · `san-francisco_teams.png`
+Images: `indianapolis_year.png` · `indianapolis_field.png`
 

@@ -1,10 +1,159 @@
 {
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "retain_days": 90,
  "base_url": "https://alexjf12.github.io/sports-win-index",
  "archive": null,
  "archived_count": 0,
  "posts": [
+  {
+   "date": "2026-12-12",
+   "kind": "banner",
+   "final": false,
+   "title": "December banner watch \u2014 Minnesota leads at day 12",
+   "dek": "Minnesota is +29.7 weighted, +1.2 ahead of New York, with 19 days to play",
+   "hook": "Day 12 of December, and it's Minnesota out in front.\nMinnesota 10-3 this month \u00b7 New York 9-0.\nLocked up, or still a race?",
+   "cities": [
+    "Minnesota"
+   ],
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "Leading",
+       "value": "Minnesota: Twins/Timberwolves/Wild/Vikings \u2014 10-3, +29.7 weighted"
+      },
+      {
+       "label": "Closest chaser",
+       "value": "New York: Mets/Nets/Devils/Jets \u2014 9-0, +28.5 weighted"
+      },
+      {
+       "label": "Banners since 2010",
+       "value": "It would be #5 for Minnesota"
+      },
+      {
+       "label": "Last month's banner",
+       "value": "Los Angeles, +59.5 in November 2026"
+      }
+     ],
+     "table": {
+      "columns": [
+       "Place",
+       "City",
+       "Teams",
+       "Record",
+       "Weighted"
+      ],
+      "rows": [
+       [
+        "1",
+        "Minnesota",
+        "Twins/Timberwolves/Wild/Vikings",
+        "10-3",
+        "+29.7"
+       ],
+       [
+        "2",
+        "New York",
+        "Mets/Nets/Devils/Jets",
+        "9-0",
+        "+28.5"
+       ],
+       [
+        "3",
+        "Edmonton",
+        "Oilers",
+        "6-0",
+        "+19.0"
+       ],
+       [
+        "4",
+        "Miami",
+        "Marlins/Heat/Panthers/Dolphins",
+        "9-3",
+        "+15.2"
+       ],
+       [
+        "5",
+        "Denver",
+        "Rockies/Nuggets/Avalanche/Broncos",
+        "7-4",
+        "+13.3"
+       ]
+      ]
+     },
+     "images": [
+      {
+       "file": "banner-race.png",
+       "caption": "The leader's banner as it would hang today \u2014 the running total in black, each team's share in its league color \u2014 beside the top five cities in the race.",
+       "alt": "Minnesota is +29.7 weighted, +1.2 ahead of New York, with 19 days to play \u2014 The leader's banner as it would hang today \u2014 the running total in black, each team's share in its league color \u2014 beside the top five cities in the race"
+      }
+     ]
+    }
+   ],
+   "slot": 2,
+   "page": "content/posts/2026-12-12/banner.html"
+  },
+  {
+   "date": "2026-12-12",
+   "kind": "h2h",
+   "title": "Las Vegas has wiped out nearly all of Montreal's lead since Nov 22",
+   "dek": "Canadiens against Golden Knights/Raiders, through December 12",
+   "hook": "Las Vegas has wiped out nearly all of Montreal's lead since Nov 22.\nSince then: Las Vegas' teams 6-4, Montreal's 2-8. At this pace Las Vegas passes them around Dec 14.\nDoes Las Vegas get there?",
+   "score": 0.775,
+   "angle": "closing",
+   "cities": [
+    "Montreal",
+    "Las Vegas"
+   ],
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "Montreal",
+       "value": "Montreal: Canadiens \u2014 52-44, +25.3 weighted, 21st of 49"
+      },
+      {
+       "label": "Las Vegas",
+       "value": "Las Vegas: Golden Knights/Raiders \u2014 61-52, +24.7 weighted, 22nd of 49"
+      },
+      {
+       "label": "The gap",
+       "value": "Montreal by 0.6"
+      },
+      {
+       "label": "Meetings in 2026",
+       "value": "3 \u2014 Montreal 1, Las Vegas 2"
+      },
+      {
+       "label": "Biggest lead",
+       "value": "Montreal by 29.7 on November 22, 2026; 98% of it gone since"
+      },
+      {
+       "label": "Since then",
+       "value": "Las Vegas 6-4 (+10.1), Montreal 2-8 (-19.0)"
+      },
+      {
+       "label": "At the last 30 days' pace",
+       "value": "Las Vegas passes Montreal on December 14"
+      }
+     ],
+     "table": null,
+     "images": [
+      {
+       "file": "h2h-year.png",
+       "caption": "Both cities' cumulative weighted index this year, every game since January 1 added up.",
+       "alt": "Canadiens against Golden Knights/Raiders, through December 12 \u2014 Both cities' cumulative weighted index this year, every game since January 1 added up"
+      }
+     ]
+    }
+   ],
+   "slot": 1,
+   "page": "content/posts/2026-12-12/h2h.html"
+  },
   {
    "date": "2026-12-11",
    "kind": "timemachine",

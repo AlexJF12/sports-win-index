@@ -1,33 +1,33 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "year": 2026,
- "city": "Pittsburgh",
- "label": "Pittsburgh: Pirates/Penguins/Steelers",
+ "city": "Denver",
+ "label": "Denver: Rockies/Nuggets/Avalanche/Broncos",
  "season": {
-  "w": 129,
-  "l": 129,
+  "w": 168,
+  "l": 175,
   "t": 0,
-  "games": 258
+  "games": 343
  },
  "recent": {
-  "w": 7,
+  "w": 18,
   "l": 10,
   "t": 0,
-  "games": 17,
+  "games": 28,
   "longest": {
-   "type": "L",
-   "length": 7
+   "type": "W",
+   "length": 5
   }
  },
  "month": {
-  "w": 4,
-  "l": 2,
+  "w": 7,
+  "l": 4,
   "t": 0,
-  "games": 6,
+  "games": 11,
   "name": "December",
   "in_progress": true,
-  "place": 8,
-  "worse": 7,
-  "field": 15
+  "place": 5,
+  "worse": 11,
+  "field": 16
  }
 }
