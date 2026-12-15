@@ -1,19 +1,19 @@
-# City of the day — Denver
-*Denver: Rockies/Nuggets/Avalanche/Broncos* · 2026-12-12
+# City of the day — Philadelphia
+*Philadelphia: Phillies/76ers/Flyers/Eagles* · 2026-12-14
 
-- **2026 so far:** 168-175, +46.4 weighted over 343 games; longest run 9 straight wins
-- **Order of results:** about as clumped as coin flips (-0.2)
-- **Earlier seasons (full-year weighted):** 2010 +13.5, 2011 -74.1, 2012 +14.5, 2013 +91.2, 2014 -46.8, 2015 -86.5, 2016 -74.6, 2017 -76.5, 2018 +73.8, 2019 +39.2, 2020 -21.1, 2021 +127.8, 2022 +65.7, 2023 +97.2, 2024 +59.3, 2025 +69.3
-- **Last 30 days:** 18-10, +29.1 weighted; longest run 5 straight wins
-- **Window opens:** November 14, 2026
-- **December 2026 through day 12:** 7-4, +13.3 weighted — the fifth-best of the 16 on record
-- **Same December in earlier years (same stretch):** 2010 -13.9, 2011 +10.7, 2012 +13.9, 2013 +10.1, 2014 -8.9, 2015 +16.5, 2016 -15.8, 2017 -9.5, 2018 +0.0, 2019 +17.1, 2021 +9.5, 2022 -23.4, 2023 -6.3, 2024 +10.1, 2025 +22.8
+- **2026 so far:** 183-175, -13.1 weighted over 358 games; longest run 11 straight losses
+- **Order of results:** about as clumped as coin flips (+0.8)
+- **Earlier seasons (full-year weighted):** 2010 +73.0, 2011 +112.7, 2012 -32.9, 2013 -87.4, 2014 -211.5, 2015 -305.6, 2016 -198.3, 2017 -67.1, 2018 +128.4, 2019 +99.4, 2020 -19.7, 2021 +58.3, 2022 +63.5, 2023 +181.5, 2024 +60.4, 2025 +19.3
+- **Last 30 days:** 16-15, +3.2 weighted; longest run 8 straight wins
+- **Window opens:** November 15, 2026
+- **December 2026 through day 14:** 4-9, -23.4 weighted — tied for the worst of the 16 on record
+- **Same December in earlier years (same stretch):** 2010 +29.7, 2011 +19.0, 2012 -16.5, 2013 -11.4, 2014 -23.4, 2015 -5.1, 2016 +1.9, 2017 +6.3, 2018 -6.3, 2019 +12.7, 2021 +7.0, 2022 +1.2, 2023 +8.3, 2024 +10.7, 2025 -3.2
 
 | Team | Last 30 days | Weighted | Longest run |
 |---|---|---|---|
-| Nuggets | 7-6 | +3.2 | 3 straight wins |
-| Avalanche | 9-3 | +19.0 | 8 straight wins |
-| Broncos | 2-1 | +7.0 | 1 straight wins |
+| 76ers | 8-6 | +6.3 | 4 straight wins |
+| Flyers | 6-7 | -3.2 | 5 straight losses |
+| Eagles | 2-2 | +0.0 | 2 straight wins |
 
 Images: `season.png` · `month.png` · `form.png`
 

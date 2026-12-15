@@ -1,33 +1,33 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-14",
  "year": 2026,
- "city": "Denver",
- "label": "Denver: Rockies/Nuggets/Avalanche/Broncos",
+ "city": "Philadelphia",
+ "label": "Philadelphia: Phillies/76ers/Flyers/Eagles",
  "season": {
-  "w": 168,
+  "w": 183,
   "l": 175,
   "t": 0,
-  "games": 343
+  "games": 358
  },
  "recent": {
-  "w": 18,
-  "l": 10,
+  "w": 16,
+  "l": 15,
   "t": 0,
-  "games": 28,
+  "games": 31,
   "longest": {
    "type": "W",
-   "length": 5
+   "length": 8
   }
  },
  "month": {
-  "w": 7,
-  "l": 4,
+  "w": 4,
+  "l": 9,
   "t": 0,
-  "games": 11,
+  "games": 13,
   "name": "December",
   "in_progress": true,
-  "place": 5,
-  "worse": 11,
+  "place": 15,
+  "worse": 0,
   "field": 16
  }
 }
