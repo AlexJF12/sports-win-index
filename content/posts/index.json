@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "retain_days": 90,
  "base_url": "https://alexjf12.github.io/sports-win-index",
  "archive": null,
@@ -53,14 +53,14 @@
   {
    "date": "2026-12-14",
    "kind": "record",
-   "title": "Philadelphia is tied for its worst December on record",
-   "dek": "Philadelphia: Phillies/76ers/Flyers/Eagles",
-   "hook": "Philadelphia is tied for its worst December on record\n4-9 this month. The 76ers are 0-3 this week.\nWhere's the bottom?",
+   "title": "Los Angeles is having its worst December on record",
+   "dek": "Los Angeles: Dodgers/Clippers/Kings/Rams",
+   "hook": "Los Angeles is having its worst December on record\n4-9 this month. The Rams are 0-1 this week.\nWhere's the bottom?",
    "score": 0.8,
    "cities": [
-    "Philadelphia"
+    "Los Angeles"
    ],
-   "finding": "philadelphia",
+   "finding": "los-angeles-12",
    "sections": [
     {
      "heading": null,
@@ -68,41 +68,41 @@
      "stats": [
       {
        "label": "This month (through December 14)",
-       "value": "4-9, -23.4 weighted \u2014 tied for the worst December of the 16 on record"
+       "value": "4-9, -23.4 weighted \u2014 the worst December of the 16 on record"
       },
       {
        "label": "vs all months",
-       "value": "tied for the fifth-worst of 197 months on record (3rd percentile)"
+       "value": "the third-worst of 198 months on record (1st percentile)"
       },
       {
        "label": "Last 7 days",
-       "value": "2-5, -13.3 weighted"
+       "value": "1-5, -16.5 weighted"
       },
       {
        "label": "Driving it this week",
-       "value": "76ers (0-3, -9.5)"
+       "value": "Rams (0-1, -7.0)"
       },
       {
        "label": "Active streaks",
-       "value": "76ers L4"
+       "value": "Clippers L4"
       }
      ],
      "table": null,
      "images": [
       {
-       "file": "record-philadelphia_history.png",
+       "file": "record-los-angeles-12_history.png",
        "caption": "Every comparable month on record, this one picked out.",
-       "alt": "Philadelphia: Phillies/76ers/Flyers/Eagles \u2014 Every comparable month on record, this one picked out"
+       "alt": "Los Angeles: Dodgers/Clippers/Kings/Rams \u2014 Every comparable month on record, this one picked out"
       },
       {
-       "file": "record-philadelphia_race.png",
+       "file": "record-los-angeles-12_race.png",
        "caption": "The group against the whole field this month, cumulative weighted index.",
-       "alt": "Philadelphia: Phillies/76ers/Flyers/Eagles \u2014 The group against the whole field this month, cumulative weighted index"
+       "alt": "Los Angeles: Dodgers/Clippers/Kings/Rams \u2014 The group against the whole field this month, cumulative weighted index"
       },
       {
-       "file": "record-philadelphia_teams.png",
+       "file": "record-los-angeles-12_teams.png",
        "caption": "Per-team contribution \u2014 the full month against the last 7 days.",
-       "alt": "Philadelphia: Phillies/76ers/Flyers/Eagles \u2014 Per-team contribution \u2014 the full month against the last 7 days"
+       "alt": "Los Angeles: Dodgers/Clippers/Kings/Rams \u2014 Per-team contribution \u2014 the full month against the last 7 days"
       }
      ]
     }

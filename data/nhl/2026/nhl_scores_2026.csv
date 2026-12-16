@@ -1296,3 +1296,4 @@ date,league,game_id,away_team,away_score,home_team,home_score,winner,status
 20261214,nhl,401892927,FLA,3,PHI,4,PHI,Final/SO
 20261214,nhl,401892928,EDM,1,MTL,4,MTL,Final
 20261214,nhl,401892929,UTA,3,COL,2,UTA,Final/OT
+20261214,nhl,401892930,VAN,2,SJ,5,SJ,Final
