@@ -6,6 +6,155 @@
  "archived_count": 0,
  "posts": [
   {
+   "hook": "City of the day: Washington (Nationals, Wizards, Capitals, Commanders)\n142-182-1 in 2026. December so far: 9-5, tied for the second-best of the 16 on record.\nWashington fans: does that sound right?",
+   "score": 0.5,
+   "date": "2026-12-15",
+   "kind": "daily",
+   "title": "City of the day \u2014 Washington",
+   "dek": "Washington: Nationals/Wizards/Capitals/Commanders",
+   "cities": [
+    "Washington"
+   ],
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "2026 so far",
+       "value": "142-182, -115.6 weighted over 325 games; longest run 9 straight losses"
+      },
+      {
+       "label": "Order of results",
+       "value": "about as clumped as coin flips (-1.1)"
+      },
+      {
+       "label": "Earlier seasons (full-year weighted)",
+       "value": "2010 -123.1, 2011 -85.2, 2012 -44.1, 2013 -43.9, 2014 +51.8, 2015 +89.7, 2016 +145.0, 2017 +213.7, 2018 +34.9, 2019 -15.5, 2020 -95.9, 2021 -32.8, 2022 -174.2, 2023 -233.7, 2024 -152.8, 2025 -213.8"
+      },
+      {
+       "label": "Last 30 days",
+       "value": "16-13, +17.1 weighted; longest run 5 straight wins"
+      },
+      {
+       "label": "Window opens",
+       "value": "November 16, 2026"
+      },
+      {
+       "label": "December 2026 through day 15",
+       "value": "9-5, +12.7 weighted \u2014 tied for the second-best of the 16 on record"
+      },
+      {
+       "label": "Same December in earlier years (same stretch)",
+       "value": "2010 -48.7, 2011 -10.7, 2012 +4.4, 2013 -24.0, 2014 +11.4, 2015 +3.2, 2016 +12.7, 2017 +15.2, 2018 -7.6, 2019 -10.1, 2021 -12.7, 2022 -15.8, 2023 -26.0, 2024 +10.7, 2025 -6.3"
+      }
+     ],
+     "table": {
+      "columns": [
+       "Team",
+       "Last 30 days",
+       "Weighted",
+       "Longest run"
+      ],
+      "rows": [
+       [
+        "Wizards",
+        "5-7",
+        "-6.3",
+        "4 straight losses"
+       ],
+       [
+        "Capitals",
+        "8-5",
+        "+9.5",
+        "5 straight wins"
+       ],
+       [
+        "Commanders",
+        "3-1",
+        "+13.9",
+        "2 straight wins"
+       ]
+      ]
+     },
+     "images": [
+      {
+       "file": "daily-season.png",
+       "caption": "The group's cumulative weighted index this year, drawn against its own earlier seasons, day of year for day of year.",
+       "alt": "Washington: Nationals/Wizards/Capitals/Commanders \u2014 The group's cumulative weighted index this year, drawn against its own earlier seasons, day of year for day of year"
+      },
+      {
+       "file": "daily-month.png",
+       "caption": "This calendar month against the same month in every earlier year, added up day by day, with the dots marking where each one stood on the same date.",
+       "alt": "Washington: Nationals/Wizards/Capitals/Commanders \u2014 This calendar month against the same month in every earlier year, added up day by day, with the dots marking where each one stood on the same date"
+      },
+      {
+       "file": "daily-form.png",
+       "caption": "Each team's running record against .500 over the last 30 days, one panel per team, on a shared calendar.",
+       "alt": "Washington: Nationals/Wizards/Capitals/Commanders \u2014 Each team's running record against .500 over the last 30 days, one panel per team, on a shared calendar"
+      }
+     ]
+    }
+   ],
+   "slot": 2,
+   "page": "content/posts/2026-12-15/daily.html"
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "h2h",
+   "title": "Dallas was way behind Baltimore in October. Not anymore.",
+   "dek": "Rangers/Mavericks/Stars/Cowboys against Orioles/Ravens, through December 15",
+   "hook": "On Oct 13, Dallas was 42nd of 49 and Baltimore 25th. Dallas has passed them.\nSince then: Dallas' teams 35-23, Baltimore's 0-8.\nDoes Baltimore have an answer?",
+   "score": 0.768,
+   "angle": "comeback",
+   "cities": [
+    "Dallas",
+    "Baltimore"
+   ],
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "Dallas",
+       "value": "Dallas: Rangers/Mavericks/Stars/Cowboys \u2014 160-168, -38.7 weighted, 35th of 49"
+      },
+      {
+       "label": "Baltimore",
+       "value": "Baltimore: Orioles/Ravens \u2014 83-92, -48.5 weighted, 36th of 49"
+      },
+      {
+       "label": "The gap",
+       "value": "Dallas by 9.8"
+      },
+      {
+       "label": "Meetings in 2026",
+       "value": "7 \u2014 Dallas 4, Baltimore 3"
+      },
+      {
+       "label": "October 13, 2026",
+       "value": "Baltimore ahead by 76.2"
+      },
+      {
+       "label": "Since then",
+       "value": "Dallas 35-23 (+30.4), Baltimore 0-8 (-55.6)"
+      }
+     ],
+     "table": null,
+     "images": [
+      {
+       "file": "h2h-year.png",
+       "caption": "Both cities' cumulative weighted index this year, every game since January 1 added up.",
+       "alt": "Rangers/Mavericks/Stars/Cowboys against Orioles/Ravens, through December 15 \u2014 Both cities' cumulative weighted index this year, every game since January 1 added up"
+      }
+     ]
+    }
+   ],
+   "slot": 1,
+   "page": "content/posts/2026-12-15/h2h.html"
+  },
+  {
    "date": "2026-12-14",
    "kind": "guess",
    "title": "Guess the city: one team (NBA), 28-48 this year",

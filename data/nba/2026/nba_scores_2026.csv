@@ -1205,3 +1205,5 @@ date,league,game_id,away_team,away_score,home_team,home_score,winner,status
 20261214,nba,401910112,ATL,106,PHX,124,PHX,Final
 20261214,nba,401910113,MIN,119,UTAH,115,MIN,Final
 20261214,nba,401910114,NO,103,LAL,111,LAL,Final
+20261215,nba,401910115,SA,117,CLE,113,SA,Final
+20261215,nba,401910116,DEN,120,POR,111,DEN,Final

@@ -1,19 +1,19 @@
-# City of the day — Philadelphia
-*Philadelphia: Phillies/76ers/Flyers/Eagles* · 2026-12-14
+# City of the day — Washington
+*Washington: Nationals/Wizards/Capitals/Commanders* · 2026-12-15
 
-- **2026 so far:** 183-175, -13.1 weighted over 358 games; longest run 11 straight losses
-- **Order of results:** about as clumped as coin flips (+0.8)
-- **Earlier seasons (full-year weighted):** 2010 +73.0, 2011 +112.7, 2012 -32.9, 2013 -87.4, 2014 -211.5, 2015 -305.6, 2016 -198.3, 2017 -67.1, 2018 +128.4, 2019 +99.4, 2020 -19.7, 2021 +58.3, 2022 +63.5, 2023 +181.5, 2024 +60.4, 2025 +19.3
-- **Last 30 days:** 16-15, +3.2 weighted; longest run 8 straight wins
-- **Window opens:** November 15, 2026
-- **December 2026 through day 14:** 4-9, -23.4 weighted — tied for the worst of the 16 on record
-- **Same December in earlier years (same stretch):** 2010 +29.7, 2011 +19.0, 2012 -16.5, 2013 -11.4, 2014 -23.4, 2015 -5.1, 2016 +1.9, 2017 +6.3, 2018 -6.3, 2019 +12.7, 2021 +7.0, 2022 +1.2, 2023 +8.3, 2024 +10.7, 2025 -3.2
+- **2026 so far:** 142-182, -115.6 weighted over 325 games; longest run 9 straight losses
+- **Order of results:** about as clumped as coin flips (-1.1)
+- **Earlier seasons (full-year weighted):** 2010 -123.1, 2011 -85.2, 2012 -44.1, 2013 -43.9, 2014 +51.8, 2015 +89.7, 2016 +145.0, 2017 +213.7, 2018 +34.9, 2019 -15.5, 2020 -95.9, 2021 -32.8, 2022 -174.2, 2023 -233.7, 2024 -152.8, 2025 -213.8
+- **Last 30 days:** 16-13, +17.1 weighted; longest run 5 straight wins
+- **Window opens:** November 16, 2026
+- **December 2026 through day 15:** 9-5, +12.7 weighted — tied for the second-best of the 16 on record
+- **Same December in earlier years (same stretch):** 2010 -48.7, 2011 -10.7, 2012 +4.4, 2013 -24.0, 2014 +11.4, 2015 +3.2, 2016 +12.7, 2017 +15.2, 2018 -7.6, 2019 -10.1, 2021 -12.7, 2022 -15.8, 2023 -26.0, 2024 +10.7, 2025 -6.3
 
 | Team | Last 30 days | Weighted | Longest run |
 |---|---|---|---|
-| 76ers | 8-6 | +6.3 | 4 straight wins |
-| Flyers | 6-7 | -3.2 | 5 straight losses |
-| Eagles | 2-2 | +0.0 | 2 straight wins |
+| Wizards | 5-7 | -6.3 | 4 straight losses |
+| Capitals | 8-5 | +9.5 | 5 straight wins |
+| Commanders | 3-1 | +13.9 | 2 straight wins |
 
 Images: `season.png` · `month.png` · `form.png`
 

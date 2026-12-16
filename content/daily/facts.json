@@ -1,33 +1,33 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "year": 2026,
- "city": "Philadelphia",
- "label": "Philadelphia: Phillies/76ers/Flyers/Eagles",
+ "city": "Washington",
+ "label": "Washington: Nationals/Wizards/Capitals/Commanders",
  "season": {
-  "w": 183,
-  "l": 175,
-  "t": 0,
-  "games": 358
+  "w": 142,
+  "l": 182,
+  "t": 1,
+  "games": 325
  },
  "recent": {
   "w": 16,
-  "l": 15,
+  "l": 13,
   "t": 0,
-  "games": 31,
+  "games": 29,
   "longest": {
    "type": "W",
-   "length": 8
+   "length": 5
   }
  },
  "month": {
-  "w": 4,
-  "l": 9,
+  "w": 9,
+  "l": 5,
   "t": 0,
-  "games": 13,
+  "games": 14,
   "name": "December",
   "in_progress": true,
-  "place": 15,
-  "worse": 0,
+  "place": 2,
+  "worse": 13,
   "field": 16
  }
 }
