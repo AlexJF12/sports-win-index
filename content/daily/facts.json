@@ -1,33 +1,33 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "year": 2026,
- "city": "Washington",
- "label": "Washington: Nationals/Wizards/Capitals/Commanders",
+ "city": "Seattle",
+ "label": "Seattle: Mariners/Kraken/Seahawks",
  "season": {
-  "w": 142,
-  "l": 182,
-  "t": 1,
-  "games": 325
+  "w": 121,
+  "l": 135,
+  "t": 0,
+  "games": 256
  },
  "recent": {
-  "w": 16,
-  "l": 13,
+  "w": 8,
+  "l": 9,
   "t": 0,
-  "games": 29,
+  "games": 17,
   "longest": {
-   "type": "W",
-   "length": 5
+   "type": "L",
+   "length": 3
   }
  },
  "month": {
-  "w": 9,
+  "w": 5,
   "l": 5,
   "t": 0,
-  "games": 14,
+  "games": 10,
   "name": "December",
   "in_progress": true,
-  "place": 2,
-  "worse": 13,
-  "field": 16
+  "place": 3,
+  "worse": 8,
+  "field": 11
  }
 }

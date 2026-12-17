@@ -1,10 +1,181 @@
 {
- "generated": "2026-12-16",
+ "generated": "2026-12-17",
  "retain_days": 90,
  "base_url": "https://alexjf12.github.io/sports-win-index",
  "archive": null,
  "archived_count": 0,
  "posts": [
+  {
+   "date": "2026-12-16",
+   "kind": "hotcold",
+   "title": "Los Angeles has won 5 straight. Baltimore has lost 8 straight.",
+   "dek": "The longest active runs in every city, through December 16, 2026",
+   "hook": "\ud83d\udd25 Los Angeles: 5 straight wins (Ducks 2, Lakers 2, Chargers 1)\n\ud83e\uddca Baltimore: 8 straight losses (Ravens)\nWhich run ends first?",
+   "score": 0.48,
+   "cities": [
+    "Los Angeles",
+    "Baltimore"
+   ],
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "Hottest",
+       "value": "Los Angeles: Dodgers/Lakers/Ducks/Chargers \u2014 5 straight wins since December 13, 2026, +19.6 weighted"
+      },
+      {
+       "label": "Coldest",
+       "value": "Baltimore: Orioles/Ravens \u2014 8 straight losses since October 18, 2026, -55.6 weighted"
+      },
+      {
+       "label": "How a run is counted",
+       "value": "Every game by every team in the group, in the order they were played. One loss by any of them ends it."
+      }
+     ],
+     "table": {
+      "columns": [
+       "Run",
+       "City",
+       "Teams in it",
+       "Since"
+      ],
+      "rows": [
+       [
+        "W5",
+        "Los Angeles",
+        "Ducks 2, Lakers 2, Chargers 1",
+        "December 13, 2026"
+       ],
+       [
+        "W5",
+        "Raleigh",
+        "Hurricanes",
+        "December 5, 2026"
+       ],
+       [
+        "W4",
+        "Boston",
+        "Celtics 3, Bruins 1",
+        "December 13, 2026"
+       ],
+       [
+        "W4",
+        "Buffalo",
+        "Sabres 3, Bills 1",
+        "December 12, 2026"
+       ],
+       [
+        "W4",
+        "Charlotte",
+        "Hornets 3, Panthers 1",
+        "December 12, 2026"
+       ],
+       [
+        "L8",
+        "Baltimore",
+        "Ravens",
+        "October 18, 2026"
+       ],
+       [
+        "L7",
+        "Los Angeles",
+        "Clippers 3, Kings 3, Rams 1",
+        "December 10, 2026"
+       ],
+       [
+        "L5",
+        "Milwaukee",
+        "Bucks",
+        "December 6, 2026"
+       ],
+       [
+        "L5",
+        "Toronto",
+        "Raptors 3, Maple Leafs 2",
+        "December 13, 2026"
+       ],
+       [
+        "L4",
+        "Las Vegas",
+        "Golden Knights 3, Raiders 1",
+        "December 10, 2026"
+       ]
+      ]
+     },
+     "images": [
+      {
+       "file": "hotcold-runs.png",
+       "caption": "The five longest active winning runs and the five longest active losing runs, one bar per city.",
+       "alt": "The longest active runs in every city, through December 16, 2026 \u2014 The five longest active winning runs and the five longest active losing runs, one bar per city"
+      }
+     ]
+    }
+   ],
+   "slot": 2,
+   "page": "content/posts/2026-12-16/hotcold.html"
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "record",
+   "title": "Las Vegas is having its worst December on record",
+   "dek": "Las Vegas: Golden Knights/Raiders",
+   "hook": "Las Vegas is having its worst December on record\n3-5 this month. The Golden Knights are 0-3 this week.\nWhen does it turn around?",
+   "score": 0.8,
+   "cities": [
+    "Las Vegas"
+   ],
+   "finding": "las-vegas",
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "This month (through December 16)",
+       "value": "3-5, -10.1 weighted \u2014 the worst December of the 9 on record"
+      },
+      {
+       "label": "vs all months",
+       "value": "the fifth-worst of 75 months on record (6th percentile)"
+      },
+      {
+       "label": "Last 7 days",
+       "value": "0-4, -16.5 weighted"
+      },
+      {
+       "label": "Driving it this week",
+       "value": "Golden Knights (0-3, -9.5)"
+      },
+      {
+       "label": "Active streaks",
+       "value": "Golden Knights L3"
+      }
+     ],
+     "table": null,
+     "images": [
+      {
+       "file": "record-las-vegas_history.png",
+       "caption": "Every comparable month on record, this one picked out.",
+       "alt": "Las Vegas: Golden Knights/Raiders \u2014 Every comparable month on record, this one picked out"
+      },
+      {
+       "file": "record-las-vegas_race.png",
+       "caption": "The group against the whole field this month, cumulative weighted index.",
+       "alt": "Las Vegas: Golden Knights/Raiders \u2014 The group against the whole field this month, cumulative weighted index"
+      },
+      {
+       "file": "record-las-vegas_teams.png",
+       "caption": "Per-team contribution \u2014 the full month against the last 7 days.",
+       "alt": "Las Vegas: Golden Knights/Raiders \u2014 Per-team contribution \u2014 the full month against the last 7 days"
+      }
+     ]
+    }
+   ],
+   "slot": 1,
+   "page": "content/posts/2026-12-16/record.html"
+  },
   {
    "hook": "City of the day: Washington (Nationals, Wizards, Capitals, Commanders)\n142-182-1 in 2026. December so far: 9-5, tied for the second-best of the 16 on record.\nWashington fans: does that sound right?",
    "score": 0.5,

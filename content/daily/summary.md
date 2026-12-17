@@ -1,19 +1,18 @@
-# City of the day — Washington
-*Washington: Nationals/Wizards/Capitals/Commanders* · 2026-12-15
+# City of the day — Seattle
+*Seattle: Mariners/Kraken/Seahawks* · 2026-12-16
 
-- **2026 so far:** 142-182, -115.6 weighted over 325 games; longest run 9 straight losses
-- **Order of results:** about as clumped as coin flips (-1.1)
-- **Earlier seasons (full-year weighted):** 2010 -123.1, 2011 -85.2, 2012 -44.1, 2013 -43.9, 2014 +51.8, 2015 +89.7, 2016 +145.0, 2017 +213.7, 2018 +34.9, 2019 -15.5, 2020 -95.9, 2021 -32.8, 2022 -174.2, 2023 -233.7, 2024 -152.8, 2025 -213.8
-- **Last 30 days:** 16-13, +17.1 weighted; longest run 5 straight wins
-- **Window opens:** November 16, 2026
-- **December 2026 through day 15:** 9-5, +12.7 weighted — tied for the second-best of the 16 on record
-- **Same December in earlier years (same stretch):** 2010 -48.7, 2011 -10.7, 2012 +4.4, 2013 -24.0, 2014 +11.4, 2015 +3.2, 2016 +12.7, 2017 +15.2, 2018 -7.6, 2019 -10.1, 2021 -12.7, 2022 -15.8, 2023 -26.0, 2024 +10.7, 2025 -6.3
+- **2026 so far:** 121-135, -8.7 weighted over 256 games; longest run 8 straight losses
+- **Order of results:** about as clumped as coin flips (-0.3)
+- **Earlier seasons (full-year weighted):** 2010 -117.9, 2011 -63.1, 2012 +7.7, 2013 +17.5, 2014 +103.5, 2015 +5.3, 2016 +57.3, 2017 +7.3, 2018 +63.9, 2019 -23.8, 2020 +35.2, 2021 -32.2, 2022 +0.9, 2023 +35.3, 2024 +10.4, 2025 +75.9
+- **Last 30 days:** 8-9, +0.6 weighted; longest run 3 straight losses
+- **Window opens:** November 19, 2026
+- **December 2026 through day 16:** 5-5, +7.6 weighted — the third-best of the 11 on record
+- **Same December in earlier years (same stretch):** 2012 +20.9, 2013 +7.0, 2016 +7.0, 2018 +7.0, 2019 +7.0, 2021 +4.4, 2022 -16.5, 2023 -19.6, 2024 +10.1, 2025 -1.9
 
 | Team | Last 30 days | Weighted | Longest run |
 |---|---|---|---|
-| Wizards | 5-7 | -6.3 | 4 straight losses |
-| Capitals | 8-5 | +9.5 | 5 straight wins |
-| Commanders | 3-1 | +13.9 | 2 straight wins |
+| Kraken | 6-8 | -6.3 | 3 straight losses |
+| Seahawks | 2-1 | +7.0 | 2 straight wins |
 
 Images: `season.png` · `month.png` · `form.png`
 
