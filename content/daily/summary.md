@@ -1,18 +1,17 @@
-# City of the day — Seattle
-*Seattle: Mariners/Kraken/Seahawks* · 2026-12-16
+# City of the day — Montreal
+*Montreal: Canadiens* · 2026-12-17
 
-- **2026 so far:** 121-135, -8.7 weighted over 256 games; longest run 8 straight losses
-- **Order of results:** about as clumped as coin flips (-0.3)
-- **Earlier seasons (full-year weighted):** 2010 -117.9, 2011 -63.1, 2012 +7.7, 2013 +17.5, 2014 +103.5, 2015 +5.3, 2016 +57.3, 2017 +7.3, 2018 +63.9, 2019 -23.8, 2020 +35.2, 2021 -32.2, 2022 +0.9, 2023 +35.3, 2024 +10.4, 2025 +75.9
-- **Last 30 days:** 8-9, +0.6 weighted; longest run 3 straight losses
-- **Window opens:** November 19, 2026
-- **December 2026 through day 16:** 5-5, +7.6 weighted — the third-best of the 11 on record
-- **Same December in earlier years (same stretch):** 2012 +20.9, 2013 +7.0, 2016 +7.0, 2018 +7.0, 2019 +7.0, 2021 +4.4, 2022 -16.5, 2023 -19.6, 2024 +10.1, 2025 -1.9
+- **2026 so far:** 53-44, +28.5 weighted over 97 games; longest run 8 straight wins
+- **Order of results:** about as clumped as coin flips (-1.2)
+- **Earlier seasons (full-year weighted):** 2010 -3.2, 2011 -28.5, 2012 -28.5, 2013 +38.0, 2014 +60.2, 2015 +31.7, 2016 -6.3, 2017 -12.7, 2018 -47.5, 2019 -0.0, 2020 -15.8, 2021 -72.8, 2022 -82.3, 2023 -60.2, 2024 -60.2, 2025 +3.2
+- **Last 30 days:** 5-9, -12.7 weighted; longest run 6 straight losses
+- **Window opens:** November 18, 2026
+- **December 2026 through day 17:** 3-4, -3.2 weighted — tied for the sixth-worst of the 15 on record
+- **Same December in earlier years (same stretch):** 2010 +0.0, 2011 -6.3, 2013 +9.5, 2014 +3.2, 2015 -12.7, 2016 +0.0, 2017 -6.3, 2018 +9.5, 2019 +6.3, 2021 -15.8, 2022 -9.5, 2023 -3.2, 2024 +0.0, 2025 -3.2
 
 | Team | Last 30 days | Weighted | Longest run |
 |---|---|---|---|
-| Kraken | 6-8 | -6.3 | 3 straight losses |
-| Seahawks | 2-1 | +7.0 | 2 straight wins |
+| Canadiens | 5-9 | -12.7 | 6 straight losses |
 
 Images: `season.png` · `month.png` · `form.png`
 

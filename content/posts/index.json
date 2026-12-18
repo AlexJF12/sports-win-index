@@ -1,10 +1,156 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-18",
  "retain_days": 90,
  "base_url": "https://alexjf12.github.io/sports-win-index",
  "archive": null,
  "archived_count": 0,
  "posts": [
+  {
+   "date": "2026-12-17",
+   "kind": "h2h",
+   "title": "Minnesota has wiped out 90% of Raleigh's lead since Sep 11",
+   "dek": "Hurricanes against Twins/Timberwolves/Wild/Vikings, through December 17",
+   "hook": "Raleigh was well clear of Minnesota on Sep 11. Minnesota has taken back 90% of it.\nSince then: Minnesota's teams 61-31, Raleigh's 26-8. At this pace Minnesota gets there Jan 5, 5 days after the year ends.\nWho blinks first?",
+   "score": 0.684,
+   "angle": "closing",
+   "cities": [
+    "Raleigh",
+    "Minnesota"
+   ],
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "Raleigh",
+       "value": "Raleigh: Hurricanes \u2014 71-25, +145.7 weighted, 5th of 49"
+      },
+      {
+       "label": "Minnesota",
+       "value": "Minnesota: Twins/Timberwolves/Wild/Vikings \u2014 192-160, +139.0 weighted, 6th of 49"
+      },
+      {
+       "label": "The gap",
+       "value": "Raleigh by 6.7"
+      },
+      {
+       "label": "Biggest lead",
+       "value": "Raleigh by 70.3 on September 11, 2026; 90% of it gone since"
+      },
+      {
+       "label": "Since then",
+       "value": "Minnesota 61-31 (+120.6), Raleigh 26-8 (+57.0)"
+      },
+      {
+       "label": "At the last 30 days' pace",
+       "value": "Minnesota passes Raleigh on January 5"
+      }
+     ],
+     "table": null,
+     "images": [
+      {
+       "file": "h2h-year.png",
+       "caption": "Both cities' cumulative weighted index this year, every game since January 1 added up.",
+       "alt": "Hurricanes against Twins/Timberwolves/Wild/Vikings, through December 17 \u2014 Both cities' cumulative weighted index this year, every game since January 1 added up"
+      }
+     ]
+    }
+   ],
+   "slot": 2,
+   "page": "content/posts/2026-12-17/h2h.html"
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "timemachine",
+   "title": "December 2022: the banner went to Dallas",
+   "dek": "4 years ago this month \u2014 Rangers/Mavericks/Stars/Cowboys, +8.9 clear of Buffalo",
+   "hook": "Rewind to December 2022. Dallas went 25-12 (Cowboys went 4-1) and took the banner.\nThis December they're 35th of 48.\nWhere were you for that one?",
+   "score": 0.6,
+   "cities": [
+    "Dallas"
+   ],
+   "year": 2022,
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "December 2022 banner",
+       "value": "Dallas: Rangers/Mavericks/Stars/Cowboys \u2014 25-12, +52.5 weighted"
+      },
+      {
+       "label": "Runner-up",
+       "value": "Buffalo: Sabres/Bills \u2014 12-3, +43.7 weighted"
+      },
+      {
+       "label": "Who carried it",
+       "value": "Cowboys \u2014 4-1, +20.9 weighted"
+      },
+      {
+       "label": "Dallas this December, through day 17",
+       "value": "35th of 48 \u2014 7-7, -3.8 weighted"
+      }
+     ],
+     "table": {
+      "columns": [
+       "Place",
+       "City",
+       "Teams",
+       "Record",
+       "Weighted"
+      ],
+      "rows": [
+       [
+        "1",
+        "Dallas",
+        "Rangers/Mavericks/Stars/Cowboys",
+        "25-12",
+        "+52.5"
+       ],
+       [
+        "2",
+        "Buffalo",
+        "Sabres/Bills",
+        "12-3",
+        "+43.7"
+       ],
+       [
+        "3",
+        "New York",
+        "Mets/Nets/Rangers/Giants",
+        "21-8-1",
+        "+37.4"
+       ],
+       [
+        "4",
+        "Raleigh",
+        "Hurricanes",
+        "12-1",
+        "+34.8"
+       ],
+       [
+        "5",
+        "Cincinnati",
+        "Reds/Bengals",
+        "4-0",
+        "+27.8"
+       ]
+      ]
+     },
+     "images": [
+      {
+       "file": "timemachine-month.png",
+       "caption": "The top five cities of December 2022 on the weighted index, the banner winner picked out.",
+       "alt": "4 years ago this month \u2014 Rangers/Mavericks/Stars/Cowboys, +8.9 clear of Buffalo \u2014 The top five cities of December 2022 on the weighted index, the banner winner picked out"
+      }
+     ]
+    }
+   ],
+   "slot": 1,
+   "page": "content/posts/2026-12-17/timemachine.html"
+  },
   {
    "date": "2026-12-16",
    "kind": "hotcold",

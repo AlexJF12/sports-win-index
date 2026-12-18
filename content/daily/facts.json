@@ -1,33 +1,33 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "year": 2026,
- "city": "Seattle",
- "label": "Seattle: Mariners/Kraken/Seahawks",
+ "city": "Montreal",
+ "label": "Montreal: Canadiens",
  "season": {
-  "w": 121,
-  "l": 135,
+  "w": 53,
+  "l": 44,
   "t": 0,
-  "games": 256
+  "games": 97
  },
  "recent": {
-  "w": 8,
+  "w": 5,
   "l": 9,
   "t": 0,
-  "games": 17,
+  "games": 14,
   "longest": {
    "type": "L",
-   "length": 3
+   "length": 6
   }
  },
  "month": {
-  "w": 5,
-  "l": 5,
+  "w": 3,
+  "l": 4,
   "t": 0,
-  "games": 10,
+  "games": 7,
   "name": "December",
   "in_progress": true,
-  "place": 3,
-  "worse": 8,
-  "field": 11
+  "place": 8,
+  "worse": 5,
+  "field": 15
  }
 }

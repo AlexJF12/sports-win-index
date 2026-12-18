@@ -236,3 +236,4 @@ date,league,game_id,away_team,away_score,home_team,home_score,winner,status
 20261213,nfl,401873121,NYG,10,SEA,38,SEA,Final
 20261213,nfl,401873122,BUF,40,GB,37,BUF,Final
 20261214,nfl,401873123,PIT,9,JAX,27,JAX,Final
+20261217,nfl,401873124,SF,31,LAC,21,SF,Final
