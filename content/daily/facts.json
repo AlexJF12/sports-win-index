@@ -1,33 +1,33 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "year": 2026,
- "city": "Montreal",
- "label": "Montreal: Canadiens",
+ "city": "San Francisco",
+ "label": "San Francisco: Giants/Warriors/Sharks/49ers",
  "season": {
-  "w": 53,
-  "l": 44,
+  "w": 149,
+  "l": 187,
   "t": 0,
-  "games": 97
+  "games": 336
  },
  "recent": {
-  "w": 5,
-  "l": 9,
+  "w": 18,
+  "l": 13,
   "t": 0,
-  "games": 14,
+  "games": 31,
   "longest": {
-   "type": "L",
-   "length": 6
+   "type": "W",
+   "length": 5
   }
  },
  "month": {
-  "w": 3,
-  "l": 4,
+  "w": 11,
+  "l": 8,
   "t": 0,
-  "games": 7,
+  "games": 19,
   "name": "December",
   "in_progress": true,
-  "place": 8,
-  "worse": 5,
-  "field": 15
+  "place": 5,
+  "worse": 11,
+  "field": 16
  }
 }

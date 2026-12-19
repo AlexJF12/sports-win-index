@@ -1,17 +1,19 @@
-# City of the day — Montreal
-*Montreal: Canadiens* · 2026-12-17
+# City of the day — San Francisco
+*San Francisco: Giants/Warriors/Sharks/49ers* · 2026-12-18
 
-- **2026 so far:** 53-44, +28.5 weighted over 97 games; longest run 8 straight wins
-- **Order of results:** about as clumped as coin flips (-1.2)
-- **Earlier seasons (full-year weighted):** 2010 -3.2, 2011 -28.5, 2012 -28.5, 2013 +38.0, 2014 +60.2, 2015 +31.7, 2016 -6.3, 2017 -12.7, 2018 -47.5, 2019 -0.0, 2020 -15.8, 2021 -72.8, 2022 -82.3, 2023 -60.2, 2024 -60.2, 2025 +3.2
-- **Last 30 days:** 5-9, -12.7 weighted; longest run 6 straight losses
-- **Window opens:** November 18, 2026
-- **December 2026 through day 17:** 3-4, -3.2 weighted — tied for the sixth-worst of the 15 on record
-- **Same December in earlier years (same stretch):** 2010 +0.0, 2011 -6.3, 2013 +9.5, 2014 +3.2, 2015 -12.7, 2016 +0.0, 2017 -6.3, 2018 +9.5, 2019 +6.3, 2021 -15.8, 2022 -9.5, 2023 -3.2, 2024 +0.0, 2025 -3.2
+- **2026 so far:** 149-187, -49.4 weighted over 336 games; longest run 6 straight wins
+- **Order of results:** about as clumped as coin flips (-1.1)
+- **Earlier seasons (full-year weighted):** 2010 +2.7, 2011 +130.1, 2012 +89.7, 2013 +112.9, 2014 +190.4, 2015 +177.0, 2016 +237.1, 2017 +100.8, 2018 +44.5, 2019 +86.4, 2020 -91.3, 2021 +152.9, 2022 +3.0, 2023 -56.0, 2024 -133.7, 2025 +20.2
+- **Last 30 days:** 18-13, +34.8 weighted; longest run 5 straight wins
+- **Window opens:** November 19, 2026
+- **December 2026 through day 18:** 11-8, +20.9 weighted — the fifth-best of the 16 on record
+- **Same December in earlier years (same stretch):** 2010 -19.6, 2011 -3.2, 2012 +26.0, 2013 +17.7, 2014 +27.3, 2015 +3.2, 2016 +4.5, 2017 +43.0, 2018 +35.5, 2019 -48.1, 2021 +3.2, 2022 +8.2, 2023 +17.7, 2024 -22.8, 2025 +0.6
 
 | Team | Last 30 days | Weighted | Longest run |
 |---|---|---|---|
-| Canadiens | 5-9 | -12.7 | 6 straight losses |
+| Warriors | 6-6 | +0.0 | 3 straight wins |
+| Sharks | 7-7 | +0.0 | 3 straight losses |
+| 49ers | 5-0 | +34.8 | 5 straight wins |
 
 Images: `season.png` · `month.png` · `form.png`
 
