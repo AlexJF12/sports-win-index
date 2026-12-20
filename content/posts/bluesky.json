@@ -535,6 +535,7 @@
   "2026-12-18/guess": {
    "cid": "bafyreifh5743aam4kxgr4lwtt2kprskaqrhuprdynm773d7kfk7dabhcyy",
    "fingerprint": "367fa6f5378bc7c29f493ff32b818f8a98bd81b7e1ce8710d3ad4f6cb2d05223",
+   "reveal": "at://did:plc:upcxu22qs2nrtuleghymcik3/app.bsky.feed.post/3n53dkiomg526",
    "shared_at": "2026-12-20T00:25:21Z",
    "uri": "at://did:plc:upcxu22qs2nrtuleghymcik3/app.bsky.feed.post/3n52r5fx4js2s",
    "url": "https://alexjf12.github.io/sports-win-index/content/posts/2026-12-18/guess.html"
@@ -547,5 +548,5 @@
    "url": "https://alexjf12.github.io/sports-win-index/content/posts/2026-12-18/record.html"
   }
  },
- "updated": "2026-12-20T00:25:21Z"
+ "updated": "2026-12-20T05:54:47Z"
 }
