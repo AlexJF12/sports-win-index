@@ -1,35 +1,34 @@
-# Fandom spotlight — 2026-12-18
+# Fandom spotlight — 2026-12-19
 
-## 1. 🔄 Columbus's December has come apart: 4-0 before this week, 1-3 since
-*Columbus: Blue Jackets* · `turnaround`
+## 1. 🔄 Charlotte has flipped its December: 1-4 before this week, 4-1 since
+*Charlotte: Hornets/Panthers* · `turnaround`
 
-- **Before this week:** 4-0, +12.7 weighted (+3.17 per game)
-- **Since:** 1-3, -6.3 weighted (-1.58 per game)
-- **This month (through December 18):** 5-3, +6.3 weighted
-- **Last 7 days:** 1-3, -6.3 weighted
-- **Driving it this week:** Blue Jackets (1-3, -6.3)
+- **Before this week:** 1-4, -13.3 weighted (-2.66 per game)
+- **Since:** 4-1, +13.3 weighted (+2.66 per game)
+- **This month (through December 19):** 5-5, +0.0 weighted
+- **Last 7 days:** 4-1, +13.3 weighted
+- **Driving it this week:** Panthers (1-0, +7.0)
 
-Images: `columbus_timeline.png` · `columbus_race.png` · `columbus_teams.png`
+Images: `charlotte_timeline.png` · `charlotte_race.png` · `charlotte_teams.png`
 
-## 2. 🧊 Sacramento is having its worst year on record — 85th of 88 this year
-*Sacramento: Athletics/Kings* · `year`
+## 2. 🏆 Raleigh is having its best year on record — 5th of 88 this year
+*Raleigh: Hurricanes* · `year`
 
-- **2026 so far (through December 18):** 82-155, -200.1 weighted — the worst of the 17 years on record, at the same point
-- **Against the field:** 85th of 88 city groups on the year (3rd percentile)
-- **This month (through December 18):** 2-4, -6.3 weighted
-- **Last 7 days:** 1-2, -3.2 weighted
-- **Driving it this week:** Kings (1-2, -3.2)
+- **2026 so far (through December 19):** 72-25, +148.8 weighted — the best of the 17 years on record, at the same point
+- **Against the field:** 5th of 88 city groups on the year (95th percentile)
+- **This month (through December 19):** 6-2, +12.7 weighted
+- **Last 7 days:** 3-1, +6.3 weighted
+- **Driving it this week:** Hurricanes (3-1, +6.3)
 
-Images: `sacramento_year.png` · `sacramento_field.png`
+Images: `raleigh_year.png` · `raleigh_field.png`
 
-## 3. 🥶 New Orleans is having its worst December on record
-*New Orleans: Pelicans/Saints* · `month`
+## 3. 🔥 Edmonton is tied for its best month on record
+*Edmonton: Oilers* · `month`
 
-- **This month (through December 18):** 1-8, -29.7 weighted — the worst December of the 16 on record
-- **vs all months:** the second-worst of 110 months on record (1st percentile)
-- **Last 7 days:** 1-4, -13.3 weighted
-- **Driving it this week:** Saints (0-1, -7.0)
-- **Active streaks:** Pelicans L3, Saints L5
+- **This month (through December 19):** 8-1, +22.2 weighted — tied for the best of 120 months on record (99th percentile)
+- **vs past Decembers:** the best December of the 15 on record
+- **Last 7 days:** 2-1, +3.2 weighted
+- **Driving it this week:** Oilers (2-1, +3.2)
 
-Images: `new-orleans_history.png` · `new-orleans_race.png` · `new-orleans_teams.png`
+Images: `edmonton_history.png` · `edmonton_race.png` · `edmonton_teams.png`
 
