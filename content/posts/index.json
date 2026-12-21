@@ -1,10 +1,190 @@
 {
- "generated": "2026-12-20",
+ "generated": "2026-12-21",
  "retain_days": 90,
  "base_url": "https://alexjf12.github.io/sports-win-index",
  "archive": null,
  "archived_count": 0,
  "posts": [
+  {
+   "date": "2026-12-20",
+   "kind": "timemachine",
+   "title": "December 2013: the banner went to San Francisco",
+   "dek": "13 years ago this month \u2014 Giants/Warriors/Sharks/49ers, +13.9 clear of Indianapolis",
+   "hook": "December 2013: nobody was better than San Francisco. 23-12 (49ers went 5-0).\nThis December they're 1st of 48.\nFeels like a long time ago, doesn't it?",
+   "score": 0.6,
+   "cities": [
+    "San Francisco"
+   ],
+   "year": 2013,
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "December 2013 banner",
+       "value": "San Francisco: Giants/Warriors/Sharks/49ers \u2014 23-12, +53.8 weighted"
+      },
+      {
+       "label": "Runner-up",
+       "value": "Indianapolis: Pacers/Colts \u2014 14-5, +39.9 weighted"
+      },
+      {
+       "label": "Who carried it",
+       "value": "49ers \u2014 5-0, +34.8 weighted"
+      },
+      {
+       "label": "San Francisco this December, through day 20",
+       "value": "1st of 48 \u2014 13-8, +27.2 weighted"
+      }
+     ],
+     "table": {
+      "columns": [
+       "Place",
+       "City",
+       "Teams",
+       "Record",
+       "Weighted"
+      ],
+      "rows": [
+       [
+        "1",
+        "San Francisco",
+        "Giants/Warriors/Sharks/49ers",
+        "23-12",
+        "+53.8"
+       ],
+       [
+        "2",
+        "Indianapolis",
+        "Pacers/Colts",
+        "14-5",
+        "+39.9"
+       ],
+       [
+        "3",
+        "Pittsburgh",
+        "Pirates/Penguins/Steelers",
+        "14-4",
+        "+39.2"
+       ],
+       [
+        "4",
+        "Miami",
+        "Marlins/Heat/Panthers/Dolphins",
+        "22-12",
+        "+35.5"
+       ],
+       [
+        "5",
+        "Los Angeles",
+        "Angels/Clippers/Ducks/Chargers",
+        "20-9",
+        "+34.8"
+       ]
+      ]
+     },
+     "images": [
+      {
+       "file": "timemachine-month.png",
+       "caption": "The top five cities of December 2013 on the weighted index, the banner winner picked out.",
+       "alt": "13 years ago this month \u2014 Giants/Warriors/Sharks/49ers, +13.9 clear of Indianapolis \u2014 The top five cities of December 2013 on the weighted index, the banner winner picked out"
+      }
+     ]
+    }
+   ],
+   "slot": 2,
+   "page": "content/posts/2026-12-20/timemachine.html"
+  },
+  {
+   "date": "2026-12-20",
+   "kind": "h2h",
+   "title": "Take baseball out and Detroit is ahead of Tampa Bay",
+   "dek": "Rays/Lightning/Buccaneers against Tigers/Pistons/Red Wings/Lions, through December 20",
+   "hook": "Tampa Bay 8th of 49, Detroit 12th. Without baseball, it's Detroit ahead.\nTampa Bay's edge: the Rays (106-70) over the Tigers (76-86).\nDec 20: Red Wings 4, Lightning 1.\nDetroit fans: fair, or not?",
+   "score": 0.753,
+   "angle": "leagues",
+   "cities": [
+    "Tampa Bay",
+    "Detroit"
+   ],
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "Tampa Bay",
+       "value": "Tampa Bay: Rays/Lightning/Buccaneers \u2014 162-115, +104.6 weighted, 8th of 49"
+      },
+      {
+       "label": "Detroit",
+       "value": "Detroit: Tigers/Pistons/Red Wings/Lions \u2014 176-169, +65.4 weighted, 12th of 49"
+      },
+      {
+       "label": "The gap",
+       "value": "Tampa Bay by 39.2"
+      },
+      {
+       "label": "December 20",
+       "value": "Red Wings 4, Lightning 1"
+      },
+      {
+       "label": "Meetings in 2026",
+       "value": "12 \u2014 Tampa Bay 5, Detroit 7"
+      }
+     ],
+     "table": {
+      "columns": [
+       "League",
+       "Tampa Bay",
+       "Detroit",
+       "Edge"
+      ],
+      "rows": [
+       [
+        "MLB",
+        "Rays 106-70 (+81.1)",
+        "Tigers 76-86 (-22.5)",
+        "Tampa Bay by 103.6"
+       ],
+       [
+        "NBA",
+        "\u2014",
+        "Pistons 58-33 (+79.2)",
+        "Detroit by 79.2"
+       ],
+       [
+        "NHL",
+        "Lightning 50-36 (+44.3)",
+        "Red Wings 30-47 (-53.8)",
+        "Tampa Bay by 98.2"
+       ],
+       [
+        "NFL",
+        "Buccaneers 6-9 (-20.9)",
+        "Lions 12-3 (+62.6)",
+        "Detroit by 83.5"
+       ]
+      ]
+     },
+     "images": [
+      {
+       "file": "h2h-leagues.png",
+       "caption": "Each city's teams this year, league by league, on the weighted index: Tampa Bay in blue, Detroit in gray.",
+       "alt": "Rays/Lightning/Buccaneers against Tigers/Pistons/Red Wings/Lions, through December 20 \u2014 Each city's teams this year, league by league, on the weighted index: Tampa Bay in blue, Detroit in gray"
+      },
+      {
+       "file": "h2h-year.png",
+       "caption": "Both cities' cumulative weighted index this year, every game since January 1 added up.",
+       "alt": "Rays/Lightning/Buccaneers against Tigers/Pistons/Red Wings/Lions, through December 20 \u2014 Both cities' cumulative weighted index this year, every game since January 1 added up"
+      }
+     ]
+    }
+   ],
+   "slot": 1,
+   "page": "content/posts/2026-12-20/h2h.html"
+  },
   {
    "date": "2026-12-19",
    "kind": "banner",

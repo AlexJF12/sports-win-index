@@ -1,33 +1,33 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "year": 2026,
- "city": "Cleveland",
- "label": "Cleveland: Guardians/Cavaliers/Browns",
+ "city": "San Antonio",
+ "label": "San Antonio: Spurs",
  "season": {
-  "w": 151,
-  "l": 129,
+  "w": 75,
+  "l": 28,
   "t": 0,
-  "games": 280
+  "games": 103
  },
  "recent": {
-  "w": 5,
-  "l": 10,
+  "w": 11,
+  "l": 4,
   "t": 0,
   "games": 15,
   "longest": {
-   "type": "L",
-   "length": 5
+   "type": "W",
+   "length": 3
   }
  },
  "month": {
-  "w": 4,
-  "l": 6,
+  "w": 7,
+  "l": 2,
   "t": 0,
-  "games": 10,
+  "games": 9,
   "name": "December",
   "in_progress": true,
-  "place": 5,
-  "worse": 11,
-  "field": 16
+  "place": 4,
+  "worse": 8,
+  "field": 15
  }
 }

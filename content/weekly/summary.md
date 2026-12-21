@@ -1,34 +1,35 @@
-# Fandom spotlight — 2026-12-19
+# Fandom spotlight — 2026-12-20
 
-## 1. 🔄 Charlotte has flipped its December: 1-4 before this week, 4-1 since
-*Charlotte: Hornets/Panthers* · `turnaround`
+## 1. 🧊 Sacramento is having its worst year on record — 86th of 88 this year
+*Sacramento: Athletics/Kings* · `year`
 
-- **Before this week:** 1-4, -13.3 weighted (-2.66 per game)
-- **Since:** 4-1, +13.3 weighted (+2.66 per game)
-- **This month (through December 19):** 5-5, +0.0 weighted
-- **Last 7 days:** 4-1, +13.3 weighted
-- **Driving it this week:** Panthers (1-0, +7.0)
+- **2026 so far (through December 20):** 82-156, -203.3 weighted — the worst of the 17 years on record, at the same point
+- **Against the field:** 86th of 88 city groups on the year (2nd percentile)
+- **This month (through December 20):** 2-5, -9.5 weighted
+- **Last 7 days:** 1-2, -3.2 weighted
+- **Driving it this week:** Kings (1-2, -3.2)
 
-Images: `charlotte_timeline.png` · `charlotte_race.png` · `charlotte_teams.png`
+Images: `sacramento_year.png` · `sacramento_field.png`
 
-## 2. 🏆 Raleigh is having its best year on record — 5th of 88 this year
-*Raleigh: Hurricanes* · `year`
+## 2. 🔄 Atlanta has flipped its December: 2-5 before this week, 3-2 since
+*Atlanta: Braves/Hawks/Falcons* · `turnaround`
 
-- **2026 so far (through December 19):** 72-25, +148.8 weighted — the best of the 17 years on record, at the same point
-- **Against the field:** 5th of 88 city groups on the year (95th percentile)
-- **This month (through December 19):** 6-2, +12.7 weighted
-- **Last 7 days:** 3-1, +6.3 weighted
-- **Driving it this week:** Hurricanes (3-1, +6.3)
+- **Before this week:** 2-5, -17.1 weighted (-2.44 per game)
+- **Since:** 3-2, +7.0 weighted (+1.39 per game)
+- **This month (through December 20):** 5-7, -10.1 weighted
+- **Last 7 days:** 3-2, +7.0 weighted
+- **Driving it this week:** Falcons (1-0, +7.0)
 
-Images: `raleigh_year.png` · `raleigh_field.png`
+Images: `atlanta_timeline.png` · `atlanta_race.png` · `atlanta_teams.png`
 
-## 3. 🔥 Edmonton is tied for its best month on record
-*Edmonton: Oilers* · `month`
+## 3. 🔥 Buffalo is having its best month since March 2026
+*Buffalo: Sabres/Bills* · `month`
 
-- **This month (through December 19):** 8-1, +22.2 weighted — tied for the best of 120 months on record (99th percentile)
-- **vs past Decembers:** the best December of the 15 on record
-- **Last 7 days:** 2-1, +3.2 weighted
-- **Driving it this week:** Oilers (2-1, +3.2)
+- **This month (through December 20):** 9-4, +19.6 weighted — the 10th-best of 119 months on record (92nd percentile)
+- **vs past Decembers:** the fourth-best December of the 17 on record
+- **Last 7 days:** 5-0, +19.6 weighted
+- **Driving it this week:** Sabres (4-0, +12.7)
+- **Active streaks:** Sabres W5
 
-Images: `edmonton_history.png` · `edmonton_race.png` · `edmonton_teams.png`
+Images: `buffalo_history.png` · `buffalo_race.png` · `buffalo_teams.png`
 
