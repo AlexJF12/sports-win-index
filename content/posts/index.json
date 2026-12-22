@@ -1,10 +1,181 @@
 {
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "retain_days": 90,
  "base_url": "https://alexjf12.github.io/sports-win-index",
  "archive": null,
  "archived_count": 0,
  "posts": [
+  {
+   "date": "2026-12-21",
+   "kind": "hotcold",
+   "title": "Buffalo has won 7 straight. Milwaukee has lost 8 straight.",
+   "dek": "The longest active runs in every city, through December 21, 2026",
+   "hook": "\ud83d\udd25 Buffalo: 7 straight wins (Sabres 5, Bills 2)\n\ud83e\uddca Milwaukee: 8 straight losses (Bucks)\nWho blinks first?",
+   "score": 0.48,
+   "cities": [
+    "Buffalo",
+    "Milwaukee"
+   ],
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "Hottest",
+       "value": "Buffalo: Sabres/Bills \u2014 7 straight wins since December 12, 2026, +29.7 weighted"
+      },
+      {
+       "label": "Coldest",
+       "value": "Milwaukee: Brewers/Bucks \u2014 8 straight losses since December 6, 2026, -25.3 weighted"
+      },
+      {
+       "label": "How a run is counted",
+       "value": "Every game by every team in the group, in the order they were played. One loss by any of them ends it."
+      }
+     ],
+     "table": {
+      "columns": [
+       "Run",
+       "City",
+       "Teams in it",
+       "Since"
+      ],
+      "rows": [
+       [
+        "W7",
+        "Buffalo",
+        "Sabres 5, Bills 2",
+        "December 12, 2026"
+       ],
+       [
+        "W4",
+        "New York",
+        "Nets 2, Giants 1, Islanders 1",
+        "December 20, 2026"
+       ],
+       [
+        "W3",
+        "Columbus",
+        "Blue Jackets",
+        "December 17, 2026"
+       ],
+       [
+        "W3",
+        "Denver",
+        "Broncos 1, Avalanche 1, Nuggets 1",
+        "December 20, 2026"
+       ],
+       [
+        "W3",
+        "Edmonton",
+        "Oilers",
+        "December 17, 2026"
+       ],
+       [
+        "L8",
+        "Milwaukee",
+        "Bucks",
+        "December 6, 2026"
+       ],
+       [
+        "L7",
+        "Los Angeles",
+        "Clippers 4, Ducks 2, Chargers 1",
+        "December 16, 2026"
+       ],
+       [
+        "L4",
+        "Calgary",
+        "Flames",
+        "December 11, 2026"
+       ],
+       [
+        "L4",
+        "Chicago",
+        "Bulls 2, Bears 1, Blackhawks 1",
+        "December 19, 2026"
+       ],
+       [
+        "L4",
+        "Minnesota",
+        "Timberwolves 2, Wild 1, Vikings 1",
+        "December 18, 2026"
+       ]
+      ]
+     },
+     "images": [
+      {
+       "file": "hotcold-runs.png",
+       "caption": "The five longest active winning runs and the five longest active losing runs, one bar per city.",
+       "alt": "The longest active runs in every city, through December 21, 2026 \u2014 The five longest active winning runs and the five longest active losing runs, one bar per city"
+      }
+     ]
+    }
+   ],
+   "slot": 2,
+   "page": "content/posts/2026-12-21/hotcold.html"
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "record",
+   "title": "Edmonton is tied for its best month on record",
+   "dek": "Edmonton: Oilers",
+   "hook": "Edmonton is tied for its best month on record\n9-1 this month.\nToo good to last?",
+   "score": 0.95,
+   "cities": [
+    "Edmonton"
+   ],
+   "finding": "edmonton",
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "This month (through December 21)",
+       "value": "9-1, +25.3 weighted \u2014 tied for the best of 120 months on record (99th percentile)"
+      },
+      {
+       "label": "vs past Decembers",
+       "value": "the best December of the 15 on record"
+      },
+      {
+       "label": "Last 7 days",
+       "value": "3-0, +9.5 weighted"
+      },
+      {
+       "label": "Driving it this week",
+       "value": "Oilers (3-0, +9.5)"
+      },
+      {
+       "label": "Active streaks",
+       "value": "Oilers W3"
+      }
+     ],
+     "table": null,
+     "images": [
+      {
+       "file": "record-edmonton_history.png",
+       "caption": "Every comparable month on record, this one picked out.",
+       "alt": "Edmonton: Oilers \u2014 Every comparable month on record, this one picked out"
+      },
+      {
+       "file": "record-edmonton_race.png",
+       "caption": "The group against the whole field this month, cumulative weighted index.",
+       "alt": "Edmonton: Oilers \u2014 The group against the whole field this month, cumulative weighted index"
+      },
+      {
+       "file": "record-edmonton_teams.png",
+       "caption": "Per-team contribution \u2014 the full month against the last 7 days.",
+       "alt": "Edmonton: Oilers \u2014 Per-team contribution \u2014 the full month against the last 7 days"
+      }
+     ]
+    }
+   ],
+   "slot": 1,
+   "page": "content/posts/2026-12-21/record.html"
+  },
   {
    "date": "2026-12-20",
    "kind": "timemachine",

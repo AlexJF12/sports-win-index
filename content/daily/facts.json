@@ -1,33 +1,33 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "year": 2026,
- "city": "San Antonio",
- "label": "San Antonio: Spurs",
+ "city": "Las Vegas",
+ "label": "Las Vegas: Golden Knights/Raiders",
  "season": {
-  "w": 75,
-  "l": 28,
+  "w": 62,
+  "l": 56,
   "t": 0,
-  "games": 103
+  "games": 118
  },
  "recent": {
-  "w": 11,
-  "l": 4,
+  "w": 7,
+  "l": 9,
   "t": 0,
-  "games": 15,
+  "games": 16,
   "longest": {
-   "type": "W",
-   "length": 3
+   "type": "L",
+   "length": 6
   }
  },
  "month": {
-  "w": 7,
-  "l": 2,
+  "w": 4,
+  "l": 7,
   "t": 0,
-  "games": 9,
+  "games": 11,
   "name": "December",
   "in_progress": true,
-  "place": 4,
-  "worse": 8,
-  "field": 15
+  "place": 9,
+  "worse": 1,
+  "field": 10
  }
 }

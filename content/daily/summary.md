@@ -1,17 +1,18 @@
-# City of the day — San Antonio
-*San Antonio: Spurs* · 2026-12-20
+# City of the day — Las Vegas
+*Las Vegas: Golden Knights/Raiders* · 2026-12-21
 
-- **2026 so far:** 75-28, +148.8 weighted over 103 games; longest run 12 straight wins
-- **Order of results:** about as clumped as coin flips (-0.3)
-- **Earlier seasons (full-year weighted):** 2010 +101.3, 2011 +50.7, 2012 +174.2, 2013 +139.3, 2014 +123.5, 2015 +136.2, 2016 +167.8, 2017 +101.3, 2018 +0.0, 2019 +15.8, 2020 -9.5, 2021 -41.2, 2022 -66.5, 2023 -152.0, 2024 -47.5, 2025 -3.2
-- **Last 30 days:** 11-4, +22.2 weighted; longest run 3 straight wins
-- **Window opens:** November 21, 2026
-- **December 2026 through day 20:** 7-2, +15.8 weighted — tied for the fourth-best of the 15 on record
-- **Same December in earlier years (same stretch):** 2010 +25.3, 2012 +6.3, 2013 +15.8, 2014 -6.3, 2015 +25.3, 2016 +22.2, 2017 +15.8, 2018 +12.7, 2019 +3.2, 2021 +3.2, 2022 +0.0, 2023 -19.0, 2024 +0.0, 2025 +15.8
+- **2026 so far:** 62-56, +7.6 weighted over 118 games; longest run 7 straight wins
+- **Order of results:** about as clumped as coin flips (+1.8)
+- **Earlier seasons (full-year weighted):** 2017 +47.5, 2018 +47.5, 2019 -0.0, 2020 +15.2, 2021 +124.8, 2022 +1.9, 2023 +54.5, 2024 -7.5, 2025 -90.4
+- **Last 30 days:** 7-9, -13.9 weighted; longest run 6 straight losses
+- **Window opens:** November 22, 2026
+- **December 2026 through day 21:** 4-7, -17.1 weighted — the second-worst of the 10 on record
+- **Same December in earlier years (same stretch):** 2017 +15.8, 2018 +6.3, 2019 +6.3, 2020 -7.0, 2021 +8.9, 2022 +10.1, 2023 +6.3, 2024 +5.1, 2025 -17.7
 
 | Team | Last 30 days | Weighted | Longest run |
 |---|---|---|---|
-| Spurs | 11-4 | +22.2 | 3 straight wins |
+| Golden Knights | 6-6 | +0.0 | 4 straight losses |
+| Raiders | 1-3 | -13.9 | 2 straight losses |
 
 Images: `season.png` · `month.png` · `form.png`
 
