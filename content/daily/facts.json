@@ -1,33 +1,33 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "year": 2026,
- "city": "Las Vegas",
- "label": "Las Vegas: Golden Knights/Raiders",
+ "city": "St. Louis",
+ "label": "St. Louis: Cardinals/Blues",
  "season": {
-  "w": 62,
-  "l": 56,
+  "w": 120,
+  "l": 122,
   "t": 0,
-  "games": 118
+  "games": 242
  },
  "recent": {
-  "w": 7,
-  "l": 9,
+  "w": 8,
+  "l": 7,
   "t": 0,
-  "games": 16,
+  "games": 15,
   "longest": {
    "type": "L",
-   "length": 6
+   "length": 4
   }
  },
  "month": {
-  "w": 4,
-  "l": 7,
+  "w": 7,
+  "l": 5,
   "t": 0,
-  "games": 11,
+  "games": 12,
   "name": "December",
   "in_progress": true,
-  "place": 9,
-  "worse": 1,
-  "field": 10
+  "place": 2,
+  "worse": 12,
+  "field": 15
  }
 }
