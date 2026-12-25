@@ -1,10 +1,156 @@
 {
- "generated": "2026-12-24",
+ "generated": "2026-12-25",
  "retain_days": 90,
  "base_url": "https://alexjf12.github.io/sports-win-index",
  "archive": null,
  "archived_count": 0,
  "posts": [
+  {
+   "date": "2026-12-24",
+   "kind": "timemachine",
+   "title": "December 2023: the banner went to Los Angeles",
+   "dek": "3 years ago this month \u2014 Angels/Clippers/Kings/Rams, +22.2 clear of Cleveland",
+   "hook": "Remember December 2023? Los Angeles went 22-9 (Clippers went 11-2).\nThis December they're 12th of 48.\nBetter then, or better now?",
+   "score": 0.45,
+   "cities": [
+    "Los Angeles"
+   ],
+   "year": 2023,
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "December 2023 banner",
+       "value": "Los Angeles: Angels/Clippers/Kings/Rams \u2014 22-9, +52.5 weighted"
+      },
+      {
+       "label": "Runner-up",
+       "value": "Cleveland: Guardians/Cavaliers/Browns \u2014 12-6, +30.4 weighted"
+      },
+      {
+       "label": "Who carried it",
+       "value": "Clippers \u2014 11-2, +28.5 weighted"
+      },
+      {
+       "label": "Los Angeles this December, through day 24",
+       "value": "12th of 48 \u2014 14-9, +12.0 weighted"
+      }
+     ],
+     "table": {
+      "columns": [
+       "Place",
+       "City",
+       "Teams",
+       "Record",
+       "Weighted"
+      ],
+      "rows": [
+       [
+        "1",
+        "Los Angeles",
+        "Angels/Clippers/Kings/Rams",
+        "22-9",
+        "+52.5"
+       ],
+       [
+        "2",
+        "Cleveland",
+        "Guardians/Cavaliers/Browns",
+        "12-6",
+        "+30.4"
+       ],
+       [
+        "3",
+        "Milwaukee",
+        "Brewers/Bucks",
+        "11-2",
+        "+28.5"
+       ],
+       [
+        "4",
+        "Boston",
+        "Red Sox/Celtics/Bruins/Patriots",
+        "21-11",
+        "+27.9"
+       ],
+       [
+        "5",
+        "Baltimore",
+        "Orioles/Ravens",
+        "4-0",
+        "+27.8"
+       ]
+      ]
+     },
+     "images": [
+      {
+       "file": "timemachine-month.png",
+       "caption": "The top five cities of December 2023 on the weighted index, the banner winner picked out.",
+       "alt": "3 years ago this month \u2014 Angels/Clippers/Kings/Rams, +22.2 clear of Cleveland \u2014 The top five cities of December 2023 on the weighted index, the banner winner picked out"
+      }
+     ]
+    }
+   ],
+   "slot": 2,
+   "page": "content/posts/2026-12-24/timemachine.html"
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "h2h",
+   "title": "Edmonton has wiped out nearly all of San Diego's lead since Sep 30",
+   "dek": "Padres against Oilers, through December 24",
+   "hook": "Edmonton is reeling in San Diego: nearly all of the gap gone since Sep 30.\nSince then: Edmonton's teams 27-11, San Diego's 1-3. At this pace Edmonton passes them around Dec 25.\nSan Diego fans: nervous?",
+   "score": 0.789,
+   "angle": "closing",
+   "cities": [
+    "San Diego",
+    "Edmonton"
+   ],
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "San Diego",
+       "value": "San Diego: Padres \u2014 94-74, +45.1 weighted, 15th of 49"
+      },
+      {
+       "label": "Edmonton",
+       "value": "Edmonton: Oilers \u2014 50-36, +44.3 weighted, 16th of 49"
+      },
+      {
+       "label": "The gap",
+       "value": "San Diego by 0.7"
+      },
+      {
+       "label": "Biggest lead",
+       "value": "San Diego by 55.9 on September 30, 2026; 99% of it gone since"
+      },
+      {
+       "label": "Since then",
+       "value": "Edmonton 27-11 (+50.7), San Diego 1-3 (-4.5)"
+      },
+      {
+       "label": "At the last 30 days' pace",
+       "value": "Edmonton passes San Diego on December 25"
+      }
+     ],
+     "table": null,
+     "images": [
+      {
+       "file": "h2h-year.png",
+       "caption": "Both cities' cumulative weighted index this year, every game since January 1 added up.",
+       "alt": "Padres against Oilers, through December 24 \u2014 Both cities' cumulative weighted index this year, every game since January 1 added up"
+      }
+     ]
+    }
+   ],
+   "slot": 1,
+   "page": "content/posts/2026-12-24/h2h.html"
+  },
   {
    "hook": "Nashville, you're up. (Predators, Titans)\n42-53 in 2026. December so far: 7-6.\nDid anyone see this coming?",
    "score": 0.5,

@@ -1,33 +1,33 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "year": 2026,
- "city": "Nashville",
- "label": "Nashville: Predators/Titans",
+ "city": "Montreal",
+ "label": "Montreal: Canadiens",
  "season": {
-  "w": 42,
-  "l": 53,
+  "w": 54,
+  "l": 46,
   "t": 0,
-  "games": 95
+  "games": 100
  },
  "recent": {
-  "w": 9,
+  "w": 4,
   "l": 9,
   "t": 0,
-  "games": 18,
+  "games": 13,
   "longest": {
-   "type": "W",
-   "length": 3
+   "type": "L",
+   "length": 4
   }
  },
  "month": {
-  "w": 7,
+  "w": 4,
   "l": 6,
   "t": 0,
-  "games": 13,
+  "games": 10,
   "name": "December",
   "in_progress": true,
-  "place": 4,
-  "worse": 12,
-  "field": 17
+  "place": 11,
+  "worse": 4,
+  "field": 15
  }
 }

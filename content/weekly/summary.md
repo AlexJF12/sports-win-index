@@ -1,35 +1,35 @@
-# Fandom spotlight — 2026-12-23
+# Fandom spotlight — 2026-12-24
 
-## 1. 🔄 Atlanta has flipped its December: 2-6 before this week, 4-1 since
+## 1. 🧊 Indianapolis is having its worst year on record — 77th of 88 this year
+*Indianapolis: Pacers/Colts* · `year`
+
+- **2026 so far (through December 24):** 30-63, -131.0 weighted — the worst of the 17 years on record, at the same point
+- **Against the field:** 77th of 88 city groups on the year (13th percentile)
+- **This month (through December 24):** 8-4, +12.7 weighted
+- **Last 7 days:** 2-2, -3.8 weighted
+- **Driving it this week:** Colts (0-1, -7.0)
+
+Images: `indianapolis_year.png` · `indianapolis_field.png`
+
+## 2. 🔄 Atlanta has flipped its December: 3-6 before this week, 3-1 since
 *Atlanta: Braves/Hawks/Falcons* · `turnaround`
 
-- **Before this week:** 2-6, -20.2 weighted (-2.53 per game)
-- **Since:** 4-1, +13.3 weighted (+2.66 per game)
-- **This month (through December 23):** 6-7, -7.0 weighted
-- **Last 7 days:** 4-1, +13.3 weighted
+- **Before this week:** 3-6, -17.1 weighted (-1.90 per game)
+- **Since:** 3-1, +10.1 weighted (+2.53 per game)
+- **This month (through December 24):** 6-7, -7.0 weighted
+- **Last 7 days:** 3-1, +10.1 weighted
 - **Driving it this week:** Falcons (1-0, +7.0)
 
 Images: `atlanta_timeline.png` · `atlanta_race.png` · `atlanta_teams.png`
 
-## 2. 🏆 Raleigh is having its best year on record — 8th of 88 this year
-*Raleigh: Hurricanes* · `year`
+## 3. 🥶 Philadelphia is having its worst December on record
+*Philadelphia: Phillies/76ers/Flyers/Eagles* · `month`
 
-- **2026 so far (through December 23):** 72-26, +145.7 weighted — the best of the 17 years on record, at the same point
-- **Against the field:** 8th of 88 city groups on the year (92nd percentile)
-- **This month (through December 23):** 6-3, +9.5 weighted
-- **Last 7 days:** 1-2, -3.2 weighted
-- **Driving it this week:** Hurricanes (1-2, -3.2)
+- **This month (through December 24):** 8-14, -34.2 weighted — the worst December of the 17 on record
+- **vs all months:** the sixth-worst of 200 months on record (3rd percentile)
+- **Last 7 days:** 2-5, -17.1 weighted
+- **Driving it this week:** Eagles (0-2, -13.9)
+- **Active streaks:** Eagles L4
 
-Images: `raleigh_year.png` · `raleigh_field.png`
-
-## 3. 🥶 Milwaukee is having its worst December on record
-*Milwaukee: Brewers/Bucks* · `month`
-
-- **This month (through December 23):** 1-9, -25.3 weighted — the worst December of the 15 on record
-- **vs all months:** tied for the fifth-worst of 191 months on record (3rd percentile)
-- **Last 7 days:** 0-4, -12.7 weighted
-- **Driving it this week:** Bucks (0-4, -12.7)
-- **Active streaks:** Bucks L9
-
-Images: `milwaukee_history.png` · `milwaukee_race.png` · `milwaukee_teams.png`
+Images: `philadelphia_history.png` · `philadelphia_race.png` · `philadelphia_teams.png`
 

@@ -1,18 +1,17 @@
-# City of the day — Nashville
-*Nashville: Predators/Titans* · 2026-12-23
+# City of the day — Montreal
+*Montreal: Canadiens* · 2026-12-24
 
-- **2026 so far:** 42-53, -68.9 weighted over 95 games; longest run 6 straight losses
-- **Order of results:** about as clumped as coin flips (-0.7)
-- **Earlier seasons (full-year weighted):** 2010 -7.6, 2011 +28.5, 2012 +20.3, 2013 -77.2, 2014 -51.8, 2015 -75.3, 2016 -6.3, 2017 +77.9, 2018 +86.7, 2019 +20.2, 2020 +51.2, 2021 +66.4, 2022 -29.1, 2023 -17.0, 2024 -91.1, 2025 -105.0
-- **Last 30 days:** 9-9, +0.0 weighted; longest run 3 straight wins
+- **2026 so far:** 54-46, +25.3 weighted over 100 games; longest run 8 straight wins
+- **Order of results:** about as clumped as coin flips (-1.5)
+- **Earlier seasons (full-year weighted):** 2010 -3.2, 2011 -28.5, 2012 -28.5, 2013 +38.0, 2014 +60.2, 2015 +31.7, 2016 -6.3, 2017 -12.7, 2018 -47.5, 2019 -0.0, 2020 -15.8, 2021 -72.8, 2022 -82.3, 2023 -60.2, 2024 -60.2, 2025 +3.2
+- **Last 30 days:** 4-9, -15.8 weighted; longest run 4 straight losses
 - **Window opens:** November 25, 2026
-- **December 2026 through day 23:** 7-6, +7.0 weighted — tied for the fourth-best of the 17 on record
-- **Same December in earlier years (same stretch):** 2010 +2.5, 2011 +2.5, 2012 -13.9, 2013 -26.6, 2014 -14.5, 2015 -10.1, 2016 +4.4, 2017 -0.6, 2018 +24.7, 2019 +6.3, 2020 +7.0, 2021 +26.0, 2022 -30.4, 2023 +5.7, 2024 -34.2, 2025 +22.8
+- **December 2026 through day 24:** 4-6, -6.3 weighted — the fifth-worst of the 15 on record
+- **Same December in earlier years (same stretch):** 2010 -3.2, 2011 -15.8, 2013 +9.5, 2014 +6.3, 2015 -22.2, 2016 -3.2, 2017 -3.2, 2018 +12.7, 2019 +9.5, 2021 -15.8, 2022 -12.7, 2023 +0.0, 2024 +3.2, 2025 +3.2
 
 | Team | Last 30 days | Weighted | Longest run |
 |---|---|---|---|
-| Predators | 7-7 | +0.0 | 3 straight losses |
-| Titans | 2-2 | +0.0 | 1 straight losses |
+| Canadiens | 4-9 | -15.8 | 4 straight losses |
 
 Images: `season.png` · `month.png` · `form.png`
 
