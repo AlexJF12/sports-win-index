@@ -1,33 +1,33 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "year": 2026,
- "city": "Montreal",
- "label": "Montreal: Canadiens",
+ "city": "Vancouver",
+ "label": "Vancouver: Canucks",
  "season": {
-  "w": 54,
-  "l": 46,
+  "w": 17,
+  "l": 65,
   "t": 0,
-  "games": 100
+  "games": 82
  },
  "recent": {
-  "w": 4,
-  "l": 9,
+  "w": 2,
+  "l": 10,
   "t": 0,
-  "games": 13,
+  "games": 12,
   "longest": {
    "type": "L",
-   "length": 4
+   "length": 7
   }
  },
  "month": {
-  "w": 4,
-  "l": 6,
+  "w": 2,
+  "l": 8,
   "t": 0,
   "games": 10,
   "name": "December",
   "in_progress": true,
-  "place": 11,
-  "worse": 4,
+  "place": 15,
+  "worse": 0,
   "field": 15
  }
 }

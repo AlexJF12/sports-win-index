@@ -1,10 +1,114 @@
 {
- "generated": "2026-12-25",
+ "generated": "2026-12-26",
  "retain_days": 90,
  "base_url": "https://alexjf12.github.io/sports-win-index",
  "archive": null,
  "archived_count": 0,
  "posts": [
+  {
+   "date": "2026-12-25",
+   "kind": "guess",
+   "title": "Guess the city: one team (NHL), 54-46 this year",
+   "dek": "Three clues and a chart with the name taken off",
+   "hook": "Can you name the city? \ud83d\udd75\ufe0f\n\u2022 One team (NHL)\n\u2022 54-46 this year, 21st of 49 cities\n\u2022 Best year on record: 2014. Worst: 2022\nDrop your guess. The answer goes up later today.",
+   "score": 0.5,
+   "cities": [
+    "Montreal"
+   ],
+   "answer": {
+    "label": "Montreal: Canadiens",
+    "detail": "54-46 in 2026, +25.3 weighted \u2014 21st of 49 cities"
+   },
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "Clue 1",
+       "value": "One team (NHL)"
+      },
+      {
+       "label": "Clue 2",
+       "value": "54-46 this year, 21st of 49 cities (+25.3 weighted)"
+      },
+      {
+       "label": "Clue 3",
+       "value": "Best year on record: 2014 (+60.2). Worst: 2022 (-82.3)"
+      }
+     ],
+     "table": null,
+     "images": [
+      {
+       "file": "guess-season.png",
+       "caption": "A mystery city's cumulative weighted index this year, against its own earlier seasons in gray.",
+       "alt": "Three clues and a chart with the name taken off \u2014 A mystery city's cumulative weighted index this year, against its own earlier seasons in gray"
+      }
+     ]
+    }
+   ],
+   "slot": 2,
+   "page": "content/posts/2026-12-25/guess.html"
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "record",
+   "title": "Sacramento is having its worst year on record \u2014 86th of 88 this year",
+   "dek": "Sacramento: Athletics/Kings",
+   "hook": "Sacramento is having its worst year on record \u2014 86th of 88 this year\n82-158 on the year. This month: 2-7.\nWhere's the bottom?",
+   "score": 0.7,
+   "cities": [
+    "Sacramento"
+   ],
+   "finding": "sacramento",
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "2026 so far (through December 25)",
+       "value": "82-158, -209.6 weighted \u2014 the worst of the 17 years on record, at the same point"
+      },
+      {
+       "label": "Against the field",
+       "value": "86th of 88 city groups on the year (2nd percentile)"
+      },
+      {
+       "label": "This month (through December 25)",
+       "value": "2-7, -15.8 weighted"
+      },
+      {
+       "label": "Last 7 days",
+       "value": "0-3, -9.5 weighted"
+      },
+      {
+       "label": "Driving it this week",
+       "value": "Kings (0-3, -9.5)"
+      },
+      {
+       "label": "Active streaks",
+       "value": "Kings L3"
+      }
+     ],
+     "table": null,
+     "images": [
+      {
+       "file": "record-sacramento_year.png",
+       "caption": "Every season's cumulative index by day of year, this one in color.",
+       "alt": "Sacramento: Athletics/Kings \u2014 Every season's cumulative index by day of year, this one in color"
+      },
+      {
+       "file": "record-sacramento_field.png",
+       "caption": "All 88 city groups on this year's index, the group picked out.",
+       "alt": "Sacramento: Athletics/Kings \u2014 All 88 city groups on this year's index, the group picked out"
+      }
+     ]
+    }
+   ],
+   "slot": 1,
+   "page": "content/posts/2026-12-25/record.html"
+  },
   {
    "date": "2026-12-24",
    "kind": "timemachine",

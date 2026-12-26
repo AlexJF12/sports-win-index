@@ -253,3 +253,6 @@ date,league,game_id,away_team,away_score,home_team,home_score,winner,status
 20261220,nfl,401873138,DET,27,MIN,24,DET,Final
 20261221,nfl,401873139,NE,23,KC,20,NE,Final
 20261224,nfl,401873140,HOU,17,PHI,13,HOU,Final
+20261225,nfl,401873141,GB,19,CHI,21,CHI,Final
+20261225,nfl,401873142,BUF,24,DEN,20,BUF,Final
+20261225,nfl,401873143,LAR,13,SEA,20,SEA,Final
