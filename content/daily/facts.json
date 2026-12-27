@@ -1,33 +1,33 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "year": 2026,
- "city": "Vancouver",
- "label": "Vancouver: Canucks",
+ "city": "Dallas",
+ "label": "Dallas: Rangers/Mavericks/Stars/Cowboys",
  "season": {
-  "w": 17,
-  "l": 65,
+  "w": 167,
+  "l": 172,
   "t": 0,
-  "games": 82
+  "games": 339
  },
  "recent": {
-  "w": 2,
-  "l": 10,
+  "w": 15,
+  "l": 11,
   "t": 0,
-  "games": 12,
+  "games": 26,
   "longest": {
-   "type": "L",
-   "length": 7
+   "type": "W",
+   "length": 5
   }
  },
  "month": {
-  "w": 2,
-  "l": 8,
+  "w": 13,
+  "l": 9,
   "t": 0,
-  "games": 10,
+  "games": 22,
   "name": "December",
   "in_progress": true,
-  "place": 15,
-  "worse": 0,
-  "field": 15
+  "place": 9,
+  "worse": 8,
+  "field": 17
  }
 }
