@@ -1,36 +1,35 @@
-# Fandom spotlight — 2026-12-26
+# Fandom spotlight — 2026-12-27
 
-## 1. 🔄 Minnesota's December has come apart: 13-6 before this week, 1-6 since
-*Minnesota: Twins/Timberwolves/Wild/Vikings* · `turnaround`
+## 1. 🔄 Pittsburgh's December has come apart: 7-4 before this week, 0-3 since
+*Pittsburgh: Pirates/Penguins/Steelers* · `turnaround`
 
-- **Before this week:** 13-6, +29.7 weighted (+1.57 per game)
-- **Since:** 1-6, -23.4 weighted (-3.34 per game)
-- **This month (through December 26):** 14-12, +6.3 weighted
-- **Last 7 days:** 1-6, -23.4 weighted
-- **Driving it this week:** Vikings (0-2, -13.9)
-- **Active streaks:** Wild L3
+- **Before this week:** 7-4, +9.5 weighted (+0.79 per game)
+- **Since:** 0-3, -13.3 weighted (-4.43 per game)
+- **This month (through December 27):** 7-7 (1 ties), -3.8 weighted
+- **Last 7 days:** 0-3, -13.3 weighted
+- **Driving it this week:** Steelers (0-1, -7.0)
 
-Images: `minnesota_timeline.png` · `minnesota_race.png` · `minnesota_teams.png`
+Images: `pittsburgh_timeline.png` · `pittsburgh_race.png` · `pittsburgh_teams.png`
 
-## 2. 🏆 Raleigh is having its best year on record — 5th of 88 this year
-*Raleigh: Hurricanes* · `year`
+## 2. 🧊 Vancouver is having its worst year on record — 82nd of 88 this year
+*Vancouver: Canucks* · `year`
 
-- **2026 so far (through December 26):** 73-26, +148.8 weighted — the best of the 17 years on record, at the same point
-- **Against the field:** 5th of 88 city groups on the year (95th percentile)
-- **This month (through December 26):** 7-3, +12.7 weighted
+- **2026 so far (through December 27):** 17-66, -155.2 weighted — the worst of the 17 years on record, at the same point
+- **Against the field:** 82nd of 88 city groups on the year (7th percentile)
+- **This month (through December 27):** 2-9, -22.2 weighted
 - **Last 7 days:** 1-1, +0.0 weighted
-- **Driving it this week:** Hurricanes (1-1, +0.0)
+- **Driving it this week:** Canucks (1-1, +0.0)
 
-Images: `raleigh_year.png` · `raleigh_field.png`
+Images: `vancouver_year.png` · `vancouver_field.png`
 
-## 3. 🔥 Buffalo is having its best month since December 2025
-*Buffalo: Sabres/Bills* · `month`
+## 3. 🔥 Charlotte is having its best December on record
+*Charlotte: Hornets/Panthers* · `month`
 
-- **This month (through December 26):** 12-4, +32.9 weighted — tied for the third-best of 134 months on record (98th percentile)
-- **vs past Decembers:** the third-best December of the 17 on record
-- **Last 7 days:** 4-0, +16.5 weighted
-- **Driving it this week:** Sabres (3-0, +9.5)
-- **Active streaks:** Sabres W7, Bills W3
+- **This month (through December 27):** 11-5, +26.6 weighted — the best December of the 17 on record
+- **vs all months:** the third-best of 135 months on record (98th percentile)
+- **Last 7 days:** 5-0, +19.6 weighted
+- **Driving it this week:** Hornets (4-0, +12.7)
+- **Active streaks:** Hornets W4, Panthers W3
 
-Images: `buffalo_history.png` · `buffalo_race.png` · `buffalo_teams.png`
+Images: `charlotte_history.png` · `charlotte_race.png` · `charlotte_teams.png`
 

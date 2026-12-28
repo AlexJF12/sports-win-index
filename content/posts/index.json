@@ -1,10 +1,130 @@
 {
- "generated": "2026-12-27",
+ "generated": "2026-12-28",
  "retain_days": 90,
  "base_url": "https://alexjf12.github.io/sports-win-index",
  "archive": null,
  "archived_count": 0,
  "posts": [
+  {
+   "date": "2026-12-27",
+   "kind": "record",
+   "title": "Charlotte is having its best December on record",
+   "dek": "Charlotte: Hornets/Panthers",
+   "hook": "Charlotte is having its best December on record\n11-5 this month. The Hornets are 4-0 this week.\nWho saw this coming?",
+   "score": 0.8,
+   "cities": [
+    "Charlotte"
+   ],
+   "finding": "charlotte",
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "This month (through December 27)",
+       "value": "11-5, +26.6 weighted \u2014 the best December of the 17 on record"
+      },
+      {
+       "label": "vs all months",
+       "value": "the third-best of 135 months on record (98th percentile)"
+      },
+      {
+       "label": "Last 7 days",
+       "value": "5-0, +19.6 weighted"
+      },
+      {
+       "label": "Driving it this week",
+       "value": "Hornets (4-0, +12.7)"
+      },
+      {
+       "label": "Active streaks",
+       "value": "Hornets W4, Panthers W3"
+      }
+     ],
+     "table": null,
+     "images": [
+      {
+       "file": "record-charlotte_history.png",
+       "caption": "Every comparable month on record, this one picked out.",
+       "alt": "Charlotte: Hornets/Panthers \u2014 Every comparable month on record, this one picked out"
+      },
+      {
+       "file": "record-charlotte_race.png",
+       "caption": "The group against the whole field this month, cumulative weighted index.",
+       "alt": "Charlotte: Hornets/Panthers \u2014 The group against the whole field this month, cumulative weighted index"
+      },
+      {
+       "file": "record-charlotte_teams.png",
+       "caption": "Per-team contribution \u2014 the full month against the last 7 days.",
+       "alt": "Charlotte: Hornets/Panthers \u2014 Per-team contribution \u2014 the full month against the last 7 days"
+      }
+     ]
+    }
+   ],
+   "slot": 2,
+   "page": "content/posts/2026-12-27/record.html"
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "h2h",
+   "title": "New York ahead of Boston on Dec 27? Once in the last 16 years",
+   "dek": "Yankees/Knicks/Devils/Giants against Red Sox/Celtics/Bruins/Patriots, through December 27",
+   "hook": "New York ahead of Boston on Dec 27? In the last 16 years: once, last in 2012.\nThis year: New York 1st of 49, Boston 3rd.\nDec 27: Bruins 4, Devils 1.\nNew normal, or a one-off?",
+   "score": 0.848,
+   "angle": "history",
+   "cities": [
+    "New York",
+    "Boston"
+   ],
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "New York",
+       "value": "New York: Yankees/Knicks/Devils/Giants \u2014 214-148-1, +202.2 weighted, 1st of 49"
+      },
+      {
+       "label": "Boston",
+       "value": "Boston: Red Sox/Celtics/Bruins/Patriots \u2014 209-150, +192.9 weighted, 3rd of 49"
+      },
+      {
+       "label": "The gap",
+       "value": "New York by 9.4"
+      },
+      {
+       "label": "December 27",
+       "value": "Bruins 4, Devils 1"
+      },
+      {
+       "label": "Meetings in 2026",
+       "value": "23 \u2014 New York 14, Boston 9"
+      },
+      {
+       "label": "New York ahead on December 27",
+       "value": "1 of the last 16 years (2012)"
+      }
+     ],
+     "table": null,
+     "images": [
+      {
+       "file": "h2h-history.png",
+       "caption": "New York's lead or deficit against Boston on December 27 of every year since 2010.",
+       "alt": "Yankees/Knicks/Devils/Giants against Red Sox/Celtics/Bruins/Patriots, through December 27 \u2014 New York's lead or deficit against Boston on December 27 of every year since 2010"
+      },
+      {
+       "file": "h2h-year.png",
+       "caption": "Both cities' cumulative weighted index this year, every game since January 1 added up.",
+       "alt": "Yankees/Knicks/Devils/Giants against Red Sox/Celtics/Bruins/Patriots, through December 27 \u2014 Both cities' cumulative weighted index this year, every game since January 1 added up"
+      }
+     ]
+    }
+   ],
+   "slot": 1,
+   "page": "content/posts/2026-12-27/h2h.html"
+  },
   {
    "date": "2026-12-26",
    "kind": "banner",

@@ -1,33 +1,33 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "year": 2026,
- "city": "Dallas",
- "label": "Dallas: Rangers/Mavericks/Stars/Cowboys",
+ "city": "Los Angeles",
+ "label": "Los Angeles: Angels/Clippers/Ducks/Chargers",
  "season": {
-  "w": 167,
-  "l": 172,
+  "w": 149,
+  "l": 206,
   "t": 0,
-  "games": 339
+  "games": 355
  },
  "recent": {
-  "w": 15,
-  "l": 11,
+  "w": 11,
+  "l": 20,
   "t": 0,
-  "games": 26,
+  "games": 31,
   "longest": {
-   "type": "W",
-   "length": 5
+   "type": "L",
+   "length": 7
   }
  },
  "month": {
-  "w": 13,
-  "l": 9,
+  "w": 11,
+  "l": 17,
   "t": 0,
-  "games": 22,
+  "games": 28,
   "name": "December",
   "in_progress": true,
-  "place": 9,
-  "worse": 8,
+  "place": 17,
+  "worse": 0,
   "field": 17
  }
 }
