@@ -1,33 +1,33 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "year": 2026,
- "city": "Los Angeles",
- "label": "Los Angeles: Angels/Clippers/Ducks/Chargers",
+ "city": "Edmonton",
+ "label": "Edmonton: Oilers",
  "season": {
-  "w": 149,
-  "l": 206,
+  "w": 51,
+  "l": 37,
   "t": 0,
-  "games": 355
+  "games": 88
  },
  "recent": {
-  "w": 11,
-  "l": 20,
+  "w": 10,
+  "l": 2,
   "t": 0,
-  "games": 31,
+  "games": 12,
   "longest": {
-   "type": "L",
-   "length": 7
+   "type": "W",
+   "length": 6
   }
  },
  "month": {
-  "w": 11,
-  "l": 17,
+  "w": 10,
+  "l": 2,
   "t": 0,
-  "games": 28,
+  "games": 12,
   "name": "December",
   "in_progress": true,
-  "place": 17,
-  "worse": 0,
-  "field": 17
+  "place": 1,
+  "worse": 14,
+  "field": 15
  }
 }

@@ -573,5 +573,10 @@
   "date": "2026-12-26",
   "city": "Dallas",
   "group": "Dallas"
+ },
+ {
+  "date": "2026-12-28",
+  "city": "Edmonton",
+  "group": "Edmonton"
  }
 ]
