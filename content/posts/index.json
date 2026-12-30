@@ -1,10 +1,160 @@
 {
- "generated": "2026-12-29",
+ "generated": "2026-12-30",
  "retain_days": 90,
  "base_url": "https://alexjf12.github.io/sports-win-index",
  "archive": null,
  "archived_count": 0,
  "posts": [
+  {
+   "date": "2026-12-29",
+   "kind": "timemachine",
+   "title": "December 2021: the banner went to Miami",
+   "dek": "5 years ago this month \u2014 Marlins/Heat/Panthers/Dolphins, +7.0 clear of Tampa Bay",
+   "hook": "5 years ago this month: Miami took the December 2021 banner, 18-9 (Dolphins went 3-0).\nThis December they're 38th of 48.\nRemember that month?",
+   "score": 0.6,
+   "cities": [
+    "Miami"
+   ],
+   "year": 2021,
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "December 2021 banner",
+       "value": "Miami: Marlins/Heat/Panthers/Dolphins \u2014 18-9, +39.9 weighted"
+      },
+      {
+       "label": "Runner-up",
+       "value": "Tampa Bay: Rays/Lightning/Buccaneers \u2014 12-4, +32.9 weighted"
+      },
+      {
+       "label": "Who carried it",
+       "value": "Dolphins \u2014 3-0, +20.9 weighted"
+      },
+      {
+       "label": "Miami this December, through day 29",
+       "value": "38th of 48 \u2014 16-14, -8.8 weighted"
+      }
+     ],
+     "table": {
+      "columns": [
+       "Place",
+       "City",
+       "Teams",
+       "Record",
+       "Weighted"
+      ],
+      "rows": [
+       [
+        "1",
+        "Miami",
+        "Marlins/Heat/Panthers/Dolphins",
+        "18-9",
+        "+39.9"
+       ],
+       [
+        "2",
+        "Tampa Bay",
+        "Rays/Lightning/Buccaneers",
+        "12-4",
+        "+32.9"
+       ],
+       [
+        "3",
+        "Salt Lake City",
+        "Jazz/Mammoth",
+        "12-2",
+        "+31.7"
+       ],
+       [
+        "4",
+        "Los Angeles",
+        "Angels/Clippers/Kings/Rams",
+        "17-13",
+        "+27.8"
+       ],
+       [
+        "5",
+        "Kansas City",
+        "Royals/Chiefs",
+        "4-0",
+        "+27.8"
+       ]
+      ]
+     },
+     "images": [
+      {
+       "file": "timemachine-month.png",
+       "caption": "The top five cities of December 2021 on the weighted index, the banner winner picked out.",
+       "alt": "5 years ago this month \u2014 Marlins/Heat/Panthers/Dolphins, +7.0 clear of Tampa Bay \u2014 The top five cities of December 2021 on the weighted index, the banner winner picked out"
+      }
+     ]
+    }
+   ],
+   "slot": 2,
+   "page": "content/posts/2026-12-29/timemachine.html"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "h2h",
+   "title": "Seattle was way behind Philadelphia in September. Not anymore.",
+   "dek": "Mariners/Kraken/Seahawks against Phillies/76ers/Flyers/Eagles, through December 29",
+   "hook": "Sep 5: Philadelphia 13th of 49 cities, Seattle 36th. Now Seattle is ahead.\nSince then: Seattle's teams 36-35, Philadelphia's 50-62.\nDec 29: Kraken 3, Flyers 1.\nWho saw that coming?",
+   "score": 0.902,
+   "angle": "comeback",
+   "cities": [
+    "Seattle",
+    "Philadelphia"
+   ],
+   "sections": [
+    {
+     "heading": null,
+     "subhead": null,
+     "stats": [
+      {
+       "label": "Seattle",
+       "value": "Seattle: Mariners/Kraken/Seahawks \u2014 124-139, -4.3 weighted, 28th of 49"
+      },
+      {
+       "label": "Philadelphia",
+       "value": "Philadelphia: Phillies/76ers/Flyers/Eagles \u2014 190-182, -20.6 weighted, 32nd of 49"
+      },
+      {
+       "label": "The gap",
+       "value": "Seattle by 16.4"
+      },
+      {
+       "label": "December 29",
+       "value": "Kraken 3, Flyers 1"
+      },
+      {
+       "label": "Meetings in 2026",
+       "value": "6 \u2014 Seattle 5, Philadelphia 1"
+      },
+      {
+       "label": "September 5, 2026",
+       "value": "Philadelphia ahead by 64.8"
+      },
+      {
+       "label": "Since then",
+       "value": "Seattle 36-35 (+21.2), Philadelphia 50-62 (-60.0)"
+      }
+     ],
+     "table": null,
+     "images": [
+      {
+       "file": "h2h-year.png",
+       "caption": "Both cities' cumulative weighted index this year, every game since January 1 added up.",
+       "alt": "Mariners/Kraken/Seahawks against Phillies/76ers/Flyers/Eagles, through December 29 \u2014 Both cities' cumulative weighted index this year, every game since January 1 added up"
+      }
+     ]
+    }
+   ],
+   "slot": 1,
+   "page": "content/posts/2026-12-29/h2h.html"
+  },
   {
    "date": "2026-12-28",
    "kind": "hotcold",

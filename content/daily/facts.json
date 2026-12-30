@@ -1,33 +1,33 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "year": 2026,
- "city": "Edmonton",
- "label": "Edmonton: Oilers",
+ "city": "New York",
+ "label": "New York: Mets/Nets/Devils/Giants",
  "season": {
-  "w": 51,
-  "l": 37,
-  "t": 0,
-  "games": 88
+  "w": 153,
+  "l": 192,
+  "t": 1,
+  "games": 346
  },
  "recent": {
-  "w": 10,
-  "l": 2,
+  "w": 16,
+  "l": 16,
   "t": 0,
-  "games": 12,
+  "games": 32,
   "longest": {
    "type": "W",
-   "length": 6
+   "length": 5
   }
  },
  "month": {
-  "w": 10,
-  "l": 2,
+  "w": 16,
+  "l": 15,
   "t": 0,
-  "games": 12,
+  "games": 31,
   "name": "December",
   "in_progress": true,
-  "place": 1,
-  "worse": 14,
-  "field": 15
+  "place": 6,
+  "worse": 11,
+  "field": 17
  }
 }
