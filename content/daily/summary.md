@@ -1,19 +1,17 @@
-# City of the day — New York
-*New York: Mets/Nets/Devils/Giants* · 2026-12-29
+# City of the day — Milwaukee
+*Milwaukee: Brewers/Bucks* · 2026-12-30
 
-- **2026 so far:** 153-192, -99.3 weighted over 346 games; longest run 10 straight losses
-- **Order of results:** about as clumped as coin flips (-1.3)
-- **Earlier seasons (full-year weighted):** 2010 -216.8, 2011 -19.9, 2012 -1.9, 2013 -89.8, 2014 -49.5, 2015 -62.6, 2016 -127.9, 2017 -268.0, 2018 -157.9, 2019 -96.4, 2020 -75.0, 2021 -21.8, 2022 +62.5, 2023 -62.4, 2024 -100.3, 2025 -191.0
-- **Last 30 days:** 16-16, -7.6 weighted; longest run 5 straight wins
-- **Window opens:** November 30, 2026
-- **December 2026 through day 29:** 16-15, -4.4 weighted — the sixth-best of the 17 on record
-- **Same December in earlier years (same stretch):** 2010 -57.0, 2011 +6.3, 2012 -29.7, 2013 -12.0, 2014 -1.9, 2015 -32.9, 2016 -44.3, 2017 -31.0, 2018 +0.0, 2019 -22.8, 2020 -13.9, 2021 -34.2, 2022 +5.7, 2023 -3.8, 2024 -20.2, 2025 -20.2
+- **2026 so far:** 137-120, +5.4 weighted over 257 games; longest run 13 straight losses
+- **Order of results:** about as clumped as coin flips (+1.6)
+- **Earlier seasons (full-year weighted):** 2010 +10.5, 2011 +49.5, 2012 +2.7, 2013 -126.5, 2014 -103.2, 2015 -93.4, 2016 -61.4, 2017 +35.2, 2018 +120.5, 2019 +201.6, 2020 +32.2, 2021 +188.4, 2022 +92.2, 2023 +159.1, 2024 +58.2, 2025 +71.7
+- **Last 30 days:** 1-11, -31.7 weighted; longest run 11 straight losses
+- **Window opens:** December 2, 2026
+- **December 2026 through day 30:** 1-11, -31.7 weighted — the worst of the 17 on record
+- **Same December in earlier years (same stretch):** 2010 -3.2, 2011 +3.2, 2012 +9.5, 2013 -25.3, 2014 -6.3, 2015 -15.8, 2016 -3.2, 2017 +6.3, 2018 +19.0, 2019 +34.8, 2020 -3.2, 2021 +19.0, 2022 +3.2, 2023 +28.5, 2024 +6.3, 2025 -6.3
 
 | Team | Last 30 days | Weighted | Longest run |
 |---|---|---|---|
-| Nets | 7-7 | +0.0 | 3 straight wins |
-| Devils | 8-6 | +6.3 | 6 straight wins |
-| Giants | 1-3 | -13.9 | 2 straight losses |
+| Bucks | 1-11 | -31.7 | 11 straight losses |
 
 Images: `season.png` · `month.png` · `form.png`
 

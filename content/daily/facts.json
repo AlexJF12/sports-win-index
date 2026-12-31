@@ -1,33 +1,33 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "year": 2026,
- "city": "New York",
- "label": "New York: Mets/Nets/Devils/Giants",
+ "city": "Milwaukee",
+ "label": "Milwaukee: Brewers/Bucks",
  "season": {
-  "w": 153,
-  "l": 192,
-  "t": 1,
-  "games": 346
+  "w": 137,
+  "l": 120,
+  "t": 0,
+  "games": 257
  },
  "recent": {
-  "w": 16,
-  "l": 16,
+  "w": 1,
+  "l": 11,
   "t": 0,
-  "games": 32,
+  "games": 12,
   "longest": {
-   "type": "W",
-   "length": 5
+   "type": "L",
+   "length": 11
   }
  },
  "month": {
-  "w": 16,
-  "l": 15,
+  "w": 1,
+  "l": 11,
   "t": 0,
-  "games": 31,
+  "games": 12,
   "name": "December",
   "in_progress": true,
-  "place": 6,
-  "worse": 11,
+  "place": 17,
+  "worse": 0,
   "field": 17
  }
 }
