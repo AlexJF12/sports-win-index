@@ -1,35 +1,37 @@
-# Fandom spotlight — 2026-12-30
+# Fandom spotlight — 2026-12-31
 
-## 1. 🔄 Pittsburgh's December has come apart: 7-5 before this week, 0-3 since
-*Pittsburgh: Pirates/Penguins/Steelers* · `turnaround`
+## 1. 🔄 Calgary has flipped its December: 3-7 before this week, 3-0 since
+*Calgary: Flames* · `turnaround`
 
-- **Before this week:** 7-5, +6.3 weighted (+0.49 per game)
-- **Since:** 0-3, -13.3 weighted (-4.43 per game)
-- **This month (through December 30):** 7-8 (1 ties), -7.0 weighted
-- **Last 7 days:** 0-3, -13.3 weighted
-- **Driving it this week:** Steelers (0-1, -7.0)
-- **Active streaks:** Penguins L3
+- **Before this week:** 3-7, -12.7 weighted (-1.27 per game)
+- **Since:** 3-0, +9.5 weighted (+3.17 per game)
+- **This month (through December 31):** 6-7, -3.2 weighted
+- **Last 7 days:** 3-0, +9.5 weighted
+- **Driving it this week:** Flames (3-0, +9.5)
+- **Active streaks:** Flames W3
 
-Images: `pittsburgh_timeline.png` · `pittsburgh_race.png` · `pittsburgh_teams.png`
+Images: `calgary_timeline.png` · `calgary_race.png` · `calgary_teams.png`
 
-## 2. 🏆 New York is having its best year on record — 7th of 88 this year
-*New York: Yankees/Knicks/Islanders/Giants* · `year`
+## 2. 🧊 New York is having its worst year on record — 86th of 88 this year
+*New York: Mets/Nets/Rangers/Jets* · `year`
 
-- **2026 so far (through December 30):** 207-157, +147.8 weighted — the best of the 17 years on record, at the same point
-- **Against the field:** 7th of 88 city groups on the year (93rd percentile)
-- **This month (through December 30):** 12-19, -29.7 weighted
-- **Last 7 days:** 3-4, -7.0 weighted
-- **Driving it this week:** Giants (0-1, -7.0)
+- **2026 so far (through December 31):** 140-205, -208.2 weighted — the worst of the 17 years on record, at the same point
+- **Against the field:** 86th of 88 city groups on the year (2nd percentile)
+- **This month (through December 31):** 18-13, +19.6 weighted
+- **Last 7 days:** 6-2, +16.5 weighted
+- **Driving it this week:** Rangers (3-0, +9.5)
+- **Active streaks:** Rangers W4
 
-Images: `new-york-21_year.png` · `new-york-21_field.png`
+Images: `new-york-6_year.png` · `new-york-6_field.png`
 
-## 3. 🥶 Vancouver is having its worst December on record
-*Vancouver: Canucks* · `month`
+## 3. 🥶 Los Angeles is having its worst month since March 2022
+*Los Angeles: Angels/Clippers/Ducks/Rams* · `month`
 
-- **This month (through December 30):** 3-10, -22.2 weighted — the worst December of the 15 on record
-- **vs all months:** tied for the 7th-worst of 120 months on record (6th percentile)
-- **Last 7 days:** 1-2, -3.2 weighted
-- **Driving it this week:** Canucks (1-2, -3.2)
+- **This month (through December 31):** 10-21, -42.4 weighted — the second-worst of 201 months on record (1st percentile)
+- **vs past Decembers:** the worst December of the 17 on record
+- **Last 7 days:** 1-6, -19.6 weighted
+- **Driving it this week:** Clippers (0-4, -12.7)
+- **Active streaks:** Clippers L4
 
-Images: `vancouver_history.png` · `vancouver_race.png` · `vancouver_teams.png`
+Images: `los-angeles-2_history.png` · `los-angeles-2_race.png` · `los-angeles-2_teams.png`
 

@@ -1,33 +1,33 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "year": 2026,
- "city": "Milwaukee",
- "label": "Milwaukee: Brewers/Bucks",
+ "city": "Calgary",
+ "label": "Calgary: Flames",
  "season": {
-  "w": 137,
-  "l": 120,
+  "w": 33,
+  "l": 50,
   "t": 0,
-  "games": 257
+  "games": 83
  },
  "recent": {
-  "w": 1,
-  "l": 11,
+  "w": 5,
+  "l": 7,
   "t": 0,
   "games": 12,
   "longest": {
    "type": "L",
-   "length": 11
+   "length": 5
   }
  },
  "month": {
-  "w": 1,
-  "l": 11,
+  "w": 6,
+  "l": 7,
   "t": 0,
-  "games": 12,
+  "games": 13,
   "name": "December",
-  "in_progress": true,
-  "place": 17,
-  "worse": 0,
-  "field": 17
+  "in_progress": false,
+  "place": 10,
+  "worse": 4,
+  "field": 15
  }
 }
